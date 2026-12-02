@@ -85,6 +85,11 @@ const formatoMoneda = new Intl.NumberFormat('es-CL', { style: 'currency', curren
 async function verificarGraficoMovil(ruta, nombre) {
   await page.setViewportSize({ width: 375, height: 812 })
   await abrir(ruta)
+  if (ruta.startsWith('/ficha/')) {
+    const cobertura = page.getByTestId('coverage-disclosure')
+    const encabezadoCobertura = (await cobertura.locator(':scope > summary').innerText()).toLocaleLowerCase('es')
+    check('ficha_cobertura_movil_cerrada_con_rango_y_meses', !(await cobertura.evaluate(node => node.open)) && encabezadoCobertura.includes('ene 2023') && encabezadoCobertura.includes('dic 2025') && encabezadoCobertura.includes('22 meses publicados'), encabezadoCobertura)
+  }
   const chart = page.locator(`[data-chart="${nombre}"]`)
   await chart.locator('.recharts-wrapper').waitFor()
   await page.waitForTimeout(200)
@@ -237,6 +242,21 @@ try {
   const glosarioJson = JSON.parse(readFileSync(resolve(plataforma, 'dist/data/glosario_definiciones.json'), 'utf8')).registros
   const asignacionesIndice = JSON.parse(readFileSync(resolve(plataforma, 'dist/data/asignaciones_indice.json'), 'utf8'))
   const ausenciasJson = JSON.parse(readFileSync(resolve(plataforma, 'dist/data/ausencias.json'), 'utf8')).registros
+  const horasEstamentoJson = JSON.parse(readFileSync(resolve(plataforma, 'dist/data/horas_extra_estamento_mensual.json'), 'utf8')).registros
+  const horasUmbralJson = JSON.parse(readFileSync(resolve(plataforma, 'dist/data/horas_extra_revision_umbral.json'), 'utf8'))
+  const explorerJson = [2023, 2024, 2025].flatMap(anio => JSON.parse(readFileSync(resolve(plataforma, `dist/data/explorador_${anio}.json`), 'utf8')).registros)
+  const ordenBase = (a, b) => b.periodo.localeCompare(a.periodo) || a.nombre_original.localeCompare(b.nombre_original, 'es') || a.registro_id.localeCompare(b.registro_id)
+  const ordenarRegistros = (registros, orden) => [...registros].sort((a, b) => {
+    if (orden === 'inicial') return ordenBase(a, b)
+    const esBruto = orden.startsWith('bruto')
+    const valorA = esBruto ? a.remuneracion_bruta_clp : a.horas_extra_horas_total
+    const valorB = esBruto ? b.remuneracion_bruta_clp : b.horas_extra_horas_total
+    const validoA = esBruto ? a.remuneracion_bruta_clp > 0 : ['positivo_informado', 'cero_informado'].includes(a.horas_extra_estado_total) && valorA !== null
+    const validoB = esBruto ? b.remuneracion_bruta_clp > 0 : ['positivo_informado', 'cero_informado'].includes(b.horas_extra_estado_total) && valorB !== null
+    if (validoA !== validoB) return validoA ? -1 : 1
+    const diferencia = validoA && validoB ? Number(valorA) - Number(valorB) : 0
+    return diferencia ? (orden.endsWith('asc') ? diferencia : -diferencia) : ordenBase(a, b)
+  })
   check('asignaciones_indice_publicado_y_cobertura_exacta', asignacionesIndice.total_conceptos === 394 && asignacionesIndice.conceptos.length === 394 && asignacionesIndice.cobertura_modulo.registros_con_codigos === 13476 && asignacionesIndice.cobertura_modulo.registros_completamente_decodificados === 13475 && asignacionesIndice.cobertura_modulo.ocurrencias_decodificadas === 61548 && asignacionesIndice.anomalias_observadas.length === 1, asignacionesIndice.cobertura_modulo)
   await abrir('/panel')
   check('panel_dona_serie_y_cuatro_indicadores', await page.getByTestId('category-donut').count() === 1 && (await page.locator('.chart-wrap').first().getAttribute('aria-label')).includes('por categoría de vínculo') && await page.locator('.category-indicator').count() === 4, { donas: await page.getByTestId('category-donut').count(), indicadores: await page.locator('.category-indicator').count() })
@@ -300,6 +320,21 @@ try {
 
   await abrir('/explorador')
   check('explorador_carga_50_filas_iniciales', await page.locator('.explorer-table tbody tr').count() === 50, `${await page.locator('.explorer-table tbody tr').count()} filas`)
+  const idsVisibles = () => page.locator('.explorer-table tbody tr').evaluateAll(nodes => nodes.map(node => node.dataset.record))
+  const idsIniciales = await idsVisibles()
+  check('explorador_orden_inicial_periodo_desc_nombre_asc', JSON.stringify(idsIniciales) === JSON.stringify(ordenarRegistros(explorerJson, 'inicial').slice(0, 50).map(row => row.registro_id)), { visibles: idsIniciales.length, primero: idsIniciales[0] })
+  for (const orden of ['bruto_asc', 'bruto_desc', 'horas_asc', 'horas_desc']) {
+    await page.getByTestId('explorer-sort').selectOption(orden)
+    const esperados = ordenarRegistros(explorerJson, orden).slice(0, 50).map(row => row.registro_id)
+    const visibles = await idsVisibles()
+    check(`explorador_orden_global_${orden}_antes_de_paginar`, JSON.stringify(visibles) === JSON.stringify(esperados), { orden, registros_subconjunto: explorerJson.length, comparados: visibles.length, primero: visibles[0] })
+  }
+  await page.getByTestId('explorer-sort').selectOption('horas_desc')
+  await page.locator('.pagination button').nth(1).click()
+  const segundaPaginaHoras = await idsVisibles()
+  check('explorador_orden_global_horas_segunda_pagina', JSON.stringify(segundaPaginaHoras) === JSON.stringify(ordenarRegistros(explorerJson, 'horas_desc').slice(50, 100).map(row => row.registro_id)), { pagina: 2, comparados: segundaPaginaHoras.length })
+  await page.locator('.pagination button').nth(0).click()
+  await page.getByTestId('explorer-sort').selectOption('inicial')
   const primaryFilters = page.getByTestId('primary-filters')
   const advancedFilters = page.getByTestId('advanced-filters')
   const explorerIndicators = page.getByTestId('explorer-indicators')
@@ -336,11 +371,13 @@ try {
   await primaryFilters.locator('select').nth(1).selectOption('Administrativo')
   await page.getByTestId('explorer-search').fill('a')
   const registros2025 = JSON.parse(readFileSync(resolve(plataforma, 'dist/data/explorador_2025.json'), 'utf8')).registros
-  const esperadoFiltrado = registros2025.filter(r => r.categoria === 'Planta' && r.estamento === 'Administrativo' && (r.cargo_funcion.toLocaleLowerCase('es').includes('a') || r.nombre_original.toLocaleLowerCase('es').includes('a'))).length
+  const subconjuntoFiltrado = registros2025.filter(r => r.categoria === 'Planta' && r.estamento === 'Administrativo' && (r.cargo_funcion.toLocaleLowerCase('es').includes('a') || r.nombre_original.toLocaleLowerCase('es').includes('a')))
+  const esperadoFiltrado = subconjuntoFiltrado.length
   const textoSeleccion = (await chips.innerText()).replace(/\s+/g, ' ')
   check('filtros_combinables_conteo_exacto_y_busqueda_sobre_subconjunto', textoSeleccion.includes(`${new Intl.NumberFormat('es-CL').format(esperadoFiltrado)} registros seleccionados`) && textoSeleccion.includes('Planta') && textoSeleccion.includes('Administrativo'), { esperado: esperadoFiltrado, interfaz: textoSeleccion })
   await explorerIndicators.locator(':scope > summary').click()
   check('genero_no_calculable_con_filtro_individual', (await page.locator('.metric.unavailable').innerText()).includes('No calculable') && await page.getByText('Ausencia de porcentaje por privacidad').isVisible(), 'Búsqueda individual activada')
+  await page.getByTestId('explorer-sort').selectOption('bruto_desc')
   const promesaDescarga = page.waitForEvent('download')
   await page.getByRole('button', { name: /Exportar CSV trazable/ }).click()
   const descarga = await promesaDescarga
@@ -351,6 +388,9 @@ try {
   const cabeceraCsv = csv.split(/\r?\n/, 1)[0].toLocaleLowerCase('es')
   check('exportacion_csv_filtrada_y_sin_genero', csv.split(/\r?\n/).length - 1 === esperadoFiltrado && !/genero|género|primer_nombre|nombre_normalizado/.test(cabeceraCsv), { archivo: descarga.suggestedFilename(), registros: esperadoFiltrado, columnas: cabeceraCsv })
   check('exportacion_csv_asignaciones_serializadas', cabeceraCsv.includes('asignaciones_decodificadas') && csv.includes('""codigo""') && !csv.includes('[object Object]'), { columna_decodificada: cabeceraCsv.includes('asignaciones_decodificadas'), escape_csv: csv.includes('""codigo""'), sin_objetos_genericos: !csv.includes('[object Object]') })
+  const idsCsv = csv.split(/\r?\n/).slice(1).filter(Boolean).map(linea => linea.match(/^"((?:[^"]|"")*)"/)?.[1]?.replaceAll('""', '"'))
+  const idsEsperadosCsv = ordenarRegistros(subconjuntoFiltrado, 'bruto_desc').map(row => row.registro_id)
+  check('exportacion_csv_conserva_filtros_y_orden_global', JSON.stringify(idsCsv) === JSON.stringify(idsEsperadosCsv), { orden: 'bruto_desc', registros: idsCsv.length, primero: idsCsv[0], ultimo: idsCsv.at(-1), no_informa_al_final: subconjuntoFiltrado.filter(row => row.remuneracion_bruta_clp === 0).every(row => idsCsv.indexOf(row.registro_id) >= subconjuntoFiltrado.filter(item => item.remuneracion_bruta_clp > 0).length) })
   await page.getByRole('button', { name: /Limpiar filtros/ }).click()
   const textoLimpieza = (await chips.innerText()).replace(/\s+/g, ' ')
   check('limpiar_filtros_conserva_categoria_y_recupera_universo', textoLimpieza.includes('4.927 registros seleccionados') && await page.locator('.gender-legend').isVisible(), textoLimpieza)
@@ -378,7 +418,7 @@ try {
   await detalleAnomalo.screenshot({ path: resolve(evidencia, '03c_explorador_asignacion_anomala_1440.png'), animations: 'disabled' })
 
   await abrir('/estamento/Honorarios')
-  check('honorarios_declara_horas_no_publicadas', (await page.locator('.metrics-grid').first().innerText()).includes('No publica'), 'Métrica Horas extra, 2025')
+  check('honorarios_declara_horas_no_aplicables', (await page.locator('.metrics-grid').first().innerText()).includes('No aplica') && (await page.locator('.hours-analysis').innerText()).includes('no publica horas extra'), 'Horas extra: No aplica, sin convertir la ausencia en cero')
   check('cifras_secundarias_honorarios_con_fuente', await page.getByRole('button', { name: /Tipo de pago de Honorarios|Número de cuotas de Honorarios|Estados de informes de Honorarios|Honorarios, identificadores heredados/ }).count() === 4, 'Cuatro accesos directos a fuente')
   await page.getByRole('button', { name: /Honorarios, identificadores heredados/ }).click()
   check('fuente_identificadores_heredados_con_respaldo', await dialogo.locator('.source-file').count() > 0, `${await dialogo.locator('.source-file').count()} archivos en la trazabilidad`)
@@ -429,11 +469,52 @@ try {
   await columnaAntiguedad.getByText(/Mostrar \d+ años restantes/).click()
   check('antiguedad_despliega_todos_los_anios', await columnaAntiguedad.locator('.simple-bars .bar-row').count() > 6, `${await columnaAntiguedad.locator('.simple-bars .bar-row').count()} años visibles tras abrir`)
 
+  await page.getByTestId('estamental-metric').selectOption('horas_extra_horas')
+  check('estamental_selector_historico_horas_con_composicion', (await page.getByTestId('estamental-metric').inputValue()) === 'horas_extra_horas' && (await page.locator('[data-chart="monthly-estamento"]').getAttribute('data-metric')) === 'horas_extra_horas' && (await page.locator('[data-chart="monthly-estamento"] .recharts-bar').count()) > 1, 'Serie histórica apilada por estamento con horas extra')
+  const totalesHorasVisibles = await page.getByTestId('hours-estamento-totals').locator('tbody tr').allInnerTexts()
+  const esperadosHorasUltimo = horasEstamentoJson.filter(row => row.categoria === 'Planta' && row.dimension === 'estamento_publicado' && row.tipo === 'Total' && row.periodo === meta.ultimo_periodo).sort((a, b) => a.estamento.localeCompare(b.estamento, 'es'))
+  const totalesHorasCalzan = esperadosHorasUltimo.length === totalesHorasVisibles.length && esperadosHorasUltimo.every((row, index) => totalesHorasVisibles[index].includes(row.estamento) && totalesHorasVisibles[index].includes(formatoDecimal.format(row.horas)) && totalesHorasVisibles[index].includes(formatoNumero.format(row.registros_no_informa)) && totalesHorasVisibles[index].includes(formatoNumero.format(row.registros_no_aplica)))
+  check('estamental_horas_mes_todos_calza_json', (await page.getByTestId('hours-period-mode').inputValue()) === 'mes' && (await page.getByTestId('hours-month').inputValue()) === meta.ultimo_periodo && (await page.getByTestId('hours-estamento').inputValue()) === 'Todos' && totalesHorasCalzan, { periodo: meta.ultimo_periodo, estamentos: esperadosHorasUltimo.length })
+  await page.getByTestId('hours-month').fill('2023-01')
+  const casosPlantaEnero = horasUmbralJson.registros.filter(row => row.categoria === 'Planta' && row.dimension === 'estamento_publicado' && row.periodo === '2023-01')
+  const filasCasosPlanta = await page.getByTestId('hours-threshold-table').locator('tbody tr').allInnerTexts()
+  check('estamental_umbral_tabla_casos_y_leyenda', casosPlantaEnero.length === 4 && filasCasosPlanta.length === 4 && casosPlantaEnero.every(caso => filasCasosPlanta.some(texto => texto.includes(caso.id_trabajador) && texto.includes(caso.nombre_original) && texto.includes(formatoDecimal.format(caso.horas)) && texto.includes(formatoDecimal.format(caso.umbral_horas)) && texto.includes(formatoDecimal.format(caso.diferencia_horas)))) && (await page.locator('.threshold-section').innerText()).includes('no prueba abuso, irregularidad ni superación de un límite legal'), { casos: filasCasosPlanta.length, esperados: casosPlantaEnero.length })
+  const grupoIndependiente = explorerJson.filter(row => row.periodo === '2023-01' && row.categoria === 'Planta' && row.estamento === 'Administrativo')
+  const positivosIndependientes = grupoIndependiente.filter(row => row.horas_extra_estado_total === 'positivo_informado' && row.horas_extra_horas_total > 0).map(row => Number(row.horas_extra_horas_total)).sort((a, b) => a - b)
+  const cuartil = (valores, q) => { const posicion = (valores.length - 1) * q; const base = Math.floor(posicion); const resto = posicion - base; return valores[base] + resto * ((valores[base + 1] ?? valores[base]) - valores[base]) }
+  const q1Independiente = cuartil(positivosIndependientes, 0.25)
+  const q3Independiente = cuartil(positivosIndependientes, 0.75)
+  const umbralIndependiente = q3Independiente + 1.5 * (q3Independiente - q1Independiente)
+  const idsIndependientes = grupoIndependiente.filter(row => row.horas_extra_estado_total === 'positivo_informado' && row.horas_extra_horas_total > umbralIndependiente).map(row => row.registro_id).sort()
+  const grupoPublicado = horasUmbralJson.grupos.find(row => row.periodo === '2023-01' && row.categoria === 'Planta' && row.dimension === 'estamento_publicado' && row.estamento === 'Administrativo')
+  const idsPublicados = casosPlantaEnero.filter(row => row.estamento === 'Administrativo').map(row => row.registro_id).sort()
+  check('estamental_umbral_recalculo_independiente_exacto', Math.abs(grupoPublicado.umbral_horas - umbralIndependiente) < 1e-9 && grupoPublicado.registros_positivos === positivosIndependientes.length && JSON.stringify(idsPublicados) === JSON.stringify(idsIndependientes), { n: positivosIndependientes.length, q1: q1Independiente, q3: q3Independiente, umbral: umbralIndependiente, casos: idsIndependientes })
+  const insuficientesEnero = horasUmbralJson.grupos.filter(row => row.categoria === 'Planta' && row.dimension === 'estamento_publicado' && row.periodo === '2023-01' && row.estado === 'grupo_insuficiente')
+  check('estamental_grupos_insuficientes_declarados', (await page.locator('.threshold-summary').innerText()).includes(`${insuficientesEnero.length} grupos no calculados`) && await page.getByText(`Grupos insuficientes declarados (${insuficientesEnero.length})`, { exact: true }).isVisible(), { grupos_insuficientes: insuficientesEnero.length })
+  await page.getByTestId('hours-period-mode').selectOption('anio')
+  await page.getByTestId('hours-year').selectOption('2023')
+  const mesesAnualesEsperados = [...new Set(horasEstamentoJson.filter(row => row.categoria === 'Planta' && row.dimension === 'estamento_publicado' && row.tipo === 'Total' && row.periodo.startsWith('2023')).map(row => row.periodo))].sort()
+  const alcanceAnual = await page.getByTestId('hours-period-scope').innerText()
+  const horasAnualesVisibles = await page.getByTestId('hours-estamento-totals').locator('tbody tr').allInnerTexts()
+  const horasAnualesCalzan = [...new Set(horasEstamentoJson.filter(row => row.categoria === 'Planta' && row.dimension === 'estamento_publicado' && row.tipo === 'Total' && row.periodo.startsWith('2023')).map(row => row.estamento))].sort((a, b) => a.localeCompare(b, 'es')).every((estamento, index) => {
+    const esperado = horasEstamentoJson.filter(row => row.categoria === 'Planta' && row.dimension === 'estamento_publicado' && row.tipo === 'Total' && row.periodo.startsWith('2023') && row.estamento === estamento).reduce((suma, row) => suma + row.horas, 0)
+    return horasAnualesVisibles[index]?.includes(estamento) && horasAnualesVisibles[index]?.includes(formatoDecimal.format(esperado))
+  })
+  const mesesAbreviados = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+  check('estamental_horas_anual_declara_meses_y_suma_exacta', mesesAnualesEsperados.length === 12 && mesesAnualesEsperados.every(periodo => alcanceAnual.includes(`${mesesAbreviados[Number(periodo.slice(5, 7)) - 1]} ${periodo.slice(0, 4)}`)) && horasAnualesCalzan, { meses: mesesAnualesEsperados, alcance: alcanceAnual })
+  await page.getByTestId('hours-estamento').selectOption('Administrativo')
+  check('estamental_filtro_estamento_individual_y_todos_disponible', await page.getByTestId('hours-estamento-totals').locator('tbody tr').count() === 1 && (await page.getByTestId('hours-estamento-totals').locator('tbody tr').innerText()).includes('Administrativo') && (await page.getByTestId('hours-estamento').locator('option').allInnerTexts()).includes('Todos'), 'Filtro Administrativo aplicado; opción Todos conservada')
+  await page.getByTestId('hours-estamento').selectOption('Todos')
+  await page.getByTestId('hours-period-mode').selectOption('mes')
+  await page.getByTestId('hours-month').fill('2023-01')
+  await page.locator('.hours-analysis').screenshot({ path: resolve(evidencia, '04d_planta_horas_y_umbral_1440.png'), animations: 'disabled' })
+
   await verificarGraficoMovil('/panel', 'monthly-category')
   await verificarGraficoMovil('/estamento/Planta', 'monthly-estamento')
   await verificarGraficoMovil('/estamento/Contrata', 'monthly-estamento')
   await verificarGraficoMovil('/estamento/C%C3%B3digo%20del%20Trabajo', 'monthly-estamento')
   await verificarGraficoMovil('/estamento/Honorarios', 'monthly-estamento')
+  await verificarGraficoMovil('/ficha/PLT-2023-0032', 'trajectory')
   await page.setViewportSize({ width: 1440, height: 1000 })
 
   await abrir('/ficha/PLT-2023-0032')
@@ -472,6 +553,16 @@ try {
   const respuestaFichaPlt = await context.request.get(`${base}/data/fichas/PLT-2023-0032.json`)
   const jsonPlt = await respuestaFichaPlt.json()
   check('ficha_planta_json_http_y_campos_d15', respuestaFichaPlt.status() === 200 && jsonPlt.conteos.periodos_publicados === 22 && jsonPlt.trayectoria.find(e => e.periodo === '2024-11').versiones_alternas[0].version_alterna_de === 'PLT-202411-8247F5515D', { estado: respuestaFichaPlt.status(), periodos: jsonPlt.conteos.periodos_publicados })
+  check('ficha_cobertura_desktop_desplegada', await page.getByTestId('coverage-disclosure').evaluate(node => node.open), 'Tres métricas reunidas en un desplegable abierto en escritorio')
+  await page.getByTestId('trajectory-metric').selectOption('horas')
+  const seccionGraficoFicha = page.locator('#grafico-trayectoria').locator('..')
+  const tablaGraficoFicha = seccionGraficoFicha.locator('.data-disclosure')
+  await tablaGraficoFicha.locator(':scope > summary').click()
+  const filaHorasNoAplica = await tablaGraficoFicha.locator('tbody tr', { hasText: '2023-01' }).innerText()
+  const filaHorasAusente = await tablaGraficoFicha.locator('tbody tr', { hasText: '2023-08' }).innerText()
+  check('ficha_selector_horas_distingue_no_aplica_y_ausencia', (await page.locator('[data-chart="trajectory"]').getAttribute('data-metric')) === 'horas' && filaHorasNoAplica.includes('No aplica') && filaHorasNoAplica.includes('—') && filaHorasAusente.includes('Sin registro') && !filaHorasAusente.includes('0 horas'), { no_aplica: filaHorasNoAplica, ausencia: filaHorasAusente })
+  await tablaGraficoFicha.locator(':scope > summary').click()
+  await page.getByTestId('trajectory-metric').selectOption('bruto')
   await page.locator('.month-record[data-period="2023-01"] > summary').click()
   const mesAsignaciones = page.locator('.month-record[data-period="2023-01"]')
   const textoMesAsignaciones = await mesAsignaciones.innerText()
@@ -518,9 +609,16 @@ try {
   check('cargo_variante_escritura_inicia_colapsada', !(await variante.evaluate(node => node.open)) && (await variante.locator('summary').innerText()).includes('Variante de escritura'), 'JEFA DEPTO. GAB. PSICOTÉCNICO / PSICOTECNICO')
   await variante.locator('summary').click()
   const textoVariante = await variante.innerText()
-  check('cargo_variante_conserva_grafias_y_normalizacion', textoVariante.includes('JEFA DEPTO. GAB. PSICOTECNICO') && textoVariante.includes('JEFA DEPARTAMENTO GABINETE PSICOTECNICO'), textoVariante)
+  check('cargo_variante_conserva_grafias_y_normalizacion', textoVariante.includes('JEFA DEPTO. GAB. PSICOTECNICO') && textoVariante.includes('DEPARTAMENTO GABINETE JEFA PSICOTECNICO'), textoVariante)
 
   await abrir('/ficha/COT-2023-0001')
+  await page.getByTestId('trajectory-metric').selectOption('horas')
+  const tablaCeroFicha = page.locator('#grafico-trayectoria').locator('..').locator('.data-disclosure')
+  await tablaCeroFicha.locator(':scope > summary').click()
+  const filaCeroInformado = await tablaCeroFicha.locator('tbody tr', { hasText: '2023-01' }).innerText()
+  check('ficha_cero_informado_visible_y_distinto_de_ausencia', filaCeroInformado.includes('Cero informado') && /2023-01\s+Publicado\s+0\s+Cero informado/.test(filaCeroInformado), filaCeroInformado)
+  await tablaCeroFicha.locator(':scope > summary').click()
+  await page.getByTestId('trajectory-metric').selectOption('bruto')
   await page.locator('.month-record[data-period="2025-08"] > summary').click()
   const posible = page.locator('.month-record[data-period="2025-08"]')
   check('cargo_posible_variante_requiere_verificacion', (await posible.locator('.cargo-review').innerText()) === 'Posible variante, requiere verificación' && (await posible.locator('.cargo-comparison').innerText()).includes('AUXILIAR DE SERVICIO') && (await posible.locator('.month-role').innerText()) === 'AUXILIAR DE SERVICIO CEMENTERIO', await posible.locator('.cargo-comparison').innerText())
@@ -534,7 +632,9 @@ try {
   check('totales_metodologicos_con_fuente', await page.locator('table').first().locator('.source-button').count() === 5, 'Cuatro categorías y total general')
   check('metodologia_declara_no_reconciliacion_d15', (await page.locator('.absence-list').innerText()).includes('La suma de fichas no reconcilia') || (await page.locator('main').innerText()).includes('la suma de fichas no reconcilia'), 'Límite de reconciliación visible en metodología')
   const textoV011 = await page.getByTestId('iteration-v011').innerText()
-  check('metodologia_normalizacion_candidata_no_integrada', textoV011.includes('31 fusiones') && textoV011.includes('Ninguna fusión está integrada') && textoV011.includes('pendiente de aprobación') && meta.version === 'modulo_personal_v1.4.0', { version_productiva: meta.version, estado: '31 candidatas; 0 integradas' })
+  check('metodologia_normalizacion_aprobada_e_integrada', textoV011.includes('31 fusiones aprobadas e integradas') && textoV011.includes('582 variantes') && textoV011.includes('3.869 cambios') && !textoV011.includes('Ninguna fusión está integrada') && meta.version === 'modulo_personal_v1.5.0' && meta.normalizacion_cargos.fusiones_aprobadas_integradas === 31, { version_productiva: meta.version, estado: meta.normalizacion_cargos })
+  const textoHorasMetodologia = await page.getByTestId('hours-methodology').innerText()
+  check('metodologia_umbral_regla_y_limites', textoHorasMetodologia.includes('Q3 + 1,5 × IQR') && textoHorasMetodologia.includes('cuatro valores positivos') && textoHorasMetodologia.includes('no prueba abuso, irregularidad ni superación de un límite legal') && textoHorasMetodologia.includes('257 insuficientes'), 'Regla, mínimo, exclusión de ausencias y límite de interpretación documentados')
   const enlaceControl = await page.getByRole('link', { name: /Control JSON/ }).getAttribute('href')
   const respuestaControl = await context.request.get(new URL(enlaceControl, page.url()).href)
   check('control_agregados_json_disponible', respuestaControl.status() === 200, { estado: respuestaControl.status() })

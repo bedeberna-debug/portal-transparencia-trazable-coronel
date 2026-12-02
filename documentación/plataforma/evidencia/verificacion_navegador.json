@@ -1,5 +1,5 @@
 {
-  "fecha_verificacion": "2026-11-19T06:33:54.524Z",
+  "fecha_verificacion": "2026-11-28T17:09:50.977Z",
   "base": "http://127.0.0.1:7101",
   "build": "dist/ servido como sitio estático",
   "viewports": [
@@ -9,8 +9,8 @@
     1440
   ],
   "resumen": {
-    "controles": 150,
-    "aprobadas": 150,
+    "controles": 170,
+    "aprobadas": 170,
     "fallas": 0
   },
   "controles": [
@@ -18,8 +18,8 @@
       "control": "carga_inicial_liviana_y_diferida",
       "resultado": "APROBADO",
       "evidencia": {
-        "solicitudes": 18,
-        "bytes_codificados": 614570,
+        "solicitudes": 20,
+        "bytes_codificados": 753189,
         "explorador_precargado": false,
         "viewport_meta": true
       }
@@ -399,6 +399,62 @@
       "evidencia": "50 filas"
     },
     {
+      "control": "explorador_orden_inicial_periodo_desc_nombre_asc",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "visibles": 50,
+        "primero": "HON-202512-C4B6E094F1"
+      }
+    },
+    {
+      "control": "explorador_orden_global_bruto_asc_antes_de_paginar",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "orden": "bruto_asc",
+        "registros_subconjunto": 22940,
+        "comparados": 50,
+        "primero": "COT-202407-26460D3DF0"
+      }
+    },
+    {
+      "control": "explorador_orden_global_bruto_desc_antes_de_paginar",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "orden": "bruto_desc",
+        "registros_subconjunto": 22940,
+        "comparados": 50,
+        "primero": "HON-202402-AD6608B10A"
+      }
+    },
+    {
+      "control": "explorador_orden_global_horas_asc_antes_de_paginar",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "orden": "horas_asc",
+        "registros_subconjunto": 22940,
+        "comparados": 50,
+        "primero": "COT-202502-25E58C1E79"
+      }
+    },
+    {
+      "control": "explorador_orden_global_horas_desc_antes_de_paginar",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "orden": "horas_desc",
+        "registros_subconjunto": 22940,
+        "comparados": 50,
+        "primero": "CON-202412-AF6F27917E"
+      }
+    },
+    {
+      "control": "explorador_orden_global_horas_segunda_pagina",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "pagina": 2,
+        "comparados": 50
+      }
+    },
+    {
       "control": "explorador_paneles_plegados_chips_y_tabla_inmediata",
       "resultado": "APROBADO",
       "evidencia": "22.940 registros seleccionados Sin filtros activos Limpiar filtros"
@@ -461,7 +517,7 @@
       "evidencia": {
         "archivo": "personal_coronel_filtrado_2025-01_2025-12.csv",
         "registros": 476,
-        "columnas": "﻿\"registro_id\";\"id_trabajador\";\"anio\";\"mes_numero\";\"mes_nombre\";\"periodo\";\"categoria\";\"nombre_original\";\"estamento\";\"estamento_raw\";\"cargo_funcion\";\"grado_eus_jornada\";\"calificacion_profesional\";\"region\";\"fecha_inicio_raw\";\"fecha_inicio\";\"fecha_termino_raw\";\"fecha_termino\";\"fecha_termino_tipo\";\"observaciones\";\"asignaciones_especiales_raw\";\"asignaciones_decodificadas\";\"remuneracion_bruta_raw\";\"remuneracion_bruta_clp\";\"remuneracion_liquida_raw\";\"remuneracion_liquida_clp\";\"viaticos_raw\";\"viaticos_clp\";\"remuneracion_adicional_raw\";\"remuneracion_adicional_clp\";\"bonos_incentivos_raw\";\"bonos_incentivos_clp\";\"monto_desvinculacion_raw\";\"monto_desvinculacion_clp\";\"derecho_horas_extra\";\"horas_extra_diurnas_raw\";\"horas_extra_diurnas_clp\";\"horas_extra_diurnas_horas\";\"horas_extra_nocturnas_raw\";\"horas_extra_nocturnas_clp\";\"horas_extra_nocturnas_horas\";\"horas_extra_festivas_raw\";\"horas_extra_festivas_clp\";\"horas_extra_festivas_horas\";\"horas_extra_raw\";\"horas_extra_clp\";\"horas_extra_horas\";\"horas_extra_desagregacion\";\"tipo_pago\";\"descripcion_pago\";\"numero_cuotas_raw\";\"numero_cuotas\";\"enlace_funciones_desarrolladas_raw\";\"enlace_funciones_desarrolladas_url\";\"fuente_archivo\";\"fuente_ruta_relativa\";\"fuente_fila_csv\";\"fuente_sha256\";\"fuente_encoding\";\"fuente_separador\";\"version_esquema\";\"periodo_nominal_archivo\";\"rol_trayectoria\";\"regla_resolucion\";\"version_alterna_de\";\"motivo_version_alterna\";\"estamento_estimado\";\"estado_clasificacion_estimada\";\"regla_estamento_estimado\";\"origen_estamento_estimado\";\"justificacion_estamento_estimado\";\"cargo_normalizado_proyecto\";\"horas_extra_horas_total\";\"horas_extra_monto_total\";\"remuneracion_bruta_no_informa\""
+        "columnas": "﻿\"registro_id\";\"id_trabajador\";\"anio\";\"mes_numero\";\"mes_nombre\";\"periodo\";\"categoria\";\"nombre_original\";\"estamento\";\"estamento_raw\";\"cargo_funcion\";\"grado_eus_jornada\";\"calificacion_profesional\";\"region\";\"fecha_inicio_raw\";\"fecha_inicio\";\"fecha_termino_raw\";\"fecha_termino\";\"fecha_termino_tipo\";\"observaciones\";\"asignaciones_especiales_raw\";\"asignaciones_decodificadas\";\"remuneracion_bruta_raw\";\"remuneracion_bruta_clp\";\"remuneracion_liquida_raw\";\"remuneracion_liquida_clp\";\"viaticos_raw\";\"viaticos_clp\";\"remuneracion_adicional_raw\";\"remuneracion_adicional_clp\";\"bonos_incentivos_raw\";\"bonos_incentivos_clp\";\"monto_desvinculacion_raw\";\"monto_desvinculacion_clp\";\"derecho_horas_extra\";\"horas_extra_diurnas_raw\";\"horas_extra_diurnas_clp\";\"horas_extra_diurnas_horas\";\"horas_extra_nocturnas_raw\";\"horas_extra_nocturnas_clp\";\"horas_extra_nocturnas_horas\";\"horas_extra_festivas_raw\";\"horas_extra_festivas_clp\";\"horas_extra_festivas_horas\";\"horas_extra_raw\";\"horas_extra_clp\";\"horas_extra_horas\";\"horas_extra_desagregacion\";\"tipo_pago\";\"descripcion_pago\";\"numero_cuotas_raw\";\"numero_cuotas\";\"enlace_funciones_desarrolladas_raw\";\"enlace_funciones_desarrolladas_url\";\"fuente_archivo\";\"fuente_ruta_relativa\";\"fuente_fila_csv\";\"fuente_sha256\";\"fuente_encoding\";\"fuente_separador\";\"version_esquema\";\"periodo_nominal_archivo\";\"rol_trayectoria\";\"regla_resolucion\";\"version_alterna_de\";\"motivo_version_alterna\";\"estamento_estimado\";\"estado_clasificacion_estimada\";\"regla_estamento_estimado\";\"origen_estamento_estimado\";\"justificacion_estamento_estimado\";\"cargo_normalizado_proyecto\";\"horas_extra_horas_total\";\"horas_extra_monto_total\";\"horas_extra_estado_total\";\"remuneracion_bruta_no_informa\""
       }
     },
     {
@@ -471,6 +527,17 @@
         "columna_decodificada": true,
         "escape_csv": true,
         "sin_objetos_genericos": true
+      }
+    },
+    {
+      "control": "exportacion_csv_conserva_filtros_y_orden_global",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "orden": "bruto_desc",
+        "registros": 476,
+        "primero": "PLT-202503-5064740E65",
+        "ultimo": "PLT-202503-7C69FA14F4",
+        "no_informa_al_final": true
       }
     },
     {
@@ -494,9 +561,9 @@
       "evidencia": "Asignaciones especiales publicadas (_raw)\n-4\nConceptos de asignaciones especiales\n-4\nCódigo sin decodificar\nCódigo fuera del formato de secuencia entre paréntesis; se conserva literalmente y no se infiere su significado.\n"
     },
     {
-      "control": "honorarios_declara_horas_no_publicadas",
+      "control": "honorarios_declara_horas_no_aplicables",
       "resultado": "APROBADO",
-      "evidencia": "Métrica Horas extra, 2025"
+      "evidencia": "Horas extra: No aplica, sin convertir la ausencia en cero"
     },
     {
       "control": "cifras_secundarias_honorarios_con_fuente",
@@ -667,6 +734,74 @@
       "evidencia": "34 años visibles tras abrir"
     },
     {
+      "control": "estamental_selector_historico_horas_con_composicion",
+      "resultado": "APROBADO",
+      "evidencia": "Serie histórica apilada por estamento con horas extra"
+    },
+    {
+      "control": "estamental_horas_mes_todos_calza_json",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "periodo": "2025-12",
+        "estamentos": 7
+      }
+    },
+    {
+      "control": "estamental_umbral_tabla_casos_y_leyenda",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "casos": 4,
+        "esperados": 4
+      }
+    },
+    {
+      "control": "estamental_umbral_recalculo_independiente_exacto",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "n": 30,
+        "q1": 11.25,
+        "q3": 32.25,
+        "umbral": 63.75,
+        "casos": [
+          "PLT-202301-DF15A86418",
+          "PLT-202301-E4D9C03CE2"
+        ]
+      }
+    },
+    {
+      "control": "estamental_grupos_insuficientes_declarados",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "grupos_insuficientes": 2
+      }
+    },
+    {
+      "control": "estamental_horas_anual_declara_meses_y_suma_exacta",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "meses": [
+          "2023-01",
+          "2023-02",
+          "2023-03",
+          "2023-04",
+          "2023-05",
+          "2023-06",
+          "2023-07",
+          "2023-08",
+          "2023-09",
+          "2023-10",
+          "2023-11",
+          "2023-12"
+        ],
+        "alcance": "Período seleccionado: 2023; meses incluidos: ene 2023, feb 2023, mar 2023, abr 2023, may 2023, jun 2023, jul 2023, ago 2023, sep 2023, oct 2023, nov 2023, dic 2023. Los estados se contabilizan por separado; ninguna ausencia se convierte en cero."
+      }
+    },
+    {
+      "control": "estamental_filtro_estamento_individual_y_todos_disponible",
+      "resultado": "APROBADO",
+      "evidencia": "Filtro Administrativo aplicado; opción Todos conservada"
+    },
+    {
       "control": "grafico_movil_panel_etiquetas_y_ancho",
       "resultado": "APROBADO",
       "evidencia": {
@@ -735,6 +870,27 @@
       "resultado": "APROBADO",
       "evidencia": {
         "ruta": "/estamento/Honorarios",
+        "ancho_contenedor": 343,
+        "ancho_recharts": 341,
+        "espacio_muerto_derecho": 1,
+        "espacio_muerto_trazado": 0,
+        "ticks": 9,
+        "fuente_minima": 10,
+        "solapes": [],
+        "legible": true,
+        "ancho_completo": true
+      }
+    },
+    {
+      "control": "ficha_cobertura_movil_cerrada_con_rango_y_meses",
+      "resultado": "APROBADO",
+      "evidencia": "ene 2023 – dic 2025\n22 meses publicados"
+    },
+    {
+      "control": "grafico_movil_plt_2023_0032_etiquetas_y_ancho",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "ruta": "/ficha/PLT-2023-0032",
         "ancho_contenedor": 343,
         "ancho_recharts": 341,
         "espacio_muerto_derecho": 1,
@@ -836,6 +992,19 @@
       }
     },
     {
+      "control": "ficha_cobertura_desktop_desplegada",
+      "resultado": "APROBADO",
+      "evidencia": "Tres métricas reunidas en un desplegable abierto en escritorio"
+    },
+    {
+      "control": "ficha_selector_horas_distingue_no_aplica_y_ausencia",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "no_aplica": "2023-01\tPublicado\t—\tNo aplica\tJEFA DEPTO. GAB. PSICOTECNICO\t\nFuente",
+        "ausencia": "2023-08\tSin registro; no imputado\t—\tSin registro\t—\tSin fila fuente para este ID"
+      }
+    },
+    {
       "control": "ficha_asignaciones_nombres_raw_y_duplicado_preservado",
       "resultado": "APROBADO",
       "evidencia": {
@@ -906,7 +1075,12 @@
     {
       "control": "cargo_variante_conserva_grafias_y_normalizacion",
       "resultado": "APROBADO",
-      "evidencia": "Variante de escritura — detalles\n\nEl texto normalizado es idéntico; se conservan ambas grafías originales.\n\nPublicación anterior (2023-05): JEFA DEPTO. GAB. PSICOTECNICO\n\nNormalización usada solo para comparar: JEFA DEPARTAMENTO GABINETE PSICOTECNICO"
+      "evidencia": "Variante de escritura — detalles\n\nEl texto normalizado es idéntico; se conservan ambas grafías originales.\n\nPublicación anterior (2023-05): JEFA DEPTO. GAB. PSICOTECNICO\n\nNormalización usada solo para comparar: DEPARTAMENTO GABINETE JEFA PSICOTECNICO"
+    },
+    {
+      "control": "ficha_cero_informado_visible_y_distinto_de_ausencia",
+      "resultado": "APROBADO",
+      "evidencia": "2023-01\tPublicado\t0\tCero informado\tAUXILIAR DE SERVICIO\t\nFuente"
     },
     {
       "control": "cargo_posible_variante_requiere_verificacion",
@@ -929,12 +1103,29 @@
       "evidencia": "Límite de reconciliación visible en metodología"
     },
     {
-      "control": "metodologia_normalizacion_candidata_no_integrada",
+      "control": "metodologia_normalizacion_aprobada_e_integrada",
       "resultado": "APROBADO",
       "evidencia": {
-        "version_productiva": "modulo_personal_v1.4.0",
-        "estado": "31 candidatas; 0 integradas"
+        "version_productiva": "modulo_personal_v1.5.0",
+        "estado": {
+          "version_pipeline": "modulo_personal_v1.5.0",
+          "reporte_aprobado": "REPORTE_FUSIONES_CARGOS_v0_1_1_CANDIDATO.md",
+          "fusiones_aprobadas_integradas": 31,
+          "reglas": "Abreviaturas literales aprobadas y orden alfabético de tokens; sin similitud difusa ni equivalencias semánticas.",
+          "estados_en_fichas": {
+            "cambio_cargo": 3869,
+            "posible_variante": 580,
+            "primer_registro": 1068,
+            "sin_cambio": 16839,
+            "variante_escritura": 582
+          }
+        }
       }
+    },
+    {
+      "control": "metodologia_umbral_regla_y_limites",
+      "resultado": "APROBADO",
+      "evidencia": "Regla, mínimo, exclusión de ausencias y límite de interpretación documentados"
     },
     {
       "control": "control_agregados_json_disponible",
@@ -946,7 +1137,7 @@
     {
       "control": "metodologia_atribucion_d18_y_licencias_d16",
       "resultado": "APROBADO",
-      "evidencia": "Cómo citar\n\nFuente: Municipalidad de Coronel, datos de transparencia activa del portal municipal, organismo MU068, categoría y período del registro; archivo, fila CSV y huella SHA-256 indicados en cada cifra. Producto derivado: Portal de Transparencia Trazable, módulo Personal y Remuneraciones, esquema canónico v1.0.0 y versión modulo_personal_v1.4.0.\n\nFormatos\n\nJSON agregado y detalle anual para reutilización estructurada; exportación CSV del subconjunto filtrado con columnas de trazabilidad; CSV originales enlazados desde cada cifra.\n\nLicencia y atribución (D-16)\n\nEl código de la plataforma se publica bajo licencia MIT. Los datos agregados y artefactos derivados del proyecto —JSON y CSV exportables— se ofrecen bajo CC BY 4.0, con atribución al Portal de Transparencia Trazable. Estas licencias no se atribuyen al municipio ni modifican la condición de los datos originales, que son datos públicos obtenidos por transparencia activa conforme a la Ley 20.285."
+      "evidencia": "Cómo citar\n\nFuente: Municipalidad de Coronel, datos de transparencia activa del portal municipal, organismo MU068, categoría y período del registro; archivo, fila CSV y huella SHA-256 indicados en cada cifra. Producto derivado: Portal de Transparencia Trazable, módulo Personal y Remuneraciones, esquema canónico v1.0.0 y versión modulo_personal_v1.5.0.\n\nFormatos\n\nJSON agregado y detalle anual para reutilización estructurada; exportación CSV del subconjunto filtrado con columnas de trazabilidad; CSV originales enlazados desde cada cifra.\n\nLicencia y atribución (D-16)\n\nEl código de la plataforma se publica bajo licencia MIT. Los datos agregados y artefactos derivados del proyecto —JSON y CSV exportables— se ofrecen bajo CC BY 4.0, con atribución al Portal de Transparencia Trazable. Estas licencias no se atribuyen al municipio ni modifican la condición de los datos originales, que son datos públicos obtenidos por transparencia activa conforme a la Ley 20.285."
     },
     {
       "control": "ausencias_licencia_coherente_con_d16",
@@ -1416,12 +1607,12 @@
         {
           "documento": "Bitácora de construcción del módulo",
           "estado": 200,
-          "bytes": 43518
+          "bytes": 49225
         },
         {
           "documento": "Checklist de verificación de la beta",
           "estado": 200,
-          "bytes": 33742
+          "bytes": 37637
         },
         {
           "documento": "Glosario canónico de definiciones",

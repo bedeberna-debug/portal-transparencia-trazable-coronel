@@ -23,6 +23,8 @@ const documentos = readdirSync(join(dist, 'docs')).filter((name) => extname(name
 const meta = readJson(join(dataDir, 'meta.json'));
 const fuentes = readJson(join(dataDir, 'fuentes.json'));
 const estimado = readJson(join(dataDir, 'composicion_estamento_estimado.json'));
+const horasEstamento = readJson(join(dataDir, 'horas_extra_estamento_mensual.json'));
+const horasUmbral = readJson(join(dataDir, 'horas_extra_revision_umbral.json'));
 const navegador = readJson(join(evidenciaDir, 'verificacion_navegador.json'));
 const index = readFileSync(join(dist, 'index.html'), 'utf8');
 
@@ -83,6 +85,21 @@ const reporte = {
     cobertura: estimado.cobertura,
   },
   validacion_agregados: meta.validacion_agregados,
+  horas_extra_estamento: {
+    registros: horasEstamento.registros.length,
+    controles: horasEstamento.controles.length,
+    aprobadas: horasEstamento.controles.filter(control => control.resultado === 'APROBADO' && control.fallas === 0).length,
+    fallas: horasEstamento.controles.reduce((total, control) => total + control.fallas, 0),
+  },
+  horas_extra_revision_umbral: {
+    casos: horasUmbral.registros.length,
+    grupos: horasUmbral.grupos.length,
+    grupos_calculados: horasUmbral.grupos.filter(grupo => grupo.estado !== 'grupo_insuficiente').length,
+    grupos_insuficientes: horasUmbral.grupos.filter(grupo => grupo.estado === 'grupo_insuficiente').length,
+    controles: horasUmbral.controles.length,
+    aprobadas: horasUmbral.controles.filter(control => control.resultado === 'APROBADO' && control.fallas === 0).length,
+    fallas: horasUmbral.controles.reduce((total, control) => total + control.fallas, 0),
+  },
   ficha_individual: {
     ...meta.ficha_individual,
     archivos_json_individuales: fichasIndividuales,
@@ -90,10 +107,10 @@ const reporte = {
   verificacion_navegador: navegador.resumen,
 };
 
-const aprobado = reporte.json_raiz === 19
+const aprobado = reporte.json_raiz === 21
   && reporte.json_fichas === 1068
-  && reporte.json_total === 1087
-  && reporte.entradas_hash === 18
+  && reporte.json_total === 1089
+  && reporte.entradas_hash === 20
   && !reporte.meta_autorreferenciada
   && reporte.hashes_validos
   && reporte.hashes_fichas_validos
@@ -122,12 +139,23 @@ const aprobado = reporte.json_raiz === 19
   && reporte.validacion_agregados.controles === 77
   && reporte.validacion_agregados.aprobadas === 77
   && reporte.validacion_agregados.fallas === 0
+  && reporte.horas_extra_estamento.registros === 2278
+  && reporte.horas_extra_estamento.controles === 4
+  && reporte.horas_extra_estamento.aprobadas === 4
+  && reporte.horas_extra_estamento.fallas === 0
+  && reporte.horas_extra_revision_umbral.casos === 279
+  && reporte.horas_extra_revision_umbral.grupos === 609
+  && reporte.horas_extra_revision_umbral.grupos_calculados === 352
+  && reporte.horas_extra_revision_umbral.grupos_insuficientes === 257
+  && reporte.horas_extra_revision_umbral.controles === 5
+  && reporte.horas_extra_revision_umbral.aprobadas === 5
+  && reporte.horas_extra_revision_umbral.fallas === 0
   && reporte.ficha_individual.habilitada
   && reporte.ficha_individual.colisiones_id_periodo === 0
   && reporte.ficha_individual.colisiones_originales_id_periodo === 2
   && reporte.ficha_individual.archivos_json_individuales === 1068
-  && reporte.verificacion_navegador.controles === 150
-  && reporte.verificacion_navegador.aprobadas === 150
+  && reporte.verificacion_navegador.controles === 170
+  && reporte.verificacion_navegador.aprobadas === 170
   && reporte.verificacion_navegador.fallas === 0;
 reporte.resultado = aprobado ? 'APROBADO' : 'RECHAZADO';
 writeFileSync(join(evidenciaDir, 'verificacion_paquete.json'), `${JSON.stringify(reporte, null, 2)}\n`);
