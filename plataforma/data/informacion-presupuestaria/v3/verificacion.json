@@ -1,0 +1,95 @@
+{
+  "estado": "conforme",
+  "controles": {
+    "totales_anuales": "6/6; diferencia 0 CLP",
+    "filas_anuales": 72,
+    "filas_mensuales": 864,
+    "cortes_mensuales": 72,
+    "documentos_pdf_verificados_y_copiados": 141,
+    "raices_oficiales": {
+      "gastos": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34"
+      ],
+      "ingresos": [
+        "03",
+        "05",
+        "06",
+        "07",
+        "08",
+        "10",
+        "11",
+        "12",
+        "13",
+        "15"
+      ]
+    },
+    "negativos_conservados": [
+      {
+        "period": "2023-11",
+        "code": "21",
+        "flow": "gastos"
+      },
+      {
+        "period": "2023-12",
+        "code": "34",
+        "flow": "gastos"
+      },
+      {
+        "period": "2025-03",
+        "code": "34",
+        "flow": "gastos"
+      },
+      {
+        "period": "2024-11",
+        "code": "13",
+        "flow": "ingresos"
+      },
+      {
+        "period": "2025-12",
+        "code": "05",
+        "flow": "ingresos"
+      }
+    ],
+    "detalle_jerarquico": {
+      "integratedPendingValues": 75,
+      "integratedPendingCuts": 7,
+      "detailFiles": 6,
+      "quarantines": 4
+    },
+    "fuentes_inalteradas": true
+  },
+  "sha256_fuentes_antes_y_despues": {
+    "trabajo\\07_Información_Presupuestaria\\replanteamiento_v3\\agregados_anuales_candidatos_v3.csv": "1ac4d912bc1af9fcafc04ac020814b96d34d1994db95c57c6b0f1f61d33e8217",
+    "trabajo\\07_Información_Presupuestaria\\replanteamiento_v3\\agregados_mensuales_candidatos_v3.csv": "0f6beac7919690b9b3e69e301123fbb47ce9b58e661c7633f53db5c4a4e76d85",
+    "trabajo\\07_Información_Presupuestaria\\replanteamiento_v3\\catalogo_categorias_propuesto_v3.csv": "60e95df0b22903af8fa525948b49edaa929355a6cc8a45042fa809e849903edd",
+    "trabajo\\07_Información_Presupuestaria\\replanteamiento_v3\\universo_cuentas_v3.csv": "8676db6451e9ee06a360dcc556ce043e01ec9e20ecfa8a1a4bd900fcf6f33b14",
+    "trabajo\\07_Información_Presupuestaria\\replanteamiento_v3\\resumen_construccion_v3.json": "3e15679a3e0dcb57481731b37eba6ee43e71a28ea09334e52559bf909c3eab8d",
+    "datos procesados\\07_Información_Presupuestaria\\BEP_2023-2025_documentos_v1.csv": "550261c6c8b08d454c63ea64f3ff1b368cd4119138eb6bbaecd54f31c8d0446e",
+    "datos procesados\\07_Información_Presupuestaria\\ESP_2023-2025_documentos_v1.csv": "9efd0f7718eb1bb0d08994157871947253f739673ce01e263f6e4b808ef5bfec",
+    "plataforma\\data\\informacion-presupuestaria\\BEP\\2023\\gastos\\acumulado.json": "57e49789f9360536f56f794bed5dc0f82ea9b57b119c033088ca6e74e94dbfe7",
+    "plataforma\\data\\informacion-presupuestaria\\ESP\\2023\\gastos\\acumulado.json": "b97297201b3f80233531ab85f77e7e79f7ffab128ea7bcbd8b21da0c348806ed",
+    "plataforma\\data\\informacion-presupuestaria\\BEP\\2024\\gastos\\acumulado.json": "03b269edd2165cb8f093a4966f3500e4492ebcf8a6d17ab168eac41645c5ddc2",
+    "plataforma\\data\\informacion-presupuestaria\\ESP\\2024\\gastos\\acumulado.json": "d6d6b951780dac61a0953da5b96aacc4db45029e7f14c7fb5e96846ac8f1d36c",
+    "plataforma\\data\\informacion-presupuestaria\\BEP\\2025\\gastos\\acumulado.json": "876cc8afe7fe2810a431de4cf71c659b7a61cc42af561702c6a1569305879e3d",
+    "plataforma\\data\\informacion-presupuestaria\\ESP\\2025\\gastos\\acumulado.json": "36f7cb9f33f32424c421208949dfacde29350db5127b03b1fdc07b3dd6f08f76",
+    "plataforma\\data\\informacion-presupuestaria\\ESP\\2023\\ingresos\\acumulado.json": "601f92b0824b18f094966f9c7f967b8a05530940a49f3b97ce95d8a622744670",
+    "plataforma\\data\\informacion-presupuestaria\\ESP\\2024\\ingresos\\acumulado.json": "f0cedc90a7ec4ed2b707645f0c6a1126e25044c6075e5b21a71c45567407d2aa",
+    "plataforma\\data\\informacion-presupuestaria\\ESP\\2025\\ingresos\\acumulado.json": "b122429b826e7f19c2721daa357a4f8fe76a2eed99e52e119b8acd991c636fee",
+    "trabajo\\07_Información_Presupuestaria\\recuperacion_documental_v3\\parseo_aislado\\REGISTROS_VALIDACION_NO_CANONICA.csv": "aff6a66942c25adf2b879fab66fb07c1fb9e431b163724a27fe26aff1f9e2fb7",
+    "trabajo\\07_Información_Presupuestaria\\recuperacion_documental_v3\\parseo_aislado\\JERARQUIA_VALIDACION_NO_CANONICA.csv": "ce35fb3d2c55f161d3225bce982c5ff91d94020b13f0bd69c94e659ef2776101",
+    "trabajo\\07_Información_Presupuestaria\\recuperacion_documental_v3\\parseo_aislado\\ARITMETICA_VALIDACION_NO_CANONICA.csv": "9ef024f7e9a67c7335f5c62337a227bd05abb86bb44637db4d7f5d4091757936",
+    "trabajo\\07_Información_Presupuestaria\\recuperacion_documental_v3\\parseo_aislado\\TOTALES_VALIDACION_NO_CANONICA.csv": "3c66c14d1f5ea00fcfa9223d2924cf5bfdae988fea6f74557236752892a37963"
+  },
+  "sha256_presentacion": "c25b09015da8398f6b3af8d1ad92b4b74c26a9c71b1c5a3fc6a31fd5d2c8d6f9"
+}

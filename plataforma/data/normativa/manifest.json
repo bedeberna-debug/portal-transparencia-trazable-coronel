@@ -1,0 +1,338 @@
+{
+  "schema_version": "normativa_publica_v1.0.0",
+  "module": "normativa_y_estructura_organizacional",
+  "source_snapshot": "normativa_estructura_v1.0.0@2026-11-24",
+  "generated_at": "2026-11-25T08:51:33.935Z",
+  "fecha_corte": "2026-11-21",
+  "ultima_version_localizada": {
+    "documento_id": "doc_reg_0015_2025",
+    "numero": "0015/2025",
+    "fecha": "2025-11-03"
+  },
+  "fuentes_canonicas": {
+    "metadatos.json": {
+      "sha256": "f2cfa358bc8617556189ddc4ebbde4b153df8664e03006cbce1c5506b757da4c",
+      "bytes": 31758
+    },
+    "documentos.json": {
+      "sha256": "28db7e7bb3321f7afb3561da801ebf1ee3f98c158709ebbc2c5d12dca202256a",
+      "bytes": 154331
+    },
+    "disposiciones.json": {
+      "sha256": "1c0d75bf5115732e54aa3225bc2c08db6062478a23e6bc6dafe8350140eb21a0",
+      "bytes": 2257226
+    },
+    "unidades.json": {
+      "sha256": "e2ef642339550871cd25b24182241a2ba921a5b58a586d2b6bd901de37e7a627",
+      "bytes": 153143
+    },
+    "relaciones.json": {
+      "sha256": "2e0f29c98187a20c6c0541caf1e91b61eb5ba1bb03f1b9ee19ac9a542032927f",
+      "bytes": 781924
+    },
+    "funciones_atribuciones.json": {
+      "sha256": "e8028e112cfb405f17c6d5eab54e9c96bf8f8f19758be6fccb12a7c516bc82b0",
+      "bytes": 1980463
+    },
+    "eventos_estructurales.json": {
+      "sha256": "62101d30ecc96935e1089df7432e4afc0ebf00ee92eee7afe921e57f282232d8",
+      "bytes": 13784
+    },
+    "ausencias_anomalias.json": {
+      "sha256": "6ba667c462b4290fa8912f1a3f4844570d3823d07f93a60229c9843b111a1bc2",
+      "bytes": 10910
+    },
+    "cobertura_filas_fuente.json": {
+      "sha256": "589a966f2676653b5c75cf268b1bc2854a657a667f65b742ffa5675297c562cd",
+      "bytes": 532613
+    },
+    "clasificacion_tratamiento_documental.json": {
+      "sha256": "0c8dec49b6e638e6281c23be40b53c839b48eb2f6cd26612a0b49626bef1c00c",
+      "bytes": 854916
+    }
+  },
+  "fuentes_documentales": [
+    {
+      "id": "src_reglamento_2014_2018",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/Reglamento MUNICIPAL1 2014 Estructura Original.pdf",
+      "sha256": "cf97f8e9c524b8923ab3130aa9603987de8d6472c18127ddb9429ab12ac4576f",
+      "bytes": 3080907,
+      "fecha_obtencion_original": null
+    },
+    {
+      "id": "src_marco_normativo",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/Marco Normativo.csv",
+      "sha256": "ef1488c0c2edb76cca21e8e637c14240fefa168bc6b4f481bb401800a78962af",
+      "bytes": 41361,
+      "fecha_obtencion_original": null
+    },
+    {
+      "id": "src_potestades",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/Potestades, competencias, facultades, atribuciones y tareas.csv",
+      "sha256": "9f537c90da0b4dfc5cc2c34c417659c038a083949e7bbc44e29b2c6318cee894",
+      "bytes": 14821,
+      "fecha_obtencion_original": null
+    },
+    {
+      "id": "src_funciones_unidades",
+      "ruta": "datos crudos/03_Estructura_Organica_y_Facultades_Funciones_y_Atribuciones/Facultades, funciones y atribuciones de sus unidades u órganos internos/Facultades, funciones y atribuciones de sus unidades u órganos internos.csv",
+      "sha256": "4e02c990912cdfb8b742d2583827bc21c613361251e57347c6b7984ba778d7cc",
+      "bytes": 111981,
+      "fecha_obtencion_original": null
+    },
+    {
+      "id": "src_diario_oficial",
+      "ruta": "datos crudos/01_Actos_y_Documentos_Publicados_en_el_Diario_Oficial/Actos y documentos del organismo que hayan sido objeto de publicación en el Diario Oficial.csv",
+      "sha256": "075bfe3a6055bc16359fce098a4c31afb4c5eadf763116efda5858b6444c7cbb",
+      "bytes": 3408,
+      "fecha_obtencion_original": null
+    },
+    {
+      "id": "src_manual_tesoreria",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/MANUAL DEPARTAMENTO DE TESORERÍA.pdf",
+      "sha256": "fcfc1d01ec3a329ed21c107074a262e58f214fb8d394af1a4886757596fb7d3d",
+      "bytes": 396253,
+      "fecha_obtencion_original": null
+    },
+    {
+      "id": "src_reglamento_2025",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/Reglamento Municipal 015 2025 modificacion estructura.pdf",
+      "sha256": "cc3c8bb1a768990cbb47bc55abe4fcd15d05015ad5cb08cacccaf1fdbd1d57a4",
+      "bytes": 739668,
+      "fecha_obtencion_original": "2026-11-21"
+    },
+    {
+      "id": "src_ley_21744",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/preservacion_selectiva/ley_21744_idNorma_1213574.pdf",
+      "sha256": "96e928d9b2f02e866efacd2a24376049ef2fcb9a4b4902b46ca35fb1430311e0",
+      "bytes": 122418,
+      "fecha_obtencion_original": "2026-11-23"
+    },
+    {
+      "id": "src_ley_18695",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/preservacion_selectiva/ley_18695_idNorma_251693.pdf",
+      "sha256": "673fedc270bc251a7b931a781793202413e2e6660e55f98fb3ec7d30a6536346",
+      "bytes": 384230,
+      "fecha_obtencion_original": "2026-11-23"
+    },
+    {
+      "id": "src_reglamento_concejo_002_2021",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/preservacion_selectiva/reglamento_concejo_002_2021.pdf",
+      "sha256": "0082e73e2f96b5efc755c1a6d5e01442f524b7ce7ed300a573ced3ba267493ce",
+      "bytes": 784786,
+      "fecha_obtencion_original": "2026-11-23"
+    },
+    {
+      "id": "src_ley_15231",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/preservacion_selectiva/ley_15231_idNorma_12193.pdf",
+      "sha256": "1522f871bd2f8304e21f6e7e5c54e03826b2e5017f91d48d90013bd4bdd6ffab",
+      "bytes": 104171,
+      "fecha_obtencion_original": "2026-11-23"
+    },
+    {
+      "id": "src_lguc_dfl_458",
+      "ruta": "datos crudos/02_Potestades_y_Marco_Normativo/preservacion_selectiva/ley_general_urbanismo_dfl_458_idNorma_13560.pdf",
+      "sha256": "1e71e085a3430bf3f74e90c77b862e27d76cb1c80e8d098c62109707e181a304",
+      "bytes": 452847,
+      "fecha_obtencion_original": "2026-11-24"
+    }
+  ],
+  "clasificacion_documental": {
+    "A": 3,
+    "B": 7,
+    "C": 123,
+    "total": 133
+  },
+  "preservacion_selectiva": {
+    "fuentes_preservadas": 12,
+    "identidades_con_archivo": 10,
+    "archivos_fisicos_unicos": 8,
+    "pendientes_sin_url_autorizada": [
+      "doc_manual_tesoreria"
+    ]
+  },
+  "conteos": {
+    "canonicos": {
+      "documentos": 133,
+      "disposiciones": 1235,
+      "unidades": 174,
+      "funciones": 1107,
+      "eventos": 16,
+      "relaciones": 1309,
+      "anomalias": 18,
+      "coberturas": 316
+    },
+    "elegibles": {
+      "documentos": 133,
+      "disposiciones": 1235,
+      "unidades": 101,
+      "funciones_verificadas": 1107,
+      "eventos": 16,
+      "relaciones_estructurales": 202,
+      "anomalias": 18,
+      "coberturas": 316
+    },
+    "publicados": {
+      "documentos": 133,
+      "disposiciones": 1235,
+      "unidades": 101,
+      "funciones_verificadas": 1107,
+      "eventos": 16,
+      "relaciones_estructurales": 202,
+      "anomalias": 18,
+      "coberturas": 316
+    },
+    "excluidos": {
+      "unidades_uni_ref": 69,
+      "unidades_sin_relacion_estructural_publicable": 4,
+      "disposiciones_ocr_pendientes": 0,
+      "disposiciones_pendientes_texto_oficial": 0,
+      "funciones_pendientes": 0,
+      "relaciones_no_estructurales_o_pendientes": 1107
+    }
+  },
+  "versiones": {
+    "2014": {
+      "documento_id": "doc_reg_001_2014",
+      "fecha_documental": "2014-03-27",
+      "nodos_unidades": 95,
+      "aristas_dependencia": 90,
+      "aristas_inclusion": 2
+    },
+    "2018": {
+      "documento_id": "doc_reg_002_2018",
+      "fecha_documental": "2018-07-11",
+      "nodos_unidades": 95,
+      "aristas_dependencia": 90,
+      "aristas_inclusion": 2
+    },
+    "2025": {
+      "documento_id": "doc_reg_0015_2025",
+      "fecha_documental": "2025-11-03",
+      "nodos_unidades": 100,
+      "aristas_dependencia": 95,
+      "aristas_inclusion": 2
+    }
+  },
+  "inventario_pendiente": {
+    "funciones": 0,
+    "disposiciones_ocr": 0,
+    "referencias_texto_oficial": 0,
+    "antecedentes_referidos": 10
+  },
+  "exclusiones": [
+    {
+      "regla": "uni_ref_fuera_de_estructura",
+      "conteo": 69,
+      "efecto": "Menciones OCR sin alta ni dependencia; no son nodos estructurales."
+    },
+    {
+      "regla": "ocr_pendiente_sin_texto_publico",
+      "conteo": 0,
+      "efecto": "No se publica como disposición verificada ningún texto que permanezca pendiente de contraste."
+    },
+    {
+      "regla": "referencias_sin_texto_oficial",
+      "conteo": 0,
+      "efecto": "Se conservan como inventario, no como texto legal verificado."
+    },
+    {
+      "regla": "funciones_no_verificadas",
+      "conteo": 0,
+      "efecto": "Solo se publican cantidades agregadas de inventario pendiente."
+    },
+    {
+      "regla": "unidades_sin_relacion_estructural",
+      "conteo": 4,
+      "efecto": "Incluye identidades separadas sin relación estructural verificada; sus funciones contrastadas pueden consultarse sin crear una ficha estructural."
+    }
+  ],
+  "limitaciones": [
+    "La selección de una versión documental no equivale a certificar la estructura vigente actual.",
+    "La última versión localizada es 0015/2025, de 03-11-2025; no se ha realizado una determinación exhaustiva de vigencia.",
+    "La copia del acto 002/2018 es fragmentaria y conserva las páginas 110–113 del PDF compuesto.",
+    "Las fechas documentales no se presentan como fechas de inicio orgánico.",
+    "Las referencias nacionales no contrastadas permanecen como inventario pendiente.",
+    "Las funciones contrastadas de unidades sin relación estructural elegible no agregan nodos ni dependencias al mapa."
+  ],
+  "artefactos": {
+    "estructura.json": {
+      "sha256": "1e7ba6eeb52e20e042f9834978e24edc8347a8c30acd423fccc0c52c9781bd34",
+      "bytes": 255179
+    },
+    "documentos.json": {
+      "sha256": "43a8f6a8b725ed855e9752218498b689221e999e04b799a83d0060cb0ff62099",
+      "bytes": 2450405
+    },
+    "funciones_verificadas.json": {
+      "sha256": "cee1bffe4be0a8b953f11330d0059e1dc8f7494c908124fbbff5e603f272eeeb",
+      "bytes": 927408
+    },
+    "anomalias.json": {
+      "sha256": "cdc3396f2329112aa8d626c31b09baebbd8d6b2652be7b9f99f17d95bf22863d",
+      "bytes": 16963
+    }
+  },
+  "documentos_preservados": [
+    {
+      "documento_id": "doc_ley_15231",
+      "ruta_publica": "docs/normativa/doc_ley_15231.pdf",
+      "sha256": "1522f871bd2f8304e21f6e7e5c54e03826b2e5017f91d48d90013bd4bdd6ffab",
+      "bytes": 104171
+    },
+    {
+      "documento_id": "doc_manual_tesoreria",
+      "ruta_publica": "docs/normativa/doc_manual_tesoreria.pdf",
+      "sha256": "fcfc1d01ec3a329ed21c107074a262e58f214fb8d394af1a4886757596fb7d3d",
+      "bytes": 396253
+    },
+    {
+      "documento_id": "doc_marco_005",
+      "ruta_publica": "docs/normativa/doc_marco_005.pdf",
+      "sha256": "96e928d9b2f02e866efacd2a24376049ef2fcb9a4b4902b46ca35fb1430311e0",
+      "bytes": 122418
+    },
+    {
+      "documento_id": "doc_marco_012",
+      "ruta_publica": "docs/normativa/doc_marco_012.pdf",
+      "sha256": "673fedc270bc251a7b931a781793202413e2e6660e55f98fb3ec7d30a6536346",
+      "bytes": 384230
+    },
+    {
+      "documento_id": "doc_marco_018",
+      "ruta_publica": "docs/normativa/doc_marco_018.pdf",
+      "sha256": "0082e73e2f96b5efc755c1a6d5e01442f524b7ce7ed300a573ced3ba267493ce",
+      "bytes": 784786
+    },
+    {
+      "documento_id": "doc_marco_078",
+      "ruta_publica": "docs/normativa/doc_ley_15231.pdf",
+      "sha256": "1522f871bd2f8304e21f6e7e5c54e03826b2e5017f91d48d90013bd4bdd6ffab",
+      "bytes": 104171
+    },
+    {
+      "documento_id": "doc_marco_080",
+      "ruta_publica": "docs/normativa/doc_marco_080.pdf",
+      "sha256": "1e71e085a3430bf3f74e90c77b862e27d76cb1c80e8d098c62109707e181a304",
+      "bytes": 452847
+    },
+    {
+      "documento_id": "doc_reg_001_2014",
+      "ruta_publica": "docs/normativa/doc_reg_001_2014.pdf",
+      "sha256": "cf97f8e9c524b8923ab3130aa9603987de8d6472c18127ddb9429ab12ac4576f",
+      "bytes": 3080907
+    },
+    {
+      "documento_id": "doc_reg_0015_2025",
+      "ruta_publica": "docs/normativa/doc_reg_0015_2025.pdf",
+      "sha256": "cc3c8bb1a768990cbb47bc55abe4fcd15d05015ad5cb08cacccaf1fdbd1d57a4",
+      "bytes": 739668
+    },
+    {
+      "documento_id": "doc_reg_002_2018",
+      "ruta_publica": "docs/normativa/doc_reg_001_2014.pdf",
+      "sha256": "cf97f8e9c524b8923ab3130aa9603987de8d6472c18127ddb9429ab12ac4576f",
+      "bytes": 3080907
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "modulo": "Personal y Remuneraciones",
-  "version": "modulo_personal_v1.4.0",
+  "version": "modulo_personal_v1.5.0",
   "generado_desde": "canonico_v1.0.0",
-  "fecha_generacion": "2026-11-19T03:12:58-03:00",
+  "fecha_generacion": "2026-11-21T20:55:53-03:00",
   "periodo_inicio": "2023-01",
   "periodo_fin": "2025-12",
   "ultimo_periodo": "2025-12",
@@ -115,6 +115,39 @@
     },
     "limitacion": "La fuente publica qué conceptos aplican, no el monto de cada uno; los montos van incluidos en la remuneración bruta."
   },
+  "normalizacion_cargos": {
+    "version_pipeline": "modulo_personal_v1.5.0",
+    "reporte_aprobado": "REPORTE_FUSIONES_CARGOS_v0_1_1_CANDIDATO.md",
+    "fusiones_aprobadas_integradas": 31,
+    "reglas": "Abreviaturas literales aprobadas y orden alfabético de tokens; sin similitud difusa ni equivalencias semánticas.",
+    "estados_en_fichas": {
+      "cambio_cargo": 3869,
+      "posible_variante": 580,
+      "primer_registro": 1068,
+      "sin_cambio": 16839,
+      "variante_escritura": 582
+    }
+  },
+  "horas_extra": {
+    "artefacto_estamento": "horas_extra_estamento_mensual.json",
+    "artefacto_revision": "horas_extra_revision_umbral.json",
+    "controles_estamento": {
+      "controles": 4,
+      "aprobadas": 4,
+      "fallas": 0
+    },
+    "revision_umbral": {
+      "grupos": 609,
+      "grupos_calculados": 352,
+      "grupos_insuficientes": 257,
+      "casos_sobre_umbral": 279,
+      "controles": 5,
+      "aprobadas": 5,
+      "fallas": 0
+    },
+    "regla_umbral": "Q3 + 1,5 × IQR; cuartiles lineales; solo horas informadas > 0; mínimo 4 registros positivos por mes, categoría, dimensión y estamento.",
+    "leyenda_revision": "Señal estadística para orientar revisión; no prueba abuso, irregularidad ni superación de un límite legal."
+  },
   "licencias": {
     "decision": "D-16",
     "codigo": "MIT",
@@ -129,75 +162,83 @@
   "artefactos": {
     "asignaciones_indice.json": {
       "bytes": 211766,
-      "sha256": "cbfc1c96fac3207bdea98dda561337626aaf6b1b608d4db107424a75276c03f2"
+      "sha256": "4d6ad1727b9cbd3fda139ca1b2b9d76b8cf61a98e638076b627d6797794d69be"
     },
     "ausencias.json": {
       "bytes": 20301,
-      "sha256": "5facdf5e2c7285f1fad0a26721f2ce510062b22aa15c2f6baba9b8b67a4db4c0"
+      "sha256": "94e7e60cbea513fa667b3f7c5cf9d28a7742fb21c012623454bc57df23374b6d"
     },
     "catalogo_estamentos.json": {
       "bytes": 4370,
-      "sha256": "d5176129dfff0d8ba19cb95b6455819ec363436493ccdcf7a495d4ac41aa38fd"
+      "sha256": "a21725a4bdfcd0b368165121f9f9f465280e5eeba915c9a8c4018c66f0ddc9a5"
     },
     "codigo_desvinculacion_mensual.json": {
       "bytes": 52539,
-      "sha256": "d8b12f32462d281941bea08efb5cf2464c3b4f931d6ccde859cc3297871028e0"
+      "sha256": "3aa6073e6e326576be326fb8f38ff6cef48c53e17d32abcb68343f84dfc2cf17"
     },
     "composicion_estamento.json": {
       "bytes": 1009179,
-      "sha256": "aa4107bcd261ffcd5eb05e1248df919fe83d6b62c5647faae210dbd876400638"
+      "sha256": "fde7b9f384772af0de51c8223dedde34691a4c62ab2a287dc01811e4ed394f4d"
     },
     "composicion_estamento_estimado.json": {
       "bytes": 594974,
-      "sha256": "50a1c8f81ca0bddc7ecbec05da05bc709f29e213bc595a7db746489e5e5c93e3"
+      "sha256": "d346c5e7937c85bf69a9452910a68d682c2c9c4b82324cbb24af9c7311ebfa40"
     },
     "composicion_genero_agregada.json": {
       "bytes": 1082589,
-      "sha256": "d893045e43f140eb795b35022a366100a2f1604e16612e61bd049e21b7cdda53"
+      "sha256": "df4d742031458e27ebf6647d76195c48be9c43d38e3a94d801503f08c97a581e"
     },
     "explorador_2023.json": {
-      "bytes": 21981951,
-      "sha256": "ae10da77e1bac5ebc45bade585049fcc0280db995142b7663e8333b2895fabc4"
+      "bytes": 22301401,
+      "sha256": "2cee61986d411b8b8f9dfcf7bad3c1f676ac49e4fe5b34e9edbe517e9cdaff25"
     },
     "explorador_2024.json": {
-      "bytes": 24091720,
-      "sha256": "3a80af65872a9c5089123b8a4cd0fc8851c8f6e5158c153453534322c7824c74"
+      "bytes": 24420524,
+      "sha256": "4332c3a6e42f81ef862fbef60c05b751033e85557c5093d45b634867e51c76b7"
     },
     "explorador_2025.json": {
-      "bytes": 25041228,
-      "sha256": "983c768d3f75952ba54b176c2c599cc168808a07e1babe03dca98fa73d141bf5"
+      "bytes": 25379583,
+      "sha256": "5e7561428777a67cfd758f26371a96141d7bf50163d6d92bd11234ce01ff9d38"
     },
     "fichas_estado.json": {
-      "bytes": 412189,
-      "sha256": "003b5f6a372ed5d7e7ca490507196c23bbba206bcebfbce7eae0a02e98ef1a06"
+      "bytes": 412713,
+      "sha256": "b643584a05e7edc190ae6c334f6d0f1cc288abafd3f76162d481ce1437794bc8"
     },
     "fuentes.json": {
       "bytes": 144657,
-      "sha256": "14d81fd9671fdfc0fa35b434d1a8877ea940ba677e3fc1abb5b87a662a4cca7f"
+      "sha256": "d3631924a687d6badd6052a9eb7b018df6387cd4f8f7d4f680cdd0e66eca92c3"
     },
     "glosario_definiciones.json": {
       "bytes": 8386,
-      "sha256": "0a4bdf830e19c0434fb114b023c69d988fa69d0cc32dcf00a5a345f8ec033c40"
+      "sha256": "dbb18962d657dfb8d4ea514c2f1a2e1d5872f43ce968374a61009b8af4f7ae2d"
+    },
+    "horas_extra_estamento_mensual.json": {
+      "bytes": 2152025,
+      "sha256": "bd19631950aa6cab4ee8984aee38ca71d1e55dd26e00ec28c50c4c4262a25f62"
     },
     "horas_extra_mensual.json": {
       "bytes": 1248954,
-      "sha256": "beb47ab7c468231f24d83ab7637ae81884aa9b69b2d4267c9a83aac4977c2a31"
+      "sha256": "86337b3d3a12829a89ab5cc8686f690ff4a3542867c0348fb2750556ff071f8f"
+    },
+    "horas_extra_revision_umbral.json": {
+      "bytes": 869539,
+      "sha256": "287bd7a95093efd8a2e07ea0dab593561b1629db856b4c08d995066126b23115"
     },
     "panel_general_mensual.json": {
       "bytes": 604989,
-      "sha256": "91e98b52cc925f4251df98d342ea0c3d422ba79df40a7e7c8023fdb1d0820a3d"
+      "sha256": "c8238aad1c73ac0445a019edcc54d2401db9c26dd8d6153f17f1087ae4443714"
     },
     "resumen_estamental.json": {
       "bytes": 126774,
-      "sha256": "2a16abbf0a2f16a7917cf86f3d0aba3f1325ff8770c201e846943f4b2dc2191a"
+      "sha256": "bac94ce8c4c6d015cc105ff7b03be7b2a322d898bf54134beea5ba32f7a6f84d"
     },
     "validacion_agregados.json": {
       "bytes": 16702,
-      "sha256": "77f4c52ad62b8b3f0aa18154efddc962256061aff87ffb645ab41d6a659908c2"
+      "sha256": "5e4a3f7184395db261e3aabc924acb7ffa0181a8343d39e6bd22b7e10c915048"
     },
     "validacion_unicidad.json": {
       "bytes": 1907,
-      "sha256": "e27c35e16703a4de5f3f9d66d6b253f8c1e6500dbce0fabd95eb717467a92b12"
+      "sha256": "f0b33db9e2995f386e3a4a317c7e51546548000a175e9e1971913d5b0ffcf39d"
     }
   }
 }

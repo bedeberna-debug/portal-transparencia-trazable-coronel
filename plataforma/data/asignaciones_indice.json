@@ -68,8 +68,8 @@
     "nombres": "Transcritos desde la hoja oficial, sin normalizar ortografía ni completar significados"
   },
   "generado_desde": "canonico_v1.0.0",
-  "version_pipeline": "modulo_personal_v1.4.0",
-  "fecha_generacion": "2026-11-19T03:12:58-03:00",
+  "version_pipeline": "modulo_personal_v1.5.0",
+  "fecha_generacion": "2026-11-21T20:55:53-03:00",
   "insumo_proyecto": {
     "ruta_relativa": "documentación\\04_Personal_y_Remuneraciones\\asignaciones_indice.json",
     "sha256": "185b40dcdd929274521bbe1b7af452d34442e019e480ed5db83fcc5daee480ab",

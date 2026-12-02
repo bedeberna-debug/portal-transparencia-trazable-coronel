@@ -1,0 +1,371 @@
+{
+  "schema_version": "normativa_anomalias_publica_v1.0.0",
+  "anomalias": [
+    {
+      "id": "aus_001",
+      "tipo": "busqueda_no_exhaustiva",
+      "descripcion": "No se realizó una búsqueda exhaustiva de modificaciones posteriores al 03-11-2025 ni de toda publicación municipal externa.",
+      "referencias": [
+        "doc_reg_0015_2025"
+      ],
+      "impacto": "No puede afirmarse que la versión 0015/2025 sea la estructura vigente al corte ni que no existan actos posteriores.",
+      "accion_pendiente": "Revisión del propietario y, si el vacío persiste, solicitar texto refundido, modificaciones posteriores y organigrama actual.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "aus_002",
+      "tipo": "documento_ausente",
+      "descripcion": "No está preservado un texto refundido, coordinado y sistematizado ni un organigrama institucional actual con acto de aprobación.",
+      "referencias": [
+        "doc_reg_001_2014",
+        "doc_reg_002_2018",
+        "doc_reg_0015_2025"
+      ],
+      "impacto": "La estructura actual solo puede reconstruirse hasta la última versión localizada, con vacíos y conflictos explícitos.",
+      "accion_pendiente": "Candidato a transparencia pasiva: texto refundido, actos posteriores y organigrama vigente con sus instrumentos de aprobación.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "aus_003",
+      "tipo": "copia_fragmentaria",
+      "descripcion": "La copia del Reglamento 002/2018 comienza en VISTOS y conserva solamente las páginas 110–113 del PDF compuesto.",
+      "referencias": [
+        "doc_reg_002_2018",
+        "disp_2018_art_01",
+        "disp_2018_art_06_46bis"
+      ],
+      "impacto": "Las operaciones estructurales visibles están verificadas, pero no puede descartarse contenido adicional en la parte faltante.",
+      "accion_pendiente": "Obtener copia íntegra del acto 002/2018 y su publicación o toma de razón, si corresponde.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "aus_004",
+      "tipo": "aprobacion_y_vigencia_no_verificadas",
+      "descripcion": "El Manual de Tesorería carece de acto de aprobación y versión vigente verificada; sus metadatos Word no prueban dictación.",
+      "referencias": [
+        "doc_manual_tesoreria"
+      ],
+      "impacto": "No se usa como evidencia de alta, dependencia o vigencia orgánica.",
+      "accion_pendiente": "Vincular con TP-19 sin duplicarla; solicitar instrumento de aprobación y versión vigente si coordinación lo incorpora al alcance.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "aus_005",
+      "tipo": "antecedentes_previos_no_preservados",
+      "descripcion": "Los cinco oficios y cinco acuerdos municipales mencionados en los VISTOS 3 a 9 del acto 0015/2025 están individualizados como antecedentes referidos, pendientes de obtención; no se crean como documentos verificados.",
+      "referencias": [
+        "doc_reg_0015_2025",
+        "disp_2025_vistos_3",
+        "disp_2025_vistos_4",
+        "disp_2025_vistos_5",
+        "disp_2025_vistos_6",
+        "disp_2025_vistos_7",
+        "disp_2025_vistos_8",
+        "disp_2025_vistos_9"
+      ],
+      "impacto": "Sus fechas no se usan como inicio orgánico ni como fecha de incorporación reglamentaria; no se reconstruye la cadena administrativa previa ni se prueba la creación material. La fecha documental de incorporación al reglamento permanece 03-11-2025.",
+      "accion_pendiente": "Revisión del propietario y obtención de los diez antecedentes si coordinación requiere reconstruir la cadena administrativa previa; no se envía una solicitud en esta fase.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "aus_006",
+      "tipo": "textos_nacionales_no_contrastados",
+      "descripcion": "Las referencias nacionales de Potestades y Funciones proceden de CSV; sus textos oficiales no fueron preservados ni contrastados.",
+      "referencias": [
+        "src_potestades",
+        "src_funciones_unidades"
+      ],
+      "impacto": "Los textos permanecen como inventario municipal pendiente de texto oficial; no se declara exhaustividad del derecho nacional.",
+      "accion_pendiente": "Contrastar cada cita con publicación oficial en una fase posterior, sin sustituir silenciosamente el texto inventariado.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "ano_001",
+      "tipo": "mojibake_de_origen",
+      "descripcion": "El CSV de Potestades contiene caracteres dañados de origen.",
+      "referencias": [
+        "src_potestades"
+      ],
+      "impacto": "El texto no es publicable como transcripción legal verificada; se preserva para trazabilidad.",
+      "accion_pendiente": "Contrastar con la Ley 18.695 y LGUC antes de producir texto ciudadano.",
+      "estado": "registrado"
+    },
+    {
+      "id": "ano_002",
+      "tipo": "numeracion_documental",
+      "descripcion": "En el Reglamento 001/2014 el articulado visible salta del artículo 29 al 31; no aparece el artículo 30.",
+      "referencias": [
+        "doc_reg_001_2014",
+        "disp_2014_art_29",
+        "disp_2014_art_31"
+      ],
+      "impacto": "No debe inventarse una disposición 30 ni atribuirle funciones.",
+      "accion_pendiente": "Confirmar la anomalía contra una copia íntegra o texto refundido cuando se obtenga.",
+      "estado": "registrado"
+    },
+    {
+      "id": "ano_003",
+      "tipo": "conflicto_interno_denominacion",
+      "descripcion": "En 2014 el artículo 6 usa ‘Dirección de Aseo y Ornato’, mientras el artículo 8 usa la forma combinada con Medio Ambiente.",
+      "referencias": [
+        "uni_aseo_ornato",
+        "disp_2014_art_06_estructura",
+        "disp_2014_art_08_estructura"
+      ],
+      "impacto": "La denominación 2014 no se homologa silenciosamente; el renombre expreso de 2018 se conserva como evento separado.",
+      "accion_pendiente": "Revisión del propietario y contraste con texto refundido o copia oficial adicional.",
+      "estado": "pendiente_revision"
+    },
+    {
+      "id": "ano_004",
+      "tipo": "conflicto_dependencia",
+      "descripcion": "El VISTOS 8 de 2025 menciona Derechos Humanos bajo DIDECO, pero la regla operativa del artículo 3B la incorpora bajo Protección Social.",
+      "referencias": [
+        "uni_oficina_derechos_humanos",
+        "disp_2025_vistos_8",
+        "disp_2025_art_03b"
+      ],
+      "impacto": "Solo se modela la dependencia operativa bajo Protección Social; subsiste un conflicto documental que impide presentar la relación como pacífica.",
+      "accion_pendiente": "Revisión jurídica del propietario y contraste con texto refundido o acto aclaratorio.",
+      "estado": "pendiente_revision"
+    },
+    {
+      "id": "ano_005",
+      "tipo": "enlace_compartido_sospechoso",
+      "descripcion": "Las filas físicas 45 y 46 del Marco Normativo, sobre Mercado Municipal y teléfonos móviles, comparten el mismo enlace Dropbox.",
+      "referencias": [
+        "src_marco_normativo:45",
+        "src_marco_normativo:46"
+      ],
+      "impacto": "No puede asegurarse que el enlace corresponda a ambos actos; no se corrige por supuestos.",
+      "accion_pendiente": "Revisar el enlace con el propietario antes de descargar o atribuir contenido.",
+      "estado": "pendiente_revision"
+    },
+    {
+      "id": "ano_006",
+      "tipo": "unidades_funcionales_sin_alta_estructural",
+      "descripcion": "Algunas unidades aparecen solo en el articulado funcional OCR y no en las enumeraciones de los artículos 6–8.",
+      "referencias": [
+        "src_reglamento_2014_2018"
+      ],
+      "impacto": "Reciben identificadores uni_ref_* sin alta ni dependencia; su pertenencia orgánica queda pendiente.",
+      "accion_pendiente": "Contraste visual individual y revisión de identidad antes de incorporarlas a una futura vista.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "ide_001",
+      "tipo": "identidad_ambigua",
+      "descripcion": "‘Departamento Gestión Interna’ y ‘Departamento de Gestión Municipal Interna’ no se declaran equivalentes por similitud.",
+      "referencias": [
+        "uni_gestion_interna"
+      ],
+      "impacto": "Las menciones no respaldadas permanecen separadas como uni_ref_* y no heredan dependencias.",
+      "accion_pendiente": "Contrastar rótulos y contexto en las páginas originales; resolver solo con disposición expresa.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "ide_002",
+      "tipo": "identidad_ambigua",
+      "descripcion": "‘Oficina Municipal de Intermediación Laboral’ y posibles menciones a ‘Información Laboral’ no se fusionan por parecido.",
+      "referencias": [
+        "uni_omil"
+      ],
+      "impacto": "No se trasladan funciones ni dependencias entre denominaciones no conciliadas.",
+      "accion_pendiente": "Revisión visual y documental de cada mención.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "ide_003",
+      "tipo": "identidad_ambigua",
+      "descripcion": "‘Departamento Urbanización’ y posibles referencias a ‘Urbanismo’ permanecen como identidades no resueltas.",
+      "referencias": [
+        "uni_urbanizacion"
+      ],
+      "impacto": "Se evita una equivalencia orgánica no demostrada.",
+      "accion_pendiente": "Contrastar artículo y página antes de cualquier unificación.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "ide_004",
+      "tipo": "identidad_ambigua",
+      "descripcion": "Las referencias a Programas de Desarrollo Social como departamento u oficina no se homologan sin respaldo.",
+      "referencias": [
+        "uni_programas_desarrollo_social"
+      ],
+      "impacto": "El tipo y la identidad de menciones divergentes quedan pendientes.",
+      "accion_pendiente": "Revisar los rótulos originales y los actos de modificación.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "ide_005",
+      "tipo": "identidades_separadas",
+      "descripcion": "‘Dirección de Salud y Educación’ del CSV no se fusiona con los Departamentos de Educación y Salud del artículo 8.",
+      "referencias": [
+        "uni_salud_educacion_csv",
+        "uni_departamento_educacion",
+        "uni_departamento_salud"
+      ],
+      "impacto": "La atribución legal del CSV queda asociada a una denominación separada; no altera la estructura reglamentaria.",
+      "accion_pendiente": "Determinar con documentos oficiales si existe correspondencia orgánica; mientras tanto conservar las tres identidades.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "ano_007",
+      "tipo": "fechas_y_procedencia_original_incompletas",
+      "descripcion": "Las copias locales iniciales no registran fecha de descarga original; solo se declara su incorporación al workspace.",
+      "referencias": [
+        "src_reglamento_2014_2018",
+        "src_marco_normativo",
+        "src_potestades",
+        "src_funciones_unidades",
+        "src_diario_oficial",
+        "src_manual_tesoreria"
+      ],
+      "impacto": "La antigüedad de captura no se confunde con las fechas jurídicas de los documentos.",
+      "accion_pendiente": "El propietario puede aportar historial de descarga si necesita acreditar custodia anterior.",
+      "estado": "registrado"
+    }
+  ],
+  "antecedentes_referidos": [
+    {
+      "id": "ant_2025_01",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Oficio ordinario",
+      "numero": "742",
+      "fecha": "2021-06-29",
+      "materia": "Solicitud de acuerdo para Dirección de Seguridad Pública",
+      "disposicion_referente_id": "disp_2025_vistos_3",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_02",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Oficio ordinario",
+      "numero": "779/2021",
+      "fecha": "2021-07-06",
+      "materia": "Solicitud de acuerdo para Dirección de Cultura, Arte y Patrimonio",
+      "disposicion_referente_id": "disp_2025_vistos_3",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_03",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Acuerdo del Concejo Municipal",
+      "numero": "Sesión Ordinaria 001",
+      "fecha": "2021-07-07",
+      "materia": "Creación referida de Dirección de Seguridad Pública",
+      "disposicion_referente_id": "disp_2025_vistos_4",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_04",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Acuerdo del Concejo Municipal",
+      "numero": "Sesión Ordinaria 003",
+      "fecha": "2021-07-20",
+      "materia": "Creación referida de Dirección de Cultura, Arte y Patrimonio",
+      "disposicion_referente_id": "disp_2025_vistos_5",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_05",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Oficio ordinario",
+      "numero": "327/2022",
+      "fecha": "2022-03-10",
+      "materia": "Solicitud de acuerdo para Departamento de la Mujer y Equidad de Género",
+      "disposicion_referente_id": "disp_2025_vistos_6",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_06",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Oficio ordinario",
+      "numero": "1.171/2023",
+      "fecha": "2023-08-21",
+      "materia": "Solicitud de acuerdo para Oficina de Derechos Humanos",
+      "disposicion_referente_id": "disp_2025_vistos_6",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_07",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Oficio ordinario",
+      "numero": "016/2025",
+      "fecha": "2025-01-03",
+      "materia": "Solicitud de acuerdo para Unidad de Gestión del Riesgo de Desastres",
+      "disposicion_referente_id": "disp_2025_vistos_6",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_08",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Acuerdo del Concejo Municipal",
+      "numero": "Sesión Ordinaria 26",
+      "fecha": "2022-03-15",
+      "materia": "Creación referida de Departamento de la Mujer y Equidad de Género bajo DIDECO",
+      "disposicion_referente_id": "disp_2025_vistos_7",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_09",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Acuerdo del Concejo Municipal",
+      "numero": "Sesión Ordinaria 78",
+      "fecha": "2023-08-29",
+      "materia": "Creación referida de Oficina de Derechos Humanos bajo DIDECO",
+      "disposicion_referente_id": "disp_2025_vistos_8",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    },
+    {
+      "id": "ant_2025_10",
+      "documento_referente_id": "doc_reg_0015_2025",
+      "tipo": "Acuerdo del Concejo Municipal",
+      "numero": "Sesión Ordinaria 004",
+      "fecha": "2025-01-07",
+      "materia": "Creación referida de Unidad de Gestión del Riesgo de Desastres bajo Seguridad Pública",
+      "disposicion_referente_id": "disp_2025_vistos_9",
+      "estado_obtencion": "pendiente_de_obtencion",
+      "preservado": false,
+      "estado_verificacion": "referido_en_vistos_acto_no_preservado"
+    }
+  ],
+  "candidatos_transparencia_pasiva": [
+    {
+      "id": "candidato_aus_001",
+      "anomalia_id": "aus_001",
+      "materia": "Revisión del propietario y, si el vacío persiste, solicitar texto refundido, modificaciones posteriores y organigrama actual.",
+      "estado": "candidato_no_enviado"
+    },
+    {
+      "id": "candidato_aus_002",
+      "anomalia_id": "aus_002",
+      "materia": "Candidato a transparencia pasiva: texto refundido, actos posteriores y organigrama vigente con sus instrumentos de aprobación.",
+      "estado": "candidato_no_enviado"
+    },
+    {
+      "id": "candidato_aus_004",
+      "anomalia_id": "aus_004",
+      "materia": "Vincular con TP-19 sin duplicarla; solicitar instrumento de aprobación y versión vigente si coordinación lo incorpora al alcance.",
+      "estado": "candidato_no_enviado"
+    }
+  ]
+}
