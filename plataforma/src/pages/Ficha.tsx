@@ -4,6 +4,8 @@ import { Link, useParams } from 'react-router'
 import { CartesianGrid, Line, LineChart, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { CommonData, FichaData, TrayectoriaEntry } from '../types'
 import { combineTraces, compactMoney, decimal, loadFicha, money, number, periodLabel, publicUrl, recordTrace } from '../lib/data'
+import { estadoHorasLabel } from '../lib/format'
+import { useIsMobile } from '../hooks/use-mobile'
 import { DataDisclosure, Loading, Metric, Notice, PageHeading, SectionHeading, ZeroNote } from '../components/Common'
 import { GlossaryCard } from '../components/Glossary'
 import { SourceButton } from '../components/Source'
@@ -34,20 +36,31 @@ export default function Ficha({ data }: { data: CommonData }) {
 }
 
 function FichaPublicada({ ficha, data }: { ficha: FichaData; data: CommonData }) {
+  const isMobile = useIsMobile()
+  const [metricaTrayectoria, setMetricaTrayectoria] = useState<'bruto' | 'horas'>('bruto')
   const publicadas = useMemo(() => ficha.trayectoria.filter((entry): entry is TrayectoriaEntry & { registro: NonNullable<TrayectoriaEntry['registro']> } => Boolean(entry.registro)), [ficha])
   const alternas = useMemo(() => ficha.trayectoria.flatMap(entry => entry.versiones_alternas), [ficha])
   const trazabilidad = useMemo(() => combineTraces([...publicadas.map(entry => recordTrace(entry.registro)), ...alternas.map(recordTrace)]), [publicadas, alternas])
-  const cambiosCargo = useMemo(() => publicadas.filter(entry => entry.registro.analisis_cargo?.estado === 'cambio_cargo'), [publicadas])
-  const conHoras = useMemo(() => publicadas.filter(entry => (entry.registro.horas_extra_horas_total || 0) > 0), [publicadas])
-  const chartRows = ficha.trayectoria.map(entry => ({
-    periodo: entry.periodo,
-    bruto: entry.registro && entry.registro.remuneracion_bruta_clp > 0 ? entry.registro.remuneracion_bruta_clp : null,
-  }))
+  const cambiosCargo = useMemo(() => publicadas.filter(entry => entry.registro.analisis_cargo?.estado === 'cambio_cargo' && entry.registro.remuneracion_bruta_clp > 0), [publicadas])
+  const conHoras = useMemo(() => publicadas.filter(entry => (entry.registro.horas_extra_horas_total || 0) > 0 && entry.registro.remuneracion_bruta_clp > 0), [publicadas])
+  const chartRows = ficha.trayectoria.map(entry => {
+    const row = entry.registro
+    const horasInformadas = row && ['positivo_informado', 'cero_informado'].includes(row.horas_extra_estado_total || '')
+    return {
+      periodo: entry.periodo,
+      label: periodLabel(entry.periodo),
+      shortLabel: `${periodLabel(entry.periodo).slice(0, 3)} ${entry.periodo.slice(2, 4)}`,
+      valor: metricaTrayectoria === 'bruto'
+        ? row && row.remuneracion_bruta_clp > 0 ? row.remuneracion_bruta_clp : null
+        : horasInformadas ? row.horas_extra_horas_total : null,
+    }
+  })
   const primerPeriodo = publicadas[0]?.periodo
   const ultimoPeriodo = publicadas.at(-1)?.periodo
   const ceros = publicadas.filter(entry => entry.registro.remuneracion_bruta_clp === 0).length
   const tieneEstimado = data.meta.estamento_estimado.categorias_cubiertas.includes(ficha.categoria)
   const estimados = [...new Set(publicadas.map(entry => entry.registro.estamento_estimado || 'No clasificable'))].sort()
+  const chartX = (periodo: string) => isMobile ? `${periodLabel(periodo).slice(0, 3)} ${periodo.slice(2, 4)}` : periodLabel(periodo)
 
   return <div className="container page wide-page ficha-page">
     <Link className="back-link" to={`/explorador?categoria=${encodeURIComponent(ficha.categoria)}`}><ArrowLeft size={16} /> Volver a {ficha.categoria}</Link>
@@ -66,32 +79,37 @@ function FichaPublicada({ ficha, data }: { ficha: FichaData; data: CommonData })
     <details className="trajectory-convention"><summary>Convención de trayectoria D-15 — detalles</summary><div><GlossaryCard entries={data.glosario} term="Trayectoria (convención D-15)" /><p>{ficha.nota_reconciliacion}</p><p>La selección por coincidencia entre período de contenido y archivo nominal es una convención de visualización; no declara cuál versión es jurídicamente correcta.</p></div></details>
 
     <section className="data-section" aria-labelledby="resumen-ficha">
-      <SectionHeading title="Cobertura de la trayectoria" description="36 meses considerados, de enero de 2023 a diciembre de 2025." action={<a className="button secondary small" href={publicUrl(`data/fichas/${ficha.id_trabajador}.json`)} target="_blank" rel="noreferrer">JSON de la ficha</a>} />
-      <div className="metrics-grid three" id="resumen-ficha">
-        <Metric label="Períodos publicados" value={number.format(ficha.conteos.periodos_publicados)} note="una versión seleccionada por mes" source={<SourceButton trace={combineTraces(publicadas.map(entry => recordTrace(entry.registro)))} title={`Períodos publicados de ${ficha.id_trabajador}`} compact />} />
-        <Metric label="Ausencias declaradas" value={number.format(ficha.conteos.ausencias)} note="sin imputación ni interpolación" source={<SourceButton trace={trazabilidad} title={`Cobertura y ausencias de ${ficha.id_trabajador}`} compact />} />
-        <Metric label="Versiones alternas" value={number.format(ficha.conteos.versiones_alternas)} note="íntegras y fuera de la línea seleccionada" source={<SourceButton trace={combineTraces(alternas.map(recordTrace))} title={`Versiones alternas de ${ficha.id_trabajador}`} compact />} />
-      </div>
-      <ZeroNote count={ceros} entries={data.glosario} />
+      <SectionHeading title="Cobertura de la trayectoria" description="36 meses considerados; el encabezado conserva el rango y los meses publicados." action={<a className="button secondary small" href={publicUrl(`data/fichas/${ficha.id_trabajador}.json`)} target="_blank" rel="noreferrer">JSON de la ficha</a>} />
+      <details className="coverage-disclosure" id="resumen-ficha" data-testid="coverage-disclosure" open={!isMobile}>
+        <summary><span>ene 2023 – dic 2025</span><strong>{number.format(ficha.conteos.periodos_publicados)} meses publicados</strong></summary>
+        <div className="coverage-content">
+          <div className="metrics-grid three">
+            <Metric label="Períodos publicados" value={number.format(ficha.conteos.periodos_publicados)} note="una versión seleccionada por mes" source={<SourceButton trace={combineTraces(publicadas.map(entry => recordTrace(entry.registro)))} title={`Períodos publicados de ${ficha.id_trabajador}`} compact />} />
+            <Metric label="Ausencias declaradas" value={number.format(ficha.conteos.ausencias)} note="sin imputación ni interpolación" source={<SourceButton trace={trazabilidad} title={`Cobertura y ausencias de ${ficha.id_trabajador}`} compact />} />
+            <Metric label="Versiones alternas" value={number.format(ficha.conteos.versiones_alternas)} note="íntegras y fuera de la línea seleccionada" source={<SourceButton trace={combineTraces(alternas.map(recordTrace))} title={`Versiones alternas de ${ficha.id_trabajador}`} compact />} />
+          </div>
+          <ZeroNote count={ceros} entries={data.glosario} />
+        </div>
+      </details>
     </section>
 
     <section className="data-section" aria-labelledby="grafico-trayectoria">
-      <SectionHeading title="Remuneración bruta por mes" description="La línea se interrumpe donde no hay registro o donde el bruto es 0 canónico. Nunca conecta esos huecos con valores estimados." />
-      <div className="chart-wrap trajectory-chart" id="grafico-trayectoria">
-        <ResponsiveContainer width="100%" height={340}>
-          <LineChart data={chartRows} margin={{ top: 20, right: 18, left: 8, bottom: 4 }}>
+      <SectionHeading title={metricaTrayectoria === 'bruto' ? 'Remuneración bruta por mes' : 'Horas extra realizadas por mes'} description={metricaTrayectoria === 'bruto' ? 'La línea se interrumpe donde no hay registro o donde el bruto es 0 canónico («No informa»).' : 'Solo se dibujan horas positivas y ceros informados. Ausencias, «No informa» y «No aplica» permanecen vacíos.'} action={<label className="select-inline">Métrica<select data-testid="trajectory-metric" value={metricaTrayectoria} onChange={event => setMetricaTrayectoria(event.target.value as 'bruto' | 'horas')}><option value="bruto">Remuneración bruta mensual (CLP)</option><option value="horas">Horas extra realizadas (horas)</option></select></label>} />
+      <div className={`chart-wrap trajectory-chart${isMobile ? ' chart-mobile' : ''}`} id="grafico-trayectoria" data-chart="trajectory" data-metric={metricaTrayectoria}>
+        <ResponsiveContainer width="100%" height={isMobile ? 420 : 340}>
+          <LineChart data={chartRows} margin={isMobile ? { top: 12, right: 0, left: 0, bottom: 0 } : { top: 20, right: 18, left: 8, bottom: 4 }}>
             <CartesianGrid vertical={false} stroke="#dce4e5" />
-            <XAxis dataKey="periodo" interval={2} tick={{ fontSize: 11, fill: '#4c5c61' }} tickLine={false} />
-            <YAxis tickFormatter={value => compactMoney(Number(value))} width={88} tick={{ fontSize: 11, fill: '#4c5c61' }} axisLine={false} tickLine={false} />
-            <Tooltip formatter={value => [money.format(Number(value)), 'Bruto publicado']} labelFormatter={label => `Período: ${label}`} contentStyle={{ border: '1px solid #cbd7d9', borderRadius: 6, background: '#f8faf9' }} />
-            <Line type="linear" dataKey="bruto" stroke="#16756f" strokeWidth={2.5} connectNulls={false} dot={{ r: 3, fill: '#16756f' }} activeDot={{ r: 5 }} isAnimationActive={false} />
-            {cambiosCargo.map(entry => <ReferenceDot key={`cargo-${entry.periodo}`} x={entry.periodo} y={entry.registro.remuneracion_bruta_clp} r={7} fill="#bd6b2e" stroke="#f8faf9" strokeWidth={2} />)}
-            {conHoras.map(entry => <ReferenceDot key={`horas-${entry.periodo}`} x={entry.periodo} y={entry.registro.remuneracion_bruta_clp} r={9} fill="none" stroke="#123c4a" strokeWidth={1.5} />)}
+            <XAxis dataKey={isMobile ? 'shortLabel' : 'label'} interval={isMobile ? 3 : 2} tick={{ fontSize: isMobile ? 10 : 11, fill: '#4c5c61' }} tickLine={false} axisLine={{ stroke: '#aab8bb' }} angle={isMobile ? -60 : 0} textAnchor={isMobile ? 'end' : 'middle'} height={isMobile ? 88 : 30} tickMargin={8} />
+            <YAxis tickFormatter={value => metricaTrayectoria === 'bruto' ? compactMoney(Number(value)) : decimal.format(Number(value))} width={isMobile ? 56 : 88} tick={{ fontSize: isMobile ? 10 : 11, fill: '#4c5c61' }} axisLine={false} tickLine={false} />
+            <Tooltip formatter={value => [metricaTrayectoria === 'bruto' ? money.format(Number(value)) : `${decimal.format(Number(value))} horas`, metricaTrayectoria === 'bruto' ? 'Bruto publicado' : 'Horas extra informadas']} labelFormatter={label => `Período: ${label}`} contentStyle={{ border: '1px solid #cbd7d9', borderRadius: 6, background: '#f8faf9' }} />
+            <Line type="linear" dataKey="valor" stroke="#16756f" strokeWidth={2.5} connectNulls={false} dot={{ r: 3, fill: '#16756f' }} activeDot={{ r: 5 }} isAnimationActive={false} />
+            {metricaTrayectoria === 'bruto' && cambiosCargo.map(entry => <ReferenceDot key={`cargo-${entry.periodo}`} x={chartX(entry.periodo)} y={entry.registro.remuneracion_bruta_clp} r={7} fill="#bd6b2e" stroke="#f8faf9" strokeWidth={2} />)}
+            {metricaTrayectoria === 'bruto' && conHoras.map(entry => <ReferenceDot key={`horas-${entry.periodo}`} x={chartX(entry.periodo)} y={entry.registro.remuneracion_bruta_clp} r={9} fill="none" stroke="#123c4a" strokeWidth={1.5} />)}
           </LineChart>
         </ResponsiveContainer>
-        <div className="chart-legend"><span><i style={{ background: '#16756f' }} />Bruto seleccionado</span><span><i style={{ background: '#bd6b2e' }} />Cambio de cargo</span><span><i className="ring-legend" />Mes con horas extra</span></div>
+        <div className="chart-legend"><span><i style={{ background: '#16756f' }} />{metricaTrayectoria === 'bruto' ? 'Bruto seleccionado' : 'Horas informadas'}</span>{metricaTrayectoria === 'bruto' && <><span><i style={{ background: '#bd6b2e' }} />Cambio de cargo</span><span><i className="ring-legend" />Mes con horas extra</span></>}</div>
       </div>
-      <DataDisclosure title="Ver los 36 meses, valores y fuentes del gráfico"><div className="table-scroll tall"><table><thead><tr><th>Período</th><th>Estado</th><th>Bruto CLP</th><th>Cargo</th><th>Fuente</th></tr></thead><tbody>{ficha.trayectoria.map(entry => <tr key={entry.periodo}><td>{entry.periodo}</td><td>{entry.registro ? 'Publicado' : 'Sin registro; no imputado'}</td><td className="numeric">{entry.registro ? entry.registro.remuneracion_bruta_clp === 0 ? 'No informa (0)' : money.format(entry.registro.remuneracion_bruta_clp) : '—'}</td><td>{entry.registro?.cargo_funcion || '—'}</td><td>{entry.registro ? <SourceButton trace={recordTrace(entry.registro)} title={`${ficha.nombre_original}, ${entry.periodo}`} compact /> : 'Sin fila fuente para este ID'}</td></tr>)}</tbody></table></div></DataDisclosure>
+      <DataDisclosure title="Ver los 36 meses, valores, estados y fuentes del gráfico"><div className="table-scroll tall readable-table"><table><thead><tr><th>Período</th><th>Estado del registro</th><th>{metricaTrayectoria === 'bruto' ? 'Bruto CLP' : 'Horas extra'}</th>{metricaTrayectoria === 'horas' && <th>Estado de horas</th>}<th>Cargo</th><th>Fuente</th></tr></thead><tbody>{ficha.trayectoria.map(entry => { const row = entry.registro; const horasInformadas = row && ['positivo_informado', 'cero_informado'].includes(row.horas_extra_estado_total || ''); return <tr key={entry.periodo}><td>{entry.periodo}</td><td>{row ? 'Publicado' : 'Sin registro; no imputado'}</td><td className="numeric">{!row ? '—' : metricaTrayectoria === 'bruto' ? row.remuneracion_bruta_clp === 0 ? 'No informa (0)' : money.format(row.remuneracion_bruta_clp) : horasInformadas ? decimal.format(row.horas_extra_horas_total || 0) : '—'}</td>{metricaTrayectoria === 'horas' && <td>{row ? estadoHorasLabel(row.horas_extra_estado_total) : 'Sin registro'}</td>}<td>{row?.cargo_funcion || '—'}</td><td>{row ? <SourceButton trace={recordTrace(row)} title={`${ficha.nombre_original}, ${entry.periodo}`} compact /> : 'Sin fila fuente para este ID'}</td></tr> })}</tbody></table></div></DataDisclosure>
     </section>
 
     <section className="data-section" aria-labelledby="detalle-trayectoria">
@@ -109,7 +127,7 @@ const monthlyBaseKeys = [
   'estamento', 'cargo_funcion', 'grado_eus_jornada', 'calificacion_profesional',
   'fecha_inicio', 'fecha_termino', 'asignaciones_especiales_raw', 'asignaciones_decodificadas',
   'remuneracion_bruta_clp', 'remuneracion_liquida_clp', 'viaticos_clp',
-  'horas_extra_horas_total', 'horas_extra_monto_total',
+  'horas_extra_horas_total', 'horas_extra_monto_total', 'horas_extra_estado_total',
   'horas_extra_diurnas_raw', 'horas_extra_diurnas_horas', 'horas_extra_diurnas_clp',
   'horas_extra_nocturnas_raw', 'horas_extra_nocturnas_horas', 'horas_extra_nocturnas_clp',
   'horas_extra_festivas_raw', 'horas_extra_festivas_horas', 'horas_extra_festivas_clp',

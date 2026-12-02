@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import type { Categoria, EstamentoEstimadoRow, EstamentoRow, GlosarioEntry, PanelRow } from '../types'
+import type { Categoria, EstamentoEstimadoRow, EstamentoRow, GlosarioEntry, HorasEstamentoRow, PanelRow } from '../types'
 import { CATEGORIAS } from '../types'
 import { compactMoney, decimal, money, number, periodLabel } from '../lib/data'
 import { useIsMobile } from '../hooks/use-mobile'
@@ -24,9 +24,10 @@ const ESTAMENTO_COLORS: Record<string, string> = {
   Honorarios: '#a2adb7',
   'No clasificable': '#d2d9dc',
 }
-export type MetricaBarra = 'dotacion_registros' | 'gasto_bruto_clp'
+export type MetricaPanel = 'dotacion_registros' | 'gasto_bruto_clp'
+export type MetricaBarra = MetricaPanel | 'horas_extra_horas'
 export type DimensionEstamento = 'estamento' | 'estamento_estimado'
-type SegmentRow = EstamentoRow | EstamentoEstimadoRow
+type SegmentRow = EstamentoRow | EstamentoEstimadoRow | HorasEstamentoRow
 interface ChartPoint { periodo: string; label: string; shortLabel: string; __total: number; [key: string]: string | number }
 interface TooltipItem { dataKey?: string | number; payload?: ChartPoint }
 
@@ -38,13 +39,18 @@ function SegmentTooltip({ active, payload, hovered, metric }: { active?: boolean
   if (!active || !point || !hovered) return null
   const value = Number(point[hovered] || 0)
   const noInforma = Number(point[`__noInforma_${hovered}`] || 0)
+  const noAplica = Number(point[`__noAplica_${hovered}`] || 0)
+  const ceros = Number(point[`__cero_${hovered}`] || 0)
   const percentage = point.__total ? value / point.__total * 100 : 0
+  const label = metric === 'gasto_bruto_clp' ? 'Remuneración bruta' : metric === 'horas_extra_horas' ? 'Horas extra' : 'Dotación'
+  const formatted = metric === 'gasto_bruto_clp' ? money.format(value) : metric === 'horas_extra_horas' ? `${decimal.format(value)} horas` : number.format(value)
   return <div className="segment-tooltip" data-testid="segment-tooltip" data-estamento={hovered}>
     <strong>{hovered}</strong>
     <span>Período: {point.periodo}</span>
-    <span>{metric === 'gasto_bruto_clp' ? 'Remuneración bruta' : 'Dotación'}: <b>{metric === 'gasto_bruto_clp' ? money.format(value) : number.format(value)}</b></span>
+    <span>{label}: <b>{formatted}</b></span>
     <span>{decimal.format(percentage)}% de esta barra</span>
     {metric === 'gasto_bruto_clp' && <span>Incluye {number.format(noInforma)} registro(s) «No informa»</span>}
+    {metric === 'horas_extra_horas' && <span>{number.format(ceros)} ceros informados · {number.format(noInforma)} «No informa» · {number.format(noAplica)} «No aplica»</span>}
   </div>
 }
 
@@ -55,7 +61,7 @@ function useMobileBarAxis(metric: MetricaBarra) {
     height: isMobile ? 420 : 360,
     margin: isMobile ? { top: 12, right: 0, left: 0, bottom: 0 } : { top: 12, right: 8, left: 8, bottom: 0 },
     xAxis: <XAxis dataKey={isMobile ? 'shortLabel' : 'label'} interval={isMobile ? 3 : 2} tick={{ fontSize: isMobile ? 10 : 11, fill: '#4c5c61' }} tickLine={false} axisLine={{ stroke: '#aab8bb' }} angle={isMobile ? -60 : 0} textAnchor={isMobile ? 'end' : 'middle'} height={isMobile ? 88 : 30} tickMargin={8} />,
-    yAxis: <YAxis tickFormatter={value => metric === 'gasto_bruto_clp' ? compactMoney(Number(value)) : number.format(Number(value))} width={isMobile ? 56 : 82} tick={{ fontSize: isMobile ? 10 : 11, fill: '#4c5c61' }} tickLine={false} axisLine={false} />,
+    yAxis: <YAxis tickFormatter={value => metric === 'gasto_bruto_clp' ? compactMoney(Number(value)) : metric === 'horas_extra_horas' ? decimal.format(Number(value)) : number.format(Number(value))} width={isMobile ? 56 : 82} tick={{ fontSize: isMobile ? 10 : 11, fill: '#4c5c61' }} tickLine={false} axisLine={false} />,
   }
 }
 
@@ -69,14 +75,16 @@ export function EstamentoStackedChart({ rows, metric, dimension, glossary = [] }
     const point: ChartPoint = { periodo, label: periodLabel(periodo), shortLabel: shortPeriodLabel(periodo), __total: 0 }
     for (const estamento of labels) {
       const row = rows.find(item => item.periodo === periodo && segmentName(item) === estamento)
-      const value = row?.[metric] || 0
+      const value = metric === 'horas_extra_horas' ? row && 'tipo' in row ? row.horas || 0 : 0 : row && !('tipo' in row) ? row[metric] : 0
       point[estamento] = value
-      point[`__noInforma_${estamento}`] = row?.registros_bruta_no_informa || 0
+      point[`__noInforma_${estamento}`] = row ? 'tipo' in row ? row.registros_no_informa : row.registros_bruta_no_informa : 0
+      point[`__noAplica_${estamento}`] = row && 'tipo' in row ? row.registros_no_aplica : 0
+      point[`__cero_${estamento}`] = row && 'tipo' in row ? row.registros_cero_informado : 0
       point.__total += value
     }
     return point
   })
-  return <div className={`chart-wrap${axis.isMobile ? ' chart-mobile' : ''}`} data-chart="monthly-estamento" aria-label={`Serie mensual apilada por ${dimension === 'estamento' ? 'estamento publicado' : 'estamento estimado'}`}>
+  return <div className={`chart-wrap${axis.isMobile ? ' chart-mobile' : ''}`} data-chart="monthly-estamento" data-metric={metric} aria-label={`Serie mensual apilada por ${dimension === 'estamento' ? 'estamento publicado' : 'estamento estimado'}`}>
     <ResponsiveContainer width="100%" height={axis.height}>
       <BarChart data={data} margin={axis.margin}>
         <CartesianGrid vertical={false} stroke="#dce4e5" />
@@ -91,7 +99,7 @@ export function EstamentoStackedChart({ rows, metric, dimension, glossary = [] }
 }
 
 interface CategoryChartPoint { periodo: string; label: string; shortLabel: string; __total: number; [key: string]: string | number }
-export function MonthlyStackedChart({ rows, metric }: { rows: PanelRow[]; metric: MetricaBarra }) {
+export function MonthlyStackedChart({ rows, metric }: { rows: PanelRow[]; metric: MetricaPanel }) {
   const [hovered, setHovered] = useState('')
   const axis = useMobileBarAxis(metric)
   const periods = [...new Set(rows.map(row => row.periodo))].sort()
@@ -121,7 +129,7 @@ export function MonthlyStackedChart({ rows, metric }: { rows: PanelRow[]; metric
 }
 
 interface DonutTooltipItem { payload?: PanelRow & { value: number } }
-function DonutTooltip({ active, payload, metric, total }: { active?: boolean; payload?: DonutTooltipItem[]; metric: MetricaBarra; total: number }) {
+function DonutTooltip({ active, payload, metric, total }: { active?: boolean; payload?: DonutTooltipItem[]; metric: MetricaPanel; total: number }) {
   const row = payload?.[0]?.payload
   if (!active || !row) return null
   return <div className="segment-tooltip" data-testid="donut-tooltip">
@@ -132,7 +140,7 @@ function DonutTooltip({ active, payload, metric, total }: { active?: boolean; pa
   </div>
 }
 
-export function CategoryDonut({ rows, metric, glossary }: { rows: PanelRow[]; metric: MetricaBarra; glossary: GlosarioEntry[] }) {
+export function CategoryDonut({ rows, metric, glossary }: { rows: PanelRow[]; metric: MetricaPanel; glossary: GlosarioEntry[] }) {
   const data = rows.map(row => ({ ...row, value: row[metric] }))
   const total = data.reduce((sum, row) => sum + row.value, 0)
   return <div className="category-donut" data-testid="category-donut" aria-label={`Composición por categoría de ${rows[0]?.periodo || ''}`}>

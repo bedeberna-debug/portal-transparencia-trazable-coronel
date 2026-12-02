@@ -9,20 +9,22 @@ export async function fetchJSON<T>(file: string): Promise<T> {
 
 interface Artifact<T> { registros: T[] }
 export async function loadCommonData(): Promise<CommonData> {
-  const [meta, panel, estamentos, estamentosEstimados, genero, horas, resumen, ausencias, fuentes, desvinculacion, glosario] = await Promise.all([
+  const [meta, panel, estamentos, estamentosEstimados, genero, horas, horasEstamento, horasUmbral, resumen, ausencias, fuentes, desvinculacion, glosario] = await Promise.all([
     fetchJSON<CommonData['meta']>('meta.json'),
     fetchJSON<Artifact<CommonData['panel'][number]>>('panel_general_mensual.json'),
     fetchJSON<Artifact<CommonData['estamentos'][number]>>('composicion_estamento.json'),
     fetchJSON<Artifact<CommonData['estamentosEstimados'][number]>>('composicion_estamento_estimado.json'),
     fetchJSON<Artifact<CommonData['genero'][number]>>('composicion_genero_agregada.json'),
     fetchJSON<Artifact<CommonData['horas'][number]>>('horas_extra_mensual.json'),
+    fetchJSON<Artifact<CommonData['horasEstamento'][number]>>('horas_extra_estamento_mensual.json'),
+    fetchJSON<CommonData['horasUmbral']>('horas_extra_revision_umbral.json'),
     fetchJSON<{ categorias: CommonData['resumen'] }>('resumen_estamental.json'),
     fetchJSON<CommonData['ausencias']>('ausencias.json'),
     fetchJSON<CommonData['fuentes']>('fuentes.json'),
     fetchJSON<Artifact<CommonData['desvinculacion'][number]>>('codigo_desvinculacion_mensual.json'),
     fetchJSON<Artifact<CommonData['glosario'][number]>>('glosario_definiciones.json'),
   ])
-  return { meta, panel: panel.registros, estamentos: estamentos.registros, estamentosEstimados: estamentosEstimados.registros, genero: genero.registros, horas: horas.registros, resumen: resumen.categorias, ausencias, fuentes, desvinculacion: desvinculacion.registros, glosario: glosario.registros }
+  return { meta, panel: panel.registros, estamentos: estamentos.registros, estamentosEstimados: estamentosEstimados.registros, genero: genero.registros, horas: horas.registros, horasEstamento: horasEstamento.registros, horasUmbral, resumen: resumen.categorias, ausencias, fuentes, desvinculacion: desvinculacion.registros, glosario: glosario.registros }
 }
 
 export async function loadExplorerYear(year: number): Promise<ExplorerRow[]> {

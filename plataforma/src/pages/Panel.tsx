@@ -3,7 +3,7 @@ import type { Categoria, CommonData } from '../types'
 import { CATEGORIAS } from '../types'
 import { combineTraces, compactMoney, decimal, money, number, periodLabel } from '../lib/data'
 import { CategoryDonut, MonthlyStackedChart } from '../components/Charts'
-import type { DimensionEstamento, MetricaBarra } from '../components/Charts'
+import type { DimensionEstamento, MetricaPanel } from '../components/Charts'
 import { DataDisclosure, GenderLegend, Metric, Notice, PageHeading, SectionHeading, ZeroNote } from '../components/Common'
 import { GlossaryCard } from '../components/Glossary'
 import { SourceButton } from '../components/Source'
@@ -13,7 +13,7 @@ const statisticMoney = (value: number | null) => value === null ? 'Sin datos' : 
 export default function Panel({ data }: { data: CommonData }) {
   const [year, setYear] = useState(2025)
   const [selectedPeriod, setSelectedPeriod] = useState(data.meta.ultimo_periodo)
-  const [metric, setMetric] = useState<MetricaBarra>('dotacion_registros')
+  const [metric, setMetric] = useState<MetricaPanel>('dotacion_registros')
   const [category, setCategory] = useState<Categoria>('Planta')
   const [dimension, setDimension] = useState<DimensionEstamento>('estamento')
   const [hoursMode, setHoursMode] = useState<'mes' | 'anio'>('mes')
@@ -44,7 +44,7 @@ export default function Panel({ data }: { data: CommonData }) {
 
   const compositionControls = <div className="chart-controls">
     <label className="select-inline">Mes<select data-testid="panel-period" value={selectedPeriod} onChange={event => setSelectedPeriod(event.target.value)}>{periods.map(periodo => <option key={periodo} value={periodo}>{periodLabel(periodo)}</option>)}</select></label>
-    <label className="select-inline">Métrica<select data-testid="panel-metric" value={metric} onChange={event => setMetric(event.target.value as MetricaBarra)}><option value="dotacion_registros">Dotación</option><option value="gasto_bruto_clp">Remuneración bruta</option></select></label>
+    <label className="select-inline">Métrica<select data-testid="panel-metric" value={metric} onChange={event => setMetric(event.target.value as MetricaPanel)}><option value="dotacion_registros">Dotación</option><option value="gasto_bruto_clp">Remuneración bruta</option></select></label>
   </div>
   const comparisonControls = <div className="chart-controls">
     <label className="select-inline">Categoría<select data-testid="panel-category" value={category} onChange={event => setCategory(event.target.value as Categoria)}>{CATEGORIAS.map(categoria => <option key={categoria}>{categoria}</option>)}</select></label>

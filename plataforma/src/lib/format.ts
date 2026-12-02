@@ -22,3 +22,12 @@ export function estadoInforme(estado?: string) {
     dropbox_link_temporarily_disabled: 'Suspendido temporalmente en fuente',
   } as Record<string, string>)[estado || ''] || estado || 'Estado no informado'
 }
+
+export function estadoHorasLabel(estado?: string | null) {
+  return ({
+    positivo_informado: 'Horas informadas',
+    cero_informado: 'Cero informado',
+    no_informa: 'No informa',
+    no_aplica: 'No aplica',
+  } as Record<string, string>)[estado || ''] || 'No informa'
+}

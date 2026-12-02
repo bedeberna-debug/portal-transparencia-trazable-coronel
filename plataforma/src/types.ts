@@ -68,6 +68,73 @@ export interface HorasRow {
   causa?: string | null
   trazabilidad: Trazabilidad
 }
+export type EstadoHoras = 'positivo_informado' | 'cero_informado' | 'no_informa' | 'no_aplica'
+export type DimensionHoras = 'estamento_publicado' | 'estamento_estimado'
+export interface HorasEstamentoRow {
+  periodo: string
+  categoria: Categoria
+  dimension: DimensionHoras
+  estamento: string
+  tipo: 'Total' | 'Diurnas' | 'Nocturnas' | 'Festivas'
+  estado: string
+  horas: number | null
+  monto_clp: number | null
+  registros: number
+  registros_positivo_informado: number
+  registros_cero_informado: number
+  registros_no_informa: number
+  registros_no_aplica: number
+  causa: string | null
+  trazabilidad: Trazabilidad
+}
+export interface HorasUmbralCaso {
+  registro_id: string
+  id_trabajador: string
+  nombre_original: string
+  periodo: string
+  categoria: Categoria
+  dimension: DimensionHoras
+  estamento: string
+  horas: number
+  registros_positivos: number
+  q1: number
+  q3: number
+  iqr: number
+  umbral_horas: number
+  diferencia_horas: number
+  estado_registro: EstadoHoras
+  fuente_archivo: string
+  fuente_ruta_relativa: string
+  fuente_fila_csv: number
+  fuente_sha256: string
+  trazabilidad: Trazabilidad
+}
+export interface HorasUmbralGrupo {
+  periodo: string
+  categoria: Categoria
+  dimension: DimensionHoras
+  estamento: string
+  registros_grupo: number
+  registros_positivos: number
+  minimo_grupo: number
+  trazabilidad: Trazabilidad
+  estado: 'calculado' | 'grupo_insuficiente'
+  q1: number | null
+  q3: number | null
+  iqr: number | null
+  umbral_horas: number | null
+  casos_sobre_umbral: number
+  causa: string | null
+}
+export interface HorasUmbralData {
+  registros: HorasUmbralCaso[]
+  grupos: HorasUmbralGrupo[]
+  leyenda: string
+  regla: string
+  minimo_grupo: number
+  resumen: { grupos: number; grupos_calculados: number; grupos_insuficientes: number; casos_sobre_umbral: number; controles: number; aprobadas: number; fallas: number }
+  resultado: string
+}
 export interface Meta {
   modulo: string
   version: string
@@ -141,6 +208,8 @@ export interface CommonData {
   estamentosEstimados: EstamentoEstimadoRow[]
   genero: GeneroRow[]
   horas: HorasRow[]
+  horasEstamento: HorasEstamentoRow[]
+  horasUmbral: HorasUmbralData
   resumen: Record<Categoria, ResumenCategoria>
   ausencias: { registros: Ausencia[]; periodos_sin_archivo_en_cuatro_categorias: string[]; informes_honorarios: Record<string, unknown> }
   fuentes: { registros: Array<Record<string, unknown>>; maestros_canonicos: Array<Record<string, unknown>>; manifiesto_informes: Record<string, unknown> }
@@ -176,6 +245,7 @@ export interface ExplorerRow {
   fecha_termino_tipo: string
   horas_extra_horas_total: number | null
   horas_extra_monto_total: number | null
+  horas_extra_estado_total: EstadoHoras
   fuente_archivo: string
   fuente_ruta_relativa: string
   fuente_fila_csv: number

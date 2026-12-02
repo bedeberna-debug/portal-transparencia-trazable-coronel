@@ -7,7 +7,7 @@ import { combineTraces, loadExplorerYear, money, number, decimal, recordTrace } 
 import { DataDisclosure, GenderLegend, Loading, Metric, Notice, PageHeading, ZeroNote } from '../components/Common'
 import { GlossaryCard } from '../components/Glossary'
 import { SourceButton } from '../components/Source'
-import { estadoInforme } from '../lib/format'
+import { estadoHorasLabel, estadoInforme } from '../lib/format'
 
 interface Filters {
   desde: string
@@ -23,6 +23,7 @@ interface Filters {
 }
 const initialFilters: Filters = { desde: '2023-01', hasta: '2025-12', categoria: 'Todas', estamento: 'Todos', busqueda: '', brutoMin: '', brutoMax: '', horasMin: '', horasMax: '', termino: 'Todos' }
 const PAGE_SIZE = 50
+type OrdenExplorador = 'inicial' | 'bruto_asc' | 'bruto_desc' | 'horas_asc' | 'horas_desc'
 
 export default function Explorador({ data }: { data: CommonData }) {
   const [searchParams] = useSearchParams()
@@ -32,6 +33,7 @@ export default function Explorador({ data }: { data: CommonData }) {
   const [loadedYears, setLoadedYears] = useState(0)
   const [error, setError] = useState('')
   const [page, setPage] = useState(1)
+  const [orden, setOrden] = useState<OrdenExplorador>('inicial')
   useEffect(() => {
     let active = true
     setLoadedYears(0)
@@ -50,7 +52,7 @@ export default function Explorador({ data }: { data: CommonData }) {
     if ((filters.brutoMin || filters.brutoMax) && row.remuneracion_bruta_clp === 0) return false
     if (filters.brutoMin && row.remuneracion_bruta_clp < Number(filters.brutoMin)) return false
     if (filters.brutoMax && row.remuneracion_bruta_clp > Number(filters.brutoMax)) return false
-    if ((filters.horasMin || filters.horasMax) && row.horas_extra_horas_total === null) return false
+    if ((filters.horasMin || filters.horasMax) && !['positivo_informado', 'cero_informado'].includes(row.horas_extra_estado_total)) return false
     if (filters.horasMin && (row.horas_extra_horas_total || 0) < Number(filters.horasMin)) return false
     if (filters.horasMax && (row.horas_extra_horas_total || 0) > Number(filters.horasMax)) return false
     if (filters.termino !== 'Todos' && row.fecha_termino_tipo !== filters.termino) return false
@@ -58,10 +60,24 @@ export default function Explorador({ data }: { data: CommonData }) {
   }), [records, filters])
   const filtered = useMemo(() => {
     const query = filters.busqueda.trim().toLocaleLowerCase('es')
+    const baseCompare = (a: ExplorerRow, b: ExplorerRow) => b.periodo.localeCompare(a.periodo) || a.nombre_original.localeCompare(b.nombre_original, 'es') || a.registro_id.localeCompare(b.registro_id)
     return subset.filter(row => !query || row.nombre_original.toLocaleLowerCase('es').includes(query) || row.cargo_funcion.toLocaleLowerCase('es').includes(query))
-      .sort((a, b) => b.periodo.localeCompare(a.periodo) || a.nombre_original.localeCompare(b.nombre_original))
-  }, [subset, filters.busqueda])
-  useEffect(() => { setPage(1) }, [filters])
+      .sort((a, b) => {
+        if (orden === 'inicial') return baseCompare(a, b)
+        const metrica = orden.startsWith('bruto') ? 'bruto' : 'horas'
+        const valorA = metrica === 'bruto' ? a.remuneracion_bruta_clp : a.horas_extra_horas_total
+        const valorB = metrica === 'bruto' ? b.remuneracion_bruta_clp : b.horas_extra_horas_total
+        const validoA = metrica === 'bruto' ? a.remuneracion_bruta_clp > 0 : ['positivo_informado', 'cero_informado'].includes(a.horas_extra_estado_total) && valorA !== null
+        const validoB = metrica === 'bruto' ? b.remuneracion_bruta_clp > 0 : ['positivo_informado', 'cero_informado'].includes(b.horas_extra_estado_total) && valorB !== null
+        if (validoA !== validoB) return validoA ? -1 : 1
+        if (validoA && validoB) {
+          const diferencia = Number(valorA) - Number(valorB)
+          if (diferencia) return orden.endsWith('asc') ? diferencia : -diferencia
+        }
+        return baseCompare(a, b)
+      })
+  }, [subset, filters.busqueda, orden])
+  useEffect(() => { setPage(1) }, [filters, orden])
   const summary = useMemo(() => {
     const informed = filtered.filter(row => row.remuneracion_bruta_clp > 0).map(row => row.remuneracion_bruta_clp).sort((a, b) => a - b)
     const middle = Math.floor(informed.length / 2)
@@ -154,11 +170,19 @@ export default function Explorador({ data }: { data: CommonData }) {
       </div>
     </details>
 
-    <section className="data-section explorer-results"><div className="table-toolbar"><div><h2>Registros persona-mes</h2><p>Página {page} de {pageCount} · {number.format(filtered.length)} resultados</p></div><button className="button primary" disabled={!filtered.length} onClick={exportCSV}><Download size={17} /> Exportar CSV trazable</button></div>
-      <div className="table-scroll explorer-table"><table><thead><tr><th>Período</th><th>Nombre / ficha</th><th>Categoría</th><th>Estamento</th><th>Cargo</th><th>Bruto CLP</th><th>Horas extra</th><th>Término</th><th>Fuente</th><th>Detalle</th></tr></thead><tbody>{visible.map(row => <tr key={row.registro_id} data-record={row.registro_id}><td className="nowrap">{row.periodo}</td><td className="person-cell"><Link to={`/ficha/${encodeURIComponent(row.id_trabajador)}`} title={row.ficha_habilitada ? 'Abrir trayectoria individual' : 'Ficha deshabilitada por validación de unicidad'}>{row.nombre_original}</Link><small>{row.ficha_habilitada ? 'Abrir ficha' : 'Ficha bloqueada'}</small></td><td>{row.categoria}</td><td>{row.estamento}{['Código del Trabajo', 'Honorarios'].includes(row.categoria) && <small className="estimated-individual">Estimado: {row.estamento_estimado || 'No clasificable'}</small>}</td><td>{row.cargo_funcion}</td><td className="numeric nowrap">{row.remuneracion_bruta_clp === 0 ? <span className="missing-value">No informa <small>(0)</small></span> : money.format(row.remuneracion_bruta_clp)}</td><td className="numeric">{row.horas_extra_horas_total === null ? <span className="missing-value">No publica</span> : decimal.format(row.horas_extra_horas_total)}</td><td>{row.fecha_termino_tipo.replaceAll('_', ' ')}</td><td><SourceButton trace={recordTrace(row)} title={`${row.nombre_original}, ${row.periodo}`} compact /></td><td><DataDisclosure title="Campos"><RecordDetail row={row} /></DataDisclosure></td></tr>)}</tbody></table>{!visible.length && <div className="empty-state"><h3>No hay registros para esta selección</h3><p>Modifique o limpie los filtros. Ningún resultado se completó con valores estimados.</p></div>}</div>
+    <section className="data-section explorer-results"><div className="table-toolbar"><div><h2>Registros persona-mes</h2><p>Página {page} de {pageCount} · {number.format(filtered.length)} resultados</p></div><div className="explorer-order-actions"><label className="select-inline">Ordenar<select data-testid="explorer-sort" value={orden} onChange={event => setOrden(event.target.value as OrdenExplorador)}><option value="inicial">Período descendente · nombre ascendente</option><option value="bruto_asc">Remuneración bruta ascendente</option><option value="bruto_desc">Remuneración bruta descendente</option><option value="horas_asc">Horas extra ascendente</option><option value="horas_desc">Horas extra descendente</option></select></label><button className="button primary" disabled={!filtered.length} onClick={exportCSV}><Download size={17} /> Exportar CSV trazable</button></div></div>
+      <p className="ordering-note">El orden se aplica a todo el subconjunto antes de paginar. La exportación conserva filtros y orden; los ausentes y «No informa» van al final, nunca como cero.</p>
+      <div className="table-scroll explorer-table readable-table" data-order={orden}><table><thead><tr><th>Período</th><th>Nombre / ficha</th><th>Categoría</th><th>Estamento</th><th>Cargo</th><th>Bruto CLP</th><th>Horas extra</th><th>Término</th><th>Fuente</th><th>Detalle</th></tr></thead><tbody>{visible.map(row => <tr key={row.registro_id} data-record={row.registro_id}><td className="nowrap">{row.periodo}</td><td className="person-cell"><Link to={`/ficha/${encodeURIComponent(row.id_trabajador)}`} title={row.ficha_habilitada ? 'Abrir trayectoria individual' : 'Ficha deshabilitada por validación de unicidad'}>{row.nombre_original}</Link><small>{row.ficha_habilitada ? 'Abrir ficha' : 'Ficha bloqueada'}</small></td><td>{row.categoria}</td><td>{row.estamento}{['Código del Trabajo', 'Honorarios'].includes(row.categoria) && <small className="estimated-individual">Estimado: {row.estamento_estimado || 'No clasificable'}</small>}</td><td>{row.cargo_funcion}</td><td className="numeric nowrap">{row.remuneracion_bruta_clp === 0 ? <span className="missing-value">No informa <small>(0)</small></span> : money.format(row.remuneracion_bruta_clp)}</td><td className="numeric"><HorasExtraCell row={row} /></td><td>{row.fecha_termino_tipo.replaceAll('_', ' ')}</td><td><SourceButton trace={recordTrace(row)} title={`${row.nombre_original}, ${row.periodo}`} compact /></td><td><DataDisclosure title="Campos"><RecordDetail row={row} /></DataDisclosure></td></tr>)}</tbody></table>{!visible.length && <div className="empty-state"><h3>No hay registros para esta selección</h3><p>Modifique o limpie los filtros. Ningún resultado se completó con valores estimados.</p></div>}</div>
       <div className="pagination"><button className="button secondary" disabled={page <= 1} onClick={() => setPage(value => value - 1)}><ChevronLeft size={16} /> Anterior</button><span>Página {page} / {pageCount}</span><button className="button secondary" disabled={page >= pageCount} onClick={() => setPage(value => value + 1)}>Siguiente <ChevronRight size={16} /></button></div>
     </section>
   </div>
+}
+
+function HorasExtraCell({ row }: { row: ExplorerRow }) {
+  if (row.horas_extra_estado_total === 'no_aplica') return <span className="missing-value">No aplica</span>
+  if (row.horas_extra_estado_total === 'no_informa' || row.horas_extra_horas_total === null) return <span className="missing-value">No informa</span>
+  if (row.horas_extra_estado_total === 'cero_informado') return <span>0 <small className="state-note">Cero informado</small></span>
+  return <>{decimal.format(row.horas_extra_horas_total)}</>
 }
 
 const recordLabels: Record<string, string> = {
@@ -172,7 +196,7 @@ const recordLabels: Record<string, string> = {
   asignaciones_especiales_raw: 'Asignaciones especiales publicadas (_raw)', asignaciones_decodificadas: 'Conceptos de asignaciones especiales',
   remuneracion_bruta_clp: 'Remuneración bruta publicada', remuneracion_liquida_clp: 'Remuneración líquida publicada', viaticos_clp: 'Viáticos',
   remuneracion_bruta_raw: 'Bruto publicado (_raw)', remuneracion_liquida_raw: 'Líquido publicado (_raw)',
-  horas_extra_horas_total: 'Horas extra, total', horas_extra_monto_total: 'Monto total de horas extra',
+  horas_extra_horas_total: 'Horas extra, total', horas_extra_monto_total: 'Monto total de horas extra', horas_extra_estado_total: 'Estado de horas extra',
   horas_extra_diurnas_horas: 'Horas diurnas', horas_extra_diurnas_clp: 'Monto horas diurnas', horas_extra_diurnas_raw: 'Detalle diurnas (_raw)',
   horas_extra_nocturnas_horas: 'Horas nocturnas', horas_extra_nocturnas_clp: 'Monto horas nocturnas', horas_extra_nocturnas_raw: 'Detalle nocturnas (_raw)',
   horas_extra_festivas_horas: 'Horas festivas', horas_extra_festivas_clp: 'Monto horas festivas', horas_extra_festivas_raw: 'Detalle festivas (_raw)',
@@ -187,7 +211,8 @@ export function RecordDetail({ row, keys, className = '' }: { row: ExplorerRow; 
   const entries = keys ? keys.filter(key => key in row).map(key => [key, row[key]] as const) : Object.entries(row).filter(([key]) => !['ficha_habilitada', 'informe_respaldo_disponible', 'analisis_cargo'].includes(key))
   return <div className={`record-detail ${className}`.trim()}><dl>{entries.map(([key, value]) => <div key={key} data-field={key}><dt>{recordLabels[key] || key.replaceAll('_', ' ')}</dt><dd className={key.includes('sha256') ? 'hash break-anywhere' : ''}>{
     key === 'informe_estado' ? estadoInforme(String(value))
-      : key === 'asignaciones_decodificadas' ? <AssignmentList row={row} />
+      : key === 'horas_extra_estado_total' ? estadoHorasLabel(String(value))
+        : key === 'asignaciones_decodificadas' ? <AssignmentList row={row} />
         : key === 'estamento_estimado' && row.estado_clasificacion_estimada === 'no_clasificable' ? <span className="missing-value">No clasificable (estimado)</span>
           : value === null || value === undefined || value === '' ? <span className="missing-value">No informa / no aplica</span>
             : typeof value === 'number' && (key.endsWith('_clp') || key === 'horas_extra_monto_total') ? value === 0 ? <span className="missing-value">No informa / no tiene (0)</span> : money.format(value)

@@ -1,0 +1,338 @@
+.presupuesto-module { --ip-navy: var(--p-ink); --ip-blue: var(--accent); --ip-copper: var(--trace-ink); min-height: 60dvh; }
+.ip-home-hero { padding-block: 48px 42px; background: var(--hero-bg); color: var(--on-dark); }
+.ip-home-hero h1 { max-width: 19ch; margin-bottom: 16px; font-size: clamp(2rem, 4vw, 3.45rem); }
+.ip-home-hero p { max-width: 68ch; color: var(--on-dark-secondary); font-size: 18px; }
+.ip-home-hero .overline { color: var(--hero-accent); }
+.ip-home-hero .button.primary { background: var(--surface); color: var(--p-ink); }
+.ip-home-hero .button.secondary { border-color: var(--hero-border); background: transparent; color: var(--on-dark); }
+.ip-home-content { padding-block: 38px 64px; }
+.ip-home-content > section:first-child { margin-bottom: 28px; }
+.ip-home-content > .ip-notice { margin-block: 26px; }
+.ip-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+.ip-heading h1 { max-width: 22ch; margin-bottom: 12px; font-size: clamp(2rem, 4vw, 3.2rem); }
+.ip-lead { color: var(--text-secondary); font-size: 18px; line-height: 1.6; }
+.ip-lead p { margin-bottom: 0; }
+.ip-heading-actions { flex-shrink: 0; }
+.ip-section { margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--border); }
+.ip-section-title { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.ip-section-title h2 { margin-bottom: 6px; }
+.ip-section-title p { margin: 0; color: var(--text-secondary); }
+.ip-metrics { display: grid; gap: 14px; }
+.ip-metrics.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ip-metrics.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ip-metric { min-width: 0; padding: 20px; border: 1px solid var(--border); border-top: 3px solid var(--accent); background: var(--surface); }
+.ip-metric > span { display: block; color: var(--text-secondary); font-size: 13px; font-weight: 700; }
+.ip-metric > strong { display: block; margin-block: 9px 7px; font-family: var(--font-display); font-size: clamp(1.55rem, 2.4vw, 2.15rem); line-height: 1.15; overflow-wrap: anywhere; }
+.ip-metric > small { display: block; color: var(--text-secondary); font-size: 13px; line-height: 1.45; }
+.ip-notice { display: flex; align-items: start; gap: 12px; margin-block: 18px; padding: 17px 18px; border: 1px solid var(--border); background: var(--surface); }
+.ip-notice.warning { border-color: var(--trace-border); background: var(--trace-bg); }
+.ip-notice > svg { margin-top: 2px; color: var(--accent); }
+.ip-notice.warning > svg { color: var(--trace-ink); }
+.ip-notice strong { display: block; margin-bottom: 5px; }
+.ip-notice p { margin-bottom: 7px; }
+.ip-notice p:last-child { margin-bottom: 0; }
+.ip-notice code { overflow-wrap: anywhere; }
+.ip-access-list { border-top: 2px solid var(--p-ink); }
+.ip-access-list > a { display: grid; grid-template-columns: 28px minmax(0, 1fr) 22px; align-items: center; gap: 16px; min-height: 94px; padding: 18px 10px; border-bottom: 1px solid var(--border); color: var(--text); transition: background-color 160ms ease-out; }
+.ip-access-list > a:hover { background: var(--surface); text-decoration: none; }
+.ip-access-list > a > svg { color: var(--accent-dark); }
+.ip-access-list strong, .ip-access-list small { display: block; }
+.ip-access-list strong { margin-bottom: 4px; font-family: var(--font-display); font-size: 20px; }
+.ip-access-list small { color: var(--text-secondary); font-size: 14px; }
+.ip-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.ip-two-col > article { padding-top: 18px; border-top: 2px solid var(--p-ink); }
+.ip-two-col > article > svg { margin-bottom: 10px; color: var(--accent); }
+.ip-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 14px; margin-bottom: 24px; padding: 18px; border: 1px solid var(--border); background: var(--surface); }
+.ip-filters label { min-width: 0; display: flex; flex-direction: column; gap: 6px; color: var(--text); font-size: 13px; font-weight: 700; }
+.ip-filters select, .ip-filters input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #a8b1b7; border-radius: 4px; background: var(--surface); color: var(--text); font-weight: 400; }
+.ip-flow-selector { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ip-flow-selector legend { margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+.ip-flow-selector > div { display: flex; min-height: 44px; padding: 3px; border: 1px solid var(--border); border-radius: 5px; }
+.ip-flow-selector button { flex: 1; min-height: 44px; border: 0; border-radius: 3px; background: transparent; font-weight: 700; }
+.ip-flow-selector button[aria-pressed="true"] { background: var(--p-ink); color: var(--p-paper); }
+.ip-search-field > div { position: relative; }
+.ip-search-field svg { position: absolute; top: 14px; left: 10px; color: var(--text-secondary); pointer-events: none; }
+.ip-search-field input { padding-left: 34px; }
+.ip-filters > .button { white-space: nowrap; }
+.ip-series { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--border); background: var(--surface); }
+.ip-series figcaption { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.ip-series figcaption strong { font-family: var(--font-display); font-size: 19px; }
+.ip-series figcaption span { color: var(--text-secondary); font-size: 13px; }
+.ip-chart { width: 100%; height: 320px; }
+.ip-table-alternative { margin-top: 14px; border-top: 1px solid var(--border); }
+.ip-table-alternative > summary { min-height: 44px; display: flex; align-items: center; color: var(--accent-dark); font-weight: 700; }
+.ip-table-alternative .table-scroll { max-height: 390px; overflow-y: auto; }
+.ip-empty { padding: 30px 22px; border: 1px dashed var(--border); background: var(--surface); text-align: center; }
+.ip-empty > svg { margin-bottom: 8px; color: var(--accent); }
+.ip-empty > strong { display: block; font-family: var(--font-display); font-size: 20px; }
+.ip-empty p { margin: 6px auto 0; color: var(--text-secondary); }
+.ip-account-groups { display: grid; min-width: 0; gap: 12px; }
+.ip-account-group { min-width: 0; max-width: 100%; border: 1px solid var(--border); background: var(--surface); }
+.ip-account-group .table-scroll { min-width: 0; max-width: 100%; }
+.ip-account-group > summary { min-height: 58px; display: flex; align-items: center; padding: 12px 16px; }
+.ip-account-group > summary span { display: flex; flex-direction: column; }
+.ip-account-group > summary small { color: var(--text-secondary); }
+.ip-account-group .table-scroll { border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.ip-account-group table { min-width: 760px; }
+.ip-account-group td:first-child { max-width: 330px; }
+.ip-trace { min-width: 210px; }
+.ip-trace > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; color: var(--trace-ink); font-weight: 700; }
+.ip-trace > div { padding: 12px; border: 1px solid var(--trace-border); background: var(--trace-bg); }
+.ip-trace dl { margin: 0 0 10px; }
+.ip-trace dl > div { margin-bottom: 8px; }
+.ip-trace dt { color: var(--text-secondary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ip-trace dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.ip-trace code { display: block; margin-bottom: 10px; color: var(--trace-ink); font-size: 11px; overflow-wrap: anywhere; }
+.ip-trace p { margin: 10px 0 0; font-size: 12px; }
+.ip-export { display: flex; flex-direction: column; align-items: end; gap: 5px; }
+.ip-export > span { color: var(--text-secondary); font-size: 12px; }
+.ip-pagination { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; }
+.ip-pagination > span { font-size: 14px; font-weight: 700; }
+.ip-d13 { margin-top: 30px; padding: 24px; border: 1px solid var(--trace-border); background: var(--trace-bg); }
+.ip-d13 h2 { max-width: 26ch; }
+.ip-d13 .ip-metric { background: var(--surface); }
+.ip-result-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-block: 24px 16px; }
+.ip-result-toolbar p { margin: 0; }
+.ip-search-results { display: grid; gap: 28px; }
+.ip-search-results h2 { font-size: 23px; text-transform: capitalize; }
+.ip-search-results table { min-width: 720px; }
+.ip-search-results td small, .ip-inventory td small, .ip-profile-page td small, .ip-documents-page td small { display: block; margin-top: 4px; color: var(--text-secondary); }
+.ip-status { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 8px; border: 1px solid var(--verified-border); border-radius: 20px; background: var(--verified-bg); color: var(--text); font-size: 11px; font-weight: 700; line-height: 1.35; }
+.ip-status.warning { border-color: var(--trace-border); background: var(--trace-bg); }
+.ip-profile-header { display: flex; align-items: start; justify-content: space-between; gap: 24px; padding-bottom: 24px; }
+.ip-profile-header h1 { max-width: 25ch; margin-bottom: 10px; overflow-wrap: anywhere; }
+.ip-profile-header p { color: var(--text-secondary); }
+.ip-profile-facts { padding: 20px; border: 1px solid var(--border); background: var(--surface); }
+.ip-profile-facts dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; }
+.ip-profile-facts dt, .ip-document-detail dt, .ip-version-list dt { color: var(--text-secondary); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.ip-profile-facts dd, .ip-document-detail dd, .ip-version-list dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.ip-profile-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ip-related { display: flex; flex-direction: column; align-items: start; gap: 8px; }
+.ip-related a { padding-block: 5px; }
+.ip-variants details { border-bottom: 1px solid var(--border); }
+.ip-variants summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.ip-variants p { margin-block: 6px 12px; font-size: 13px; overflow-wrap: anywhere; }
+.ip-profile-page .table-scroll table { min-width: 960px; }
+.ip-source-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.ip-source-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; overflow-wrap: anywhere; }
+.ip-document-detail { margin-bottom: 28px; padding: 24px; border: 1px solid var(--trace-border); background: var(--surface); }
+.ip-document-detail dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ip-document-detail > code { display: block; margin-block: 18px; color: var(--trace-ink); overflow-wrap: anywhere; }
+.ip-inventory table { min-width: 1100px; }
+.ip-hash { display: block; max-width: 210px; font-size: 10px; overflow-wrap: anywhere; word-break: break-all; }
+.ip-july-row { background: var(--trace-bg); }
+.ip-methodology-page { max-width: 1100px; }
+.ip-method-section { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+.ip-method-section > p, .ip-method-section li { line-height: 1.65; }
+.ip-pipeline { display: grid; gap: 0; padding: 0; list-style: none; }
+.ip-pipeline li { display: flex; align-items: center; gap: 14px; min-height: 54px; border-bottom: 1px solid var(--border); }
+.ip-pipeline li > span { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent-dark); font-weight: 700; }
+.ip-d13-method { padding: 24px; border: 1px solid var(--trace-border); background: var(--trace-bg); }
+.ip-d13-method dl { display: grid; gap: 10px; }
+.ip-d13-method dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.ip-limits li { margin-bottom: 10px; }
+.ip-version-list > div { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; padding-block: 10px; border-bottom: 1px solid var(--border); }
+
+.ip-panorama-hero { padding-block: 38px 36px; }
+.ip-panorama-hero h1 { max-width: 24ch; }
+.ip-panorama-content { padding-top: 30px; }
+.ip-panorama-filter-section { scroll-margin-top: 20px; }
+.ip-panorama-filters { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 14px; }
+.ip-reading-context { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 16px; border-left: 3px solid var(--accent); background: var(--surface); }
+.ip-reading-context > span { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.ip-reading-context strong { color: var(--accent-dark); }
+.ip-indicator-section { margin-top: 30px; }
+.ip-financial-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.ip-financial-metric { display: flex; flex-direction: column; }
+.ip-financial-metric > p { margin: 8px 0 14px; color: var(--text-secondary); font-size: 12px; line-height: 1.45; }
+.ip-financial-metric > a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-top: auto; font-size: 13px; }
+.ip-panorama-chart { padding: 20px; }
+.ip-annual-chart { height: 300px; }
+.ip-chart-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; color: var(--text-secondary); font-size: 12px; }
+.ip-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ip-chart-legend i, .ip-composition-legend i { width: 11px; height: 11px; flex: 0 0 11px; border-radius: 2px; }
+.ip-comparison-notes { margin: 14px 0 0; padding: 12px 12px 12px 30px; border: 1px solid var(--trace-border); background: var(--trace-bg); font-size: 13px; }
+.ip-comparison-notes li + li { margin-top: 6px; }
+.ip-chart-footnote, .ip-chart-explanation { color: var(--text-secondary); font-size: 13px; line-height: 1.55; }
+.ip-chart-explanation { margin-top: 0; }
+.ip-chart-footnote { margin: 12px 0 0; }
+.ip-composition-layout { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-items: center; gap: 24px; }
+.ip-pie-chart { height: 310px; }
+.ip-composition-legend { display: grid; gap: 2px; }
+.ip-composition-legend > div { display: grid; grid-template-columns: 12px minmax(0, 1fr) 16px; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--border); }
+.ip-composition-legend a, .ip-composition-legend strong { font-size: 13px; }
+.ip-composition-legend small { display: block; margin-top: 3px; color: var(--text-secondary); font-size: 12px; }
+.ip-horizontal-scroll { max-width: 100%; overflow-x: auto; }
+.ip-horizontal-scroll .ip-signed-chart, .ip-horizontal-scroll .ip-movement-chart { min-width: 660px; }
+.ip-other-accounts { margin-top: 12px; border-block: 1px solid var(--border); }
+.ip-other-accounts summary { min-height: 44px; display: flex; align-items: center; color: var(--accent-dark); font-weight: 700; }
+.ip-other-accounts ul { margin: 0; padding: 0; list-style: none; }
+.ip-other-accounts li { display: flex; justify-content: space-between; gap: 18px; padding-block: 9px; border-top: 1px solid var(--border); font-size: 13px; }
+.ip-other-accounts li span { flex-shrink: 0; }
+.ip-cell-note { display: block; max-width: 440px; margin-top: 4px; color: var(--text-secondary); font-size: 11px; overflow-wrap: anywhere; }
+.ip-movement-fallback { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); gap: 24px; padding: 20px; border: 1px solid var(--border); background: var(--surface); }
+.ip-movement-fallback h3 { margin-bottom: 8px; font-family: var(--font-display); font-size: 22px; }
+.ip-movement-fallback p { color: var(--text-secondary); }
+.ip-movement-fallback table { min-width: 600px; }
+#ip-detalle { scroll-margin-top: 24px; }
+.ip-panorama-detail-table table { min-width: 1080px; }
+.ip-partition-note { color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.ip-secondary-data { color: var(--text-secondary); }
+.presupuesto-module a:focus-visible, .presupuesto-module button:focus-visible, .presupuesto-module select:focus-visible, .presupuesto-module summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .ip-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ip-metrics.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-profile-facts dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .ip-heading, .ip-section-title, .ip-profile-header { align-items: start; flex-direction: column; gap: 16px; }
+  .ip-heading h1 { font-size: 2.15rem; }
+  .ip-filters, .ip-profile-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-metrics.three { grid-template-columns: 1fr; }
+  .ip-two-col { grid-template-columns: 1fr; }
+  .ip-section-title .ip-export { align-items: start; }
+  .ip-result-toolbar { align-items: start; flex-direction: column; }
+  .ip-result-toolbar .ip-export { align-items: start; }
+  .ip-document-detail dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ip-home-hero { padding-block: 36px; }
+  .ip-home-hero h1 { font-size: 2.15rem; }
+  .ip-home-hero p, .ip-lead { font-size: 16px; }
+  .ip-home-hero .hero-actions { flex-direction: column; align-items: stretch; }
+  .ip-filters, .ip-profile-filters, .ip-metrics.four { grid-template-columns: 1fr; padding: 14px; }
+  .ip-metrics.four { padding: 0; }
+  .ip-metric { padding: 16px; }
+  .ip-chart { height: 260px; }
+  .ip-series { padding: 12px; }
+  .ip-access-list > a { grid-template-columns: 24px minmax(0, 1fr) 18px; gap: 10px; padding-inline: 4px; }
+  .ip-access-list strong { font-size: 18px; }
+  .ip-profile-facts dl, .ip-document-detail dl { grid-template-columns: 1fr; }
+  .ip-pagination { gap: 8px; justify-content: space-between; }
+  .ip-pagination .button { padding-inline: 10px; }
+  .ip-version-list > div { grid-template-columns: 1fr; gap: 3px; }
+  .ip-d13, .ip-d13-method, .ip-document-detail { padding: 16px; }
+}
+@media (max-width: 1200px) {
+  .ip-financial-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ip-composition-layout, .ip-movement-fallback { grid-template-columns: 1fr; }
+  .ip-pie-chart { height: 280px; }
+}
+@media (max-width: 760px) {
+  .ip-financial-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-reading-context { align-items: start; flex-direction: column; }
+  .ip-panorama-chart { padding: 14px; }
+}
+@media (max-width: 520px) {
+  .ip-financial-metrics { grid-template-columns: 1fr; }
+  .ip-panorama-hero { padding-block: 32px; }
+  .ip-reading-context { padding: 12px; }
+  .ip-annual-chart { height: 260px; }
+  .ip-composition-layout { gap: 12px; }
+  .ip-other-accounts li { align-items: start; flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-access-list > a { transition: none; }
+}
+
+.ip-record-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ip-derived-evidence { margin-top: 14px; border: 1px solid var(--border); background: var(--surface); }
+.ip-derived-evidence > summary, .ip-series-selector > summary, .ip-column-selector > summary, .ip-row-detail > summary { min-height: 44px; display: flex; align-items: center; padding: 10px 14px; color: var(--accent-dark); font-weight: 700; }
+.ip-derived-evidence > p { margin: 0; padding: 14px; border-top: 1px solid var(--border); line-height: 1.55; }
+.ip-derived-evidence > dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0 14px 14px; }
+.ip-derived-evidence dt { color: var(--text-secondary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ip-derived-evidence dd { margin: 4px 0 0; }
+.ip-derived-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 420px; padding: 14px; overflow-y: auto; border-top: 1px solid var(--border); }
+.ip-derived-sources .ip-trace { min-width: 0; border: 1px solid var(--border); }
+.ip-series-selector, .ip-column-selector { margin-bottom: 14px; border: 1px solid var(--border); background: var(--surface); }
+.ip-series-selector fieldset, .ip-column-selector fieldset { margin: 0; padding: 14px; border: 0; border-top: 1px solid var(--border); }
+.ip-series-selector legend, .ip-column-selector legend, .ip-column-presets legend { padding: 0; font-size: 13px; font-weight: 700; }
+.ip-series-selector fieldset > p { margin-top: 0; color: var(--text-secondary); font-size: 13px; }
+.ip-series-selector fieldset > div, .ip-column-selector fieldset > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+.ip-series-selector label, .ip-column-selector label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; }
+.ip-series-selector input, .ip-column-selector input { width: 18px; height: 18px; flex: 0 0 18px; }
+.ip-composite-chart { height: 340px; }
+.ip-composite-series .ip-chart-legend i { flex-shrink: 0; }
+.ip-composite-series .ip-chart-legend .ip-event-key { border: 3px solid var(--trace-ink); border-radius: 50%; background: var(--surface); }
+.ip-modifications, .ip-delta-ranking { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+.ip-modifications h3, .ip-delta-ranking h3 { margin-bottom: 6px; font-family: var(--font-display); font-size: 22px; }
+.ip-modifications .table-scroll, .ip-delta-ranking .table-scroll { max-height: 480px; overflow-y: auto; }
+.ip-modifications table { min-width: 1050px; }
+.ip-delta-ranking table { min-width: 900px; }
+.ip-column-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr); align-items: start; gap: 14px; }
+.ip-column-presets { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
+.ip-column-presets > div { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+.ip-column-presets button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); font-weight: 700; }
+.ip-column-presets button[aria-pressed="true"] { border-color: var(--p-ink); background: var(--p-ink); color: var(--p-paper); }
+.ip-column-selector { margin-bottom: 14px; }
+.ip-export-declaration { margin: 0 0 16px; color: var(--text-secondary); font-size: 13px; }
+.ip-cut-table { min-width: 1080px; }
+.ip-cut-table > tbody > tr > td { vertical-align: top; }
+.ip-row-detail { min-width: 150px; }
+.ip-row-detail > summary { padding-inline: 0; }
+.ip-row-detail > div { width: min(900px, 75vw); padding: 12px; overflow-x: auto; border: 1px solid var(--trace-border); background: var(--trace-bg); }
+.ip-row-detail table { min-width: 850px; }
+.ip-row-detail p { font-size: 11px; overflow-wrap: anywhere; }
+.presupuesto-module input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .ip-record-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-series-selector fieldset > div, .ip-column-selector fieldset > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .ip-column-controls { grid-template-columns: 1fr; }
+  .ip-derived-sources { grid-template-columns: 1fr; }
+  .ip-derived-evidence > dl { grid-template-columns: 1fr; }
+  .ip-composite-chart { height: 290px; }
+}
+@media (max-width: 520px) {
+  .ip-record-metrics { grid-template-columns: 1fr; }
+  .ip-series-selector fieldset > div, .ip-column-selector fieldset > div { grid-template-columns: 1fr; }
+  .ip-column-presets > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-row-detail > div { width: 72vw; }
+}
+
+
+.ip-directory-groups { gap: 12px; }
+.ip-directory-group { min-width: 0; border: 1px solid var(--border); background: var(--surface); }
+.ip-directory-group-toggle { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 0; background: transparent; color: var(--text); text-align: left; }
+.ip-directory-group-toggle:hover { background: var(--hero-bg); color: var(--on-dark); }
+.ip-directory-group-toggle > svg { flex: 0 0 auto; color: var(--accent); }
+.ip-directory-group-toggle span { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ip-directory-group-toggle strong { overflow-wrap: anywhere; }
+.ip-directory-group-toggle small { color: var(--text-secondary); }
+.ip-directory-group-toggle:hover small { color: var(--on-dark-secondary); }
+.ip-directory-group-content { border-top: 1px solid var(--border); }
+.ip-directory-group-content .table-scroll { border: 0; border-radius: 0; }
+.ip-directory-table { min-width: 960px; }
+.ip-directory-table > thead > tr > th:first-child, .ip-directory-table > tbody > tr > td:first-child { position: sticky; left: 0; z-index: 1; min-width: 250px; max-width: 330px; background: var(--surface); box-shadow: 1px 0 0 var(--border); }
+.ip-directory-table > thead > tr > th:first-child { z-index: 2; }
+.ip-directory-table th small { display: block; margin-top: 4px; color: var(--text-secondary); font-size: 10px; font-weight: 400; }
+.ip-directory-table td { vertical-align: top; }
+.ip-directory-table .button { margin-top: 8px; white-space: nowrap; }
+.ip-context-row > td { background: var(--trace-bg); }
+.ip-directory-table .ip-context-row > td:first-child { background: var(--trace-bg); }
+.ip-context-label { display: block; margin-top: 7px; color: var(--trace-ink); font-size: 11px; font-weight: 700; }
+.ip-show-group { margin: 12px 16px; }
+@media (max-width: 520px) {
+  .ip-directory-table { min-width: 690px; }
+  .ip-directory-table .ip-optional-metric { display: none; }
+  .ip-directory-table > thead > tr > th:first-child, .ip-directory-table > tbody > tr > td:first-child { min-width: 220px; max-width: 260px; }
+  .ip-directory-group-toggle { padding-inline: 12px; }
+}
+
+
+.ip-profile-availability { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 13px; }
+.ip-profile-metrics { margin-block: 18px; }
+.ip-profile-detail-table > thead > tr > th:first-child, .ip-profile-detail-table > tbody > tr > td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--border); }
+.ip-profile-detail-table th small, .ip-profile-page .ip-comparison-notes small { display: block; margin-top: 4px; color: var(--text-secondary); font-size: 10px; font-weight: 400; }
+.ip-profile-page td > small { max-width: 300px; white-space: normal; }
+.ip-related a small { display: block; margin-top: 3px; color: var(--text-secondary); overflow-wrap: anywhere; }
+#detalle-cuenta { scroll-margin-top: 20px; }
+@media (max-width: 520px) {
+  .ip-profile-detail-table .ip-optional-metric { display: none; }
+  .ip-profile-detail-table { min-width: 650px; }
+}
