@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { BudgetDetail, Flow, PresentationData } from './types'
 
+const base = import.meta.env.BASE_URL || './'
+
 interface DetailState {
   key: string
   detail: BudgetDetail | null
@@ -16,7 +18,7 @@ export function useBudgetDetail(data: PresentationData, flow: Flow, year: number
   useEffect(() => {
     const controller = new AbortController()
     if (!file) return () => controller.abort()
-    fetch(file.url, { signal: controller.signal })
+    fetch(`${base}${file.url.replace(/^\//, '')}`, { signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error(`No fue posible cargar el detalle (${response.status}).`)
         return response.json() as Promise<BudgetDetail>

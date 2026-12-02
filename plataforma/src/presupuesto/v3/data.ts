@@ -1,6 +1,7 @@
 import type { AnnualPoint, Flow, MonthlyPoint, PresentationData } from './types'
 
-const DATA_URL = '/data/informacion-presupuestaria/v3/presentacion.json'
+const base = import.meta.env.BASE_URL || './'
+const DATA_URL = `${base}data/informacion-presupuestaria/v3/presentacion.json`
 
 export async function loadPresentation(): Promise<PresentationData> {
   const response = await fetch(DATA_URL)
