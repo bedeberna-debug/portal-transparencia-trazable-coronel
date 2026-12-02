@@ -3,6 +3,19 @@ import { Link } from 'react-router'
 
 const updates = [
   {
+    version: 'v0.3.4',
+    label: 'Lectura móvil del gráfico de área',
+    date: '2026-12-02',
+    dateLabel: '2 de diciembre de 2026',
+    summary: 'El gráfico de área de la lectura mensual (submódulos Gastos e Ingresos) aprovecha todo el ancho de pantalla en la versión móvil, apegándose a los laterales en vez de conservar los márgenes del contenido.',
+    changes: [
+      'En pantallas de hasta 650 px de ancho, la figura del gráfico mensual pasa a ancho completo: elimina sus bordes y márgenes laterales y la leyenda inferior recupera su sangría propia.',
+      'Se ajustó el desbordamiento horizontal de la página para que el gráfico a ancho completo no genere desplazamiento lateral en ningún dispositivo.',
+      'Se verificó en escritorio y móvil el funcionamiento del botón «Módulos»: despliega accesos directos al inicio y a los tres módulos, y cierra al elegir o al tocar fuera.',
+    ],
+    modules: ['Información Presupuestaria', 'Portada y navegación'],
+  },
+  {
     version: 'v0.3.3',
     label: 'Armonización y navegación',
     date: '2026-12-02',
@@ -99,7 +112,7 @@ export default function Actualizaciones() {
 
     <section className="container page-section updates-page" aria-labelledby="registro-actualizaciones">
       <div className="section-heading">
-        <div><h2 id="registro-actualizaciones">Versiones publicadas</h2><p>Orden cronológico inverso: primero aparece la versión más reciente. El primer decimal registra actualizaciones de módulos; el segundo, adecuaciones internas de la plataforma. Versión actual: <strong>beta 0.3.3</strong>.</p></div>
+        <div><h2 id="registro-actualizaciones">Versiones publicadas</h2><p>Orden cronológico inverso: primero aparece la versión más reciente. El primer decimal registra actualizaciones de módulos; el segundo, adecuaciones internas de la plataforma. Versión actual: <strong>beta 0.3.4</strong>.</p></div>
       </div>
 
       <ol className="updates-timeline">

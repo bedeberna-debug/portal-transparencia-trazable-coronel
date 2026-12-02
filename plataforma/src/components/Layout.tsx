@@ -24,6 +24,8 @@ export default function Layout() {
   const [open, setOpen] = useState(false)
   const [modulesOpen, setModulesOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
+  const modulesButtonRef = useRef<HTMLButtonElement | null>(null)
+  const modulesPanelRef = useRef<HTMLDivElement | null>(null)
   const location = useLocation()
   const isPersonal = personalPrefixes.some(prefix => location.pathname.startsWith(prefix))
   const isNormativa = location.pathname.startsWith('/normativa')
@@ -37,7 +39,11 @@ export default function Layout() {
   useEffect(() => {
     if (!modulesOpen) return
     const onPointerDown = (event: PointerEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setModulesOpen(false)
+      const target = event.target as Node
+      if (dropdownRef.current?.contains(target)) return
+      if (modulesButtonRef.current?.contains(target)) return
+      if (modulesPanelRef.current?.contains(target)) return
+      setModulesOpen(false)
     }
     document.addEventListener('pointerdown', onPointerDown)
     return () => document.removeEventListener('pointerdown', onPointerDown)
@@ -54,7 +60,7 @@ export default function Layout() {
           <span><strong>Portal de Transparencia Trazable</strong><small>Municipalidad de Coronel</small></span>
         </Link>
         <button className="menu-button" aria-label={open ? 'Cerrar navegación' : 'Abrir navegación'} aria-expanded={open} onClick={() => { setOpen(!open); setModulesOpen(false) }}>{open ? <X /> : <Menu />}</button>
-        {insideModule && <button className="menu-button modules-menu-button" aria-label={modulesOpen ? 'Cerrar acceso a módulos' : 'Abrir acceso a módulos'} aria-expanded={modulesOpen} onClick={() => { setModulesOpen(!modulesOpen); setOpen(false) }}>{modulesOpen ? <X /> : <LayoutGrid />}</button>}
+        {insideModule && <button ref={modulesButtonRef} className="menu-button modules-menu-button" aria-label={modulesOpen ? 'Cerrar acceso a módulos' : 'Abrir acceso a módulos'} aria-expanded={modulesOpen} onClick={() => { setModulesOpen(!modulesOpen); setOpen(false) }}>{modulesOpen ? <X /> : <LayoutGrid />}</button>}
         <nav className={`${open ? 'main-nav open' : 'main-nav'}${gridNav ? ' normativa-top-nav' : ''}${isBudget ? ' budget-top-nav' : ''}`} aria-label={navAria}>
           {nav.map(item => {
             const { to, label, icon: Icon } = item
@@ -78,7 +84,7 @@ export default function Layout() {
             </div>}
           </div>}
         </nav>
-        {insideModule && modulesOpen && <div className="modules-panel" aria-label="Módulos del portal">
+        {insideModule && modulesOpen && <div className="modules-panel" ref={modulesPanelRef} aria-label="Módulos del portal">
           <div className="container modules-panel-inner">
             <Link to="/" onClick={closeModules} className={`nav-dropdown-link${location.pathname === '/' ? ' active' : ''}`}><Home size={16} aria-hidden="true" />Inicio del portal</Link>
             {generalNav.map(item => <Link key={item.to} to={item.to} onClick={closeModules} className={`nav-dropdown-link ${item.tone}${location.pathname.startsWith(item.to) ? ' active' : ''}`}><item.icon size={16} aria-hidden="true" />{item.label}</Link>)}
@@ -102,7 +108,7 @@ export default function Layout() {
         <p>Código: <a href="https://opensource.org/license/mit" target="_blank" rel="noreferrer">MIT</a> · Datos agregados y artefactos derivados: <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noreferrer">CC-BY 4.0</a> · Atribución: Portal de Transparencia Trazable — Municipalidad de Coronel.</p>
         <p className="footer-author">Bernardo Alfredo Silva Quezada — Estudiante de pregrado, Departamento de Administración Pública y Ciencia Política, Facultad de Ciencias Jurídicas y Sociales, Universidad de Concepción (Chile).</p>
         <p className="footer-feedback"><a href="https://forms.gle/DX51tAEs1SyJ6Ty18" target="_blank" rel="noreferrer">Formulario de comentarios y consultas <ExternalLink size={12} aria-hidden="true" /></a></p>
-        <p className="footer-version">Versión beta 0.3.3 · <Link to="/actualizaciones">registro de actualizaciones</Link></p>
+        <p className="footer-version">Versión beta 0.3.4 · <Link to="/actualizaciones">registro de actualizaciones</Link></p>
         {isPersonal && <p className="glossary-global-note"><span aria-hidden="true">¡</span> El símbolo ¡ abre una tarjeta con la definición del término y su fuente normativa.</p>}
       </div>
     </footer>

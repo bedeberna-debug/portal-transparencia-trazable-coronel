@@ -321,7 +321,8 @@
   .ip3-rose-segment.selected .ip3-rose-code { font-size: 20px; }
   .ip3-rose-caption { flex-direction: column; gap: 6px; padding-inline: 10px; }
   .ip3-category-detail { padding: 20px; }
-  .ip3-chart-figure { padding: 9px 4px; }
+  .ip3-chart-figure { width: 100vw; margin-left: calc(50% - 50vw); padding: 9px 0 4px; border-left: 0; border-right: 0; }
+  .ip3-chart-figure figcaption { padding: 8px 16px 0; }
   .ip3-recharts { height: 300px; }
   .ip3-area-chart { height: 370px; }
   .ip3-area-legend { grid-template-columns: 1fr; }

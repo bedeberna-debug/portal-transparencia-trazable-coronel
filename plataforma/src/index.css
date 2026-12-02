@@ -28,7 +28,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100dvh; font-size: 16px; line-height: 1.6; background: var(--background); }
+body { margin: 0; min-width: 320px; min-height: 100dvh; font-size: 16px; line-height: 1.6; background: var(--background); overflow-x: clip; }
 body, button, input, select { font-family: var(--font-body); }
 button, input, select { font-size: 1rem; }
 button, a, summary, select { -webkit-tap-highlight-color: transparent; }
