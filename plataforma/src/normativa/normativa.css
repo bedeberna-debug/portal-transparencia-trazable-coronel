@@ -197,7 +197,15 @@
   .normativa-hero { padding-block: 42px; }
   .normativa-hero h1 { font-size: 1.7rem; }
   .norm-structure-heading h1, .normativa-module .page-heading h1, .norm-detail-header h1 { font-size: 1.7rem; }
-  .normativa-metrics, .normativa-access-grid, .normativa-how, .norm-controls, .norm-event-list { grid-template-columns: 1fr; }
+  .normativa-how, .norm-controls, .norm-event-list { grid-template-columns: 1fr; }
+  .normativa-metrics, .normativa-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .normativa-metrics article { padding: 12px; }
+  .normativa-metrics article > span { font-size: 11px; }
+  .normativa-metrics strong { margin-block: 6px 4px; font-size: 20px; }
+  .normativa-metrics p { font-size: 11px; }
+  .normativa-access-grid > a { min-height: 0; padding: 14px; }
+  .normativa-access-grid h3 { margin: 8px 0 6px; font-size: 16px; }
+  .normativa-access-grid p { font-size: 12px; }
   .normativa-how { gap: 24px; }
   .norm-controls { align-items: stretch; }
   .norm-check { grid-column: auto; }

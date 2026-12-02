@@ -16,10 +16,13 @@ export default function Home({ data }: { data: CommonData }) {
   const traces = combineTraces(latest.map(row => row.trazabilidad))
   const hourTraces = combineTraces(latestHours.map(row => row.trazabilidad))
   return <>
-    <section className="home-hero"><div className="container">
-      <PageHeading eyebrow="Transparencia que se puede comprobar" title="Personas, contratos y remuneraciones, mes a mes.">
-        <p>Aquí encontrará 22.940 registros públicos de dotación entre enero de 2023 y diciembre de 2025. Puede comparar la institución, buscar personas o cargos, revisar trayectorias y comprobar cada cifra en su archivo, fila y huella digital de origen.</p>
-      </PageHeading>
+    <section className="home-hero"><div className="container home-hero-grid">
+      <div>
+        <PageHeading eyebrow="Transparencia que se puede comprobar" title="Personas, contratos y remuneraciones, mes a mes." actions={<div className="hero-actions"><Link className="button primary" to="/panel">Abrir el panel general <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button secondary" to="/explorador">Explorar el personal</Link></div>}>
+          <p>Aquí encontrará 22.940 registros públicos de dotación entre enero de 2023 y diciembre de 2025. Puede comparar la institución, buscar personas o cargos, revisar trayectorias y comprobar cada cifra en su archivo, fila y huella digital de origen.</p>
+        </PageHeading>
+      </div>
+      <aside className="home-hero-proof"><strong>Último mes publicado</strong><span>{periodLabel(data.meta.ultimo_periodo)}</span><p>{number.format(dotacion)} registros persona-mes</p><Link to="/panel">Ver el mes en el panel <ArrowRight size={15} /></Link></aside>
     </div></section>
 
     <section className="container page-section home-access-section" aria-label="Destinos del módulo">

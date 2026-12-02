@@ -364,11 +364,11 @@
 .ip3-home-hero h1 { max-width: 25ch; margin-bottom: 12px; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.12; }
 .ip3-home-hero p { max-width: 65ch; margin-bottom: 20px; font-size: 16px; line-height: 1.5; }
 .ip3-home-hero .hero-actions { gap: 10px; }
-.ip3-hero-proof { padding: 18px; }
-.ip3-hero-proof > svg { margin-bottom: 10px; }
-.ip3-hero-proof strong { margin-bottom: 5px; font-size: 20px; }
-.ip3-hero-proof p { margin-bottom: 14px; font-size: 12px; line-height: 1.45; }
-.ip3-hero-proof span { padding-top: 10px; font-size: 10px; }
+.ip3-hero-proof { padding: 10px 12px; }
+.ip3-hero-proof > svg { width: 18px; height: 18px; margin-bottom: 6px; }
+.ip3-hero-proof strong { margin-bottom: 4px; font-size: 13px; }
+.ip3-hero-proof p { margin-bottom: 8px; font-size: 11px; line-height: 1.4; }
+.ip3-hero-proof span { padding-top: 8px; font-size: 9px; }
 .ip3-home-content { padding-block: 40px 66px; }
 .ip3-flow-heading, .ip3-documents-heading { padding-bottom: 22px; }
 .ip3-flow-heading h1, .ip3-documents-heading h1 { max-width: 28ch; margin-bottom: 8px; font-size: clamp(1.9rem, 3vw, 2.5rem); }
@@ -535,12 +535,11 @@
 .ip3-rose-legend-panel strong { display: block; margin-bottom: 5px; color: var(--flow-accent); font-size: 11px; }
 .ip3-rose-legend-panel p { margin: 0; color: var(--text-secondary); font-size: 11px; line-height: 1.45; }
 .ip3-dual-roses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ip3-roses-heading { max-width: 860px; margin: 0 auto 10px; padding-inline: 8px; }
+.ip3-roses-heading h3 { margin: 0 0 3px; font-family: var(--font-display); font-size: 19px; }
+.ip3-roses-heading p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.45; }
+.ip3-rose-canvas > .ip3-rose-selection { margin: 0 0 8px; padding-inline: 8px; display: flex; align-items: baseline; gap: 8px; overflow: hidden; font-size: 12px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .ip3-rose-canvas { display: flex; flex-direction: column; padding: 16px 12px 14px; border-top: 3px solid var(--flow-accent); }
-.ip3-rose-panel-heading { min-height: 105px; padding-inline: 8px; }
-.ip3-rose-panel-heading > span { color: var(--flow-accent); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.ip3-rose-panel-heading h3 { margin: 5px 0 6px; font-family: var(--font-display); font-size: 21px; }
-.ip3-rose-panel-heading > p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.45; }
-.ip3-rose-panel-heading > p.ip3-rose-selection { margin-top: 6px; display: flex; align-items: baseline; gap: 8px; overflow: hidden; font-size: 12px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .ip3-rose-selection > span { flex-shrink: 0; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; opacity: .82; }
 .ip3-rose-selection > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ip3-rose-selection > strong { flex-shrink: 0; font-variant-numeric: tabular-nums; }
@@ -605,7 +604,6 @@
   .ip3-rose-legend-panel { position: static; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
   .ip3-rose-legend-toggle { flex-shrink: 1; }
   .ip3-dual-roses { grid-template-columns: minmax(0, 1fr); }
-  .ip3-rose-panel-heading { min-height: 0; }
   .ip3-rose-canvas svg { max-width: 680px; margin-inline: auto; }
   .ip3-shared-root-detail { grid-template-columns: minmax(220px, .6fr) minmax(0, 1.4fr); }
   .ip3-evidence-selectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -620,8 +618,7 @@
   .ip3-rose-legend-toggle > summary { width: 100%; justify-content: space-between; }
   .ip3-rose-legend-panel { grid-template-columns: minmax(0, 1fr); }
   .ip3-rose-canvas { padding-inline: 4px; }
-  .ip3-rose-panel-heading { padding-inline: 8px; }
-  .ip3-rose-panel-heading > p.ip3-rose-selection { flex-wrap: wrap; white-space: normal; }
+  .ip3-rose-canvas > .ip3-rose-selection { flex-wrap: wrap; white-space: normal; }
   .ip3-rose-selection > b { width: 100%; }
   .ip3-rose-canvas svg { min-height: 340px; }
   .ip3-rose-toolbar { padding-inline: 12px; }

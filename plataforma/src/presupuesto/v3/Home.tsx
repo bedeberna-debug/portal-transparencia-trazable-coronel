@@ -24,20 +24,20 @@ export default function Home() {
     </section>
 
     <div className="container ip3-home-content">
-      <section aria-labelledby="ip3-cierre-title">
-        <div className="ip3-section-heading"><div><span className="overline">Cierre anual {year}</span><h2 id="ip3-cierre-title">Dos cifras, dos contratos de medición</h2><p>Ambos indicadores usan ESP y el acumulado a diciembre del año seleccionado. Abra la evidencia para revisar fuente, métrica y PDF.</p></div><YearSelector years={data.years} value={year} onChange={setYear} label="Año del cierre anual" compact /></div>
-        <div className="ip3-home-metrics" aria-live="polite">
-          <article className="ip3-home-metric gastos"><div className="ip3-metric-heading"><TrendingDown size={22} aria-hidden="true" /><span>Gastos · obligación devengada</span></div><strong>{formatClp(gastos.totalClp)}</strong><p>Acumulado a diciembre de {year}. No representa pagos ni una suma de variaciones mensuales.</p><AnnualEvidence point={gastos} compact /></article>
-          <article className="ip3-home-metric ingresos"><div className="ip3-metric-heading"><TrendingUp size={22} aria-hidden="true" /><span>Ingresos · ingreso percibido</span></div><strong>{formatClp(ingresos.totalClp)}</strong><p>Acumulado a diciembre de {year}. Incluye las raíces oficiales informadas en el documento.</p><AnnualEvidence point={ingresos} compact /></article>
-        </div>
-      </section>
-
       <section className="ip3-home-section" aria-labelledby="ip3-explore-title">
-        <div className="ip3-section-heading"><div><span className="overline">Explore por necesidad</span><h2 id="ip3-explore-title">Del panorama a la evidencia</h2></div><span className="ip3-section-index">02 / Recorridos</span></div>
+        <div className="ip3-section-heading"><div><span className="overline">Explore por necesidad</span><h2 id="ip3-explore-title">Del panorama a la evidencia</h2></div><span className="ip3-section-index">01 / Recorridos</span></div>
         <div className="ip3-access-grid">
           <Link to="/informacion-presupuestaria/gastos" className="gastos"><TrendingDown aria-hidden="true" /><span className="overline">Ejecución anual y mensual</span><h3>Gastos del municipio</h3><p>Distribución anual ESP, detalle por ítems y variación mensual BEP con todos los huecos explicados.</p><span className="ip3-card-link">Explorar gastos <ArrowRight size={16} aria-hidden="true" /></span></Link>
           <Link to="/informacion-presupuestaria/ingresos" className="ingresos"><TrendingUp aria-hidden="true" /><span className="overline">Percibido y composición</span><h3>Ingresos del municipio</h3><p>Distribución anual y trayectoria mensual ESP, con ajustes negativos conservados y trazables.</p><span className="ip3-card-link">Explorar ingresos <ArrowRight size={16} aria-hidden="true" /></span></Link>
           <Link to="/informacion-presupuestaria/documentos" className="documentos"><Database aria-hidden="true" /><span className="overline">Fiscalización y análisis</span><h3>Documentos y datos</h3><p>PDF originales, estados de aceptación, huellas SHA-256 y descargas estructuradas por año.</p><span className="ip3-card-link">Abrir repositorio <ArrowRight size={16} aria-hidden="true" /></span></Link>
+        </div>
+      </section>
+
+      <section className="ip3-home-section" aria-labelledby="ip3-cierre-title">
+        <div className="ip3-section-heading"><div><span className="overline">Cierre anual {year}</span><h2 id="ip3-cierre-title">Dos cifras, dos contratos de medición</h2><p>Ambos indicadores usan ESP y el acumulado a diciembre del año seleccionado. Abra la evidencia para revisar fuente, métrica y PDF.</p></div><YearSelector years={data.years} value={year} onChange={setYear} label="Año del cierre anual" compact /></div>
+        <div className="ip3-home-metrics" aria-live="polite">
+          <article className="ip3-home-metric gastos"><div className="ip3-metric-heading"><TrendingDown size={22} aria-hidden="true" /><span>Gastos · obligación devengada</span></div><strong>{formatClp(gastos.totalClp)}</strong><p>Acumulado a diciembre de {year}. No representa pagos ni una suma de variaciones mensuales.</p><AnnualEvidence point={gastos} compact /></article>
+          <article className="ip3-home-metric ingresos"><div className="ip3-metric-heading"><TrendingUp size={22} aria-hidden="true" /><span>Ingresos · ingreso percibido</span></div><strong>{formatClp(ingresos.totalClp)}</strong><p>Acumulado a diciembre de {year}. Incluye las raíces oficiales informadas en el documento.</p><AnnualEvidence point={ingresos} compact /></article>
         </div>
       </section>
 

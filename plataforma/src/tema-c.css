@@ -167,6 +167,7 @@
   border-top: 1px solid var(--hero-border);
 }
 .site-shell .footer-license p { margin: 0; font-size: var(--footer-text-size); line-height: 1.45; }
+.site-shell .footer-license .footer-version { flex-shrink: 0; font-weight: 700; white-space: nowrap; opacity: .92; }
 .site-shell .footer-license a { display: inline; margin: 0; color: var(--dark-link); text-decoration: underline; text-underline-offset: 2px; }
 .site-shell .footer-license .glossary-global-note {
   flex-shrink: 0;

@@ -3,6 +3,72 @@ import { Link } from 'react-router'
 
 const updates = [
   {
+    version: 'v0.3.3',
+    label: 'Armonización y navegación',
+    date: '2026-12-02',
+    dateLabel: '2 de diciembre de 2026',
+    summary: 'Los tres módulos disponibles comparten la misma gramática de inicio: tarjeta de bienvenida con indicador y enlaces, tarjetas selectoras de submódulos y, recién después, los indicadores generales.',
+    changes: [
+      'Los inicios de Personal, Normativa e Información Presupuestaria se componen igual: tarjeta de título y leyenda con tarjeta azul de indicador general y enlaces, seguida de las tarjetas selectoras de submódulos y luego los indicadores.',
+      'La tarjeta azul de indicador de Información Presupuestaria se compactó a las mismas dimensiones de la de Normativa.',
+      'En Normativa, las tarjetas selectoras y los indicadores pasan a mostrarse en dos columnas en la versión móvil.',
+      'Dentro de cualquier módulo, un nuevo botón «Módulos» despliega accesos directos a los módulos principales y al inicio, sin tener que volver a la portada. En móvil existe como segundo botón junto al menú, en color diferenciado.',
+      'Los gráficos en flor de Gastos e Ingresos comparten un solo título —«Raíces oficiales / Ítems que la componen»— y conservan solo la leyenda del polígono seleccionado, reduciendo el espacio vertical entre ambas rosas.',
+      'Se inicia el versionamiento público de la beta: el primer decimal registra actualizaciones de módulos y el segundo, adecuaciones internas.',
+    ],
+    modules: ['Personal y Remuneraciones', 'Normativa y Estructura', 'Información Presupuestaria', 'Portada y navegación'],
+  },
+  {
+    version: 'v0.3.2',
+    label: 'Documentos fuente en línea',
+    date: '2026-12-02',
+    dateLabel: '2 de diciembre de 2026',
+    summary: 'Se completó la publicación de los documentos oficiales que respaldan Información Presupuestaria y se corrigió la ruta de acceso a sus datos en el despliegue público.',
+    changes: [
+      'Las rutas de datos de Información Presupuestaria ahora funcionan en el subdirectorio de GitHub Pages; antes respondían 404 solo en el sitio público.',
+      'Se incorporaron los 141 documentos fuente (BEP y ESP 2023–2025) para abrir y descargar desde el módulo.',
+    ],
+    modules: ['Información Presupuestaria'],
+  },
+  {
+    version: 'v0.3.1',
+    label: 'Datos completos verificados',
+    date: '2026-12-02',
+    dateLabel: '2 de diciembre de 2026',
+    summary: 'El despliegue público quedó sincronizado con la totalidad de los datos verificados y los verificadores del pipeline de publicación.',
+    changes: [
+      'Se publicó el dataset completo de los tres módulos, incluidas las nuevas revisiones de horas extra y la evidencia de verificación actualizada.',
+      'El paquete desplegado supera nuevamente la verificación integral de datos, fuentes e integridad del sitio.',
+    ],
+    modules: ['Personal y Remuneraciones', 'Normativa y Estructura', 'Información Presupuestaria'],
+  },
+  {
+    version: 'v0.3',
+    label: 'Módulo Información Presupuestaria',
+    date: '2026-12-02',
+    dateLabel: '2 de diciembre de 2026',
+    summary: 'Segundo módulo nuevo en línea: gastos e ingresos municipales 2023–2025 con sus documentos oficiales, métricas declaradas y ausencias visibles.',
+    changes: [
+      'Nueva portada de módulo con panorama anual ESP, trayectorias mensuales BEP/ESP y gráficos en flor por raíces e ítems.',
+      'Repositorio de 141 documentos con estado de aceptación, huellas SHA-256 y descargas estructuradas CSV y JSON.',
+      'Las cuarentenas y vacíos (julio de 2025, raíces sin par comparable) se declaran sin convertirlos en ceros.',
+    ],
+    modules: ['Información Presupuestaria'],
+  },
+  {
+    version: 'v0.2',
+    label: 'Módulo Normativa y Estructura',
+    date: '2026-12-02',
+    dateLabel: '2 de diciembre de 2026',
+    summary: 'Primer módulo nuevo en línea: una lectura navegable de los documentos, disposiciones, unidades y funciones preservadas del municipio.',
+    changes: [
+      'Catálogo documental con versiones 2014, 2018 y 2025, cada una con respaldo descargable y trazabilidad por página.',
+      'Explorador de la estructura organizacional con inspector de unidades, funciones verificadas y relaciones con respaldo normativo.',
+      'Metodología con exclusiones y anomalías declaradas; nada se eleva a contenido verificado por similitud o supuesto.',
+    ],
+    modules: ['Normativa y Estructura'],
+  },
+  {
     version: 'v0.1',
     label: 'Primera versión',
     date: '2026-11-18',
@@ -33,7 +99,7 @@ export default function Actualizaciones() {
 
     <section className="container page-section updates-page" aria-labelledby="registro-actualizaciones">
       <div className="section-heading">
-        <div><h2 id="registro-actualizaciones">Versiones publicadas</h2><p>Orden cronológico inverso: primero aparece la versión más reciente.</p></div>
+        <div><h2 id="registro-actualizaciones">Versiones publicadas</h2><p>Orden cronológico inverso: primero aparece la versión más reciente. El primer decimal registra actualizaciones de módulos; el segundo, adecuaciones internas de la plataforma. Versión actual: <strong>beta 0.3.3</strong>.</p></div>
       </div>
 
       <ol className="updates-timeline">

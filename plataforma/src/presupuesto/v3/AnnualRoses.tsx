@@ -63,8 +63,8 @@ function RosePanel({ annual, mode, categories, centerValue, selectedCode, rootCo
     radius: INNER_RADIUS + 18 + (OUTER_RADIUS - INNER_RADIUS - 18) * Math.sqrt(share),
   }))
 
-  return <section className={`ip3-rose-canvas ip3-rose-${mode}`} aria-labelledby={`ip3-rose-${mode}-title`}>
-    <div className="ip3-rose-panel-heading"><span>{mode === 'raices' ? 'Primera rosa · nivel 1' : `Segunda rosa · raíz ${rootCode}`}</span><h3 id={`ip3-rose-${mode}-title`}>{mode === 'raices' ? 'Raíces oficiales' : 'Ítems que componen la raíz'}</h3><p>{mode === 'raices' ? 'Seleccione una raíz para actualizar la segunda rosa y la ficha compartida.' : 'Seleccione un ítem para destacarlo y llevarlo al selector de evidencia.'}</p>{selected && <p className="ip3-rose-selection" style={{ color: selectedColor }} aria-live="polite"><span>Seleccionado</span><b>{selected.code} · {selected.name}</b><strong>{formatClp(selected.valueClp)}</strong></p>}</div>
+  return <section className={`ip3-rose-canvas ip3-rose-${mode}`} aria-label={mode === 'raices' ? `Rosa de raíces oficiales ${annual.year}` : `Rosa de ítems de la raíz ${rootCode} en ${annual.year}`}>
+    {selected && <p className="ip3-rose-selection" style={{ color: selectedColor }} aria-live="polite"><span>Seleccionado</span><b>{selected.code} · {selected.name}</b><strong>{formatClp(selected.valueClp)}</strong></p>}
     {categories.length ? <svg viewBox="0 0 620 500" role="group" aria-label={mode === 'raices' ? `Rosa de distribución anual ${annual.year} por raíces.` : `Rosa de ítems de la raíz ${rootCode} en ${annual.year}.`}>
       <g aria-hidden="true">
         {scales.map(({ radius }) => <circle key={radius} cx={CENTER_X} cy={CENTER_Y} r={radius} className="ip3-rose-guide" />)}
@@ -181,6 +181,7 @@ export function AnnualFlower({ annual, detail, selectedCode, selectedItemCode, o
         </div>
       </details>
     </div>
+    <div className="ip3-roses-heading"><h3>Raíces oficiales / Ítems que la componen</h3><p>Seleccione una raíz para actualizar la segunda rosa y la ficha; seleccione un ítem para destacarlo y llevarlo al selector de evidencia.</p></div>
     <div className="ip3-dual-roses">
       <RosePanel annual={annual} mode="raices" categories={visibleRoots} centerValue={annual.totalClp} selectedCode={selectedCode} rootCode={selectedCode} onSelect={onSelect} />
       <RosePanel annual={annual} mode="items" categories={visibleItems} centerValue={root?.valueClp ?? null} selectedCode={activeItemCode} rootCode={selectedCode} onSelect={onSelectItem} />
