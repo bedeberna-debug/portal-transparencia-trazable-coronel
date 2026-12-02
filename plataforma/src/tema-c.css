@@ -98,34 +98,18 @@
 .site-shell .local-texture-industria { color: var(--on-dark); }
 
 /* Bandas azules y trazabilidad. */
-.site-shell .portal-hero,
-.site-shell .home-hero,
+.site-shell .home-hero { background: var(--p-ink); color: var(--on-dark); }
 .site-shell .explorer-cta { background: var(--hero-bg); color: var(--on-dark); }
-.site-shell .portal-hero-copy > p,
 .site-shell .home-hero .page-lead,
-.site-shell .portal-compass p,
-.site-shell .portal-source-line p,
 .site-shell .hero-proof,
 .site-shell .explorer-cta p { color: var(--on-dark-secondary); }
-.site-shell .portal-hero .overline,
-.site-shell .home-hero .overline,
-.site-shell .portal-compass > svg { color: var(--hero-accent); }
-.site-shell .portal-compass { border-color: var(--hero-border); background: var(--hero-surface); }
-.site-shell .portal-compass strong,
-.site-shell .portal-source-line strong,
+.site-shell .home-hero .overline { color: var(--hero-accent); }
 .site-shell .hero-proof strong { color: var(--on-dark); }
-.site-shell .portal-source-line,
 .site-shell .hero-proof { border-top-color: var(--trace-border-on-dark); }
-.site-shell .portal-hero .button.primary,
 .site-shell .home-hero .button.primary,
 .site-shell .explorer-cta .button { background: var(--surface); color: var(--p-ink); }
-.site-shell .portal-hero .button.primary:hover,
 .site-shell .home-hero .button.primary:hover { background: var(--surface-muted); color: var(--p-ink); }
-.site-shell .portal-hero .button.secondary,
 .site-shell .home-hero .button.secondary { border-color: var(--hero-border); color: var(--on-dark); }
-.site-shell .portal-module.available { border-color: var(--available-border); background: var(--surface); }
-.site-shell .available .module-status { border-color: var(--available-border); background: var(--available-bg); color: var(--text); }
-.site-shell .portal-module.next { border-color: var(--border); }
 .site-shell .notice { border-color: var(--border); background: var(--surface-muted); }
 .site-shell tbody tr:hover { background: var(--surface-muted); }
 .site-shell .source-button { border-color: var(--trace-border); background: var(--trace-bg); color: var(--trace-ink); }
@@ -135,10 +119,7 @@
 .site-shell .hash { color: var(--trace-ink); }
 .site-shell .validation-banner { border-color: var(--verified-border); background: var(--verified-bg); }
 
-.site-shell .nav-link.tone-home {
-  --card-bg: var(--surface-muted);
-  --card-accent: var(--accent-dark);
-}
+.site-shell .nav-link.tone-home { --card-accent: var(--accent-dark); }
 
 /* Portada interna de Personal compacta, sin modificar sus vistas internas. */
 .site-shell .home-hero { padding-block: 36px 28px; }
@@ -152,19 +133,13 @@
 .site-shell .home-hero .hero-proof { margin-top: 24px; padding-top: 16px; }
 
 /* Héroe de portada como banda baja: el contenido recupera el protagonismo. */
-.site-shell .portal-hero { padding-block: 32px 0; }
-.site-shell .portal-hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr); gap: 40px; }
-.site-shell .portal-hero-copy h1 { max-width: none; margin-bottom: 12px; font-size: clamp(2.25rem, 3.4vw, 2.65rem); }
+.site-shell .portal-home-hero .overline { margin-bottom: 10px; }
 @media (max-width: 800px) {
-  .site-shell .portal-hero-grid { grid-template-columns: 1fr; }
+  .site-shell .portal-home-hero { padding-block: 36px 28px; }
 }
-.site-shell .portal-hero-copy > p { margin-bottom: 20px; font-size: 16px; line-height: 1.55; }
-.site-shell .portal-hero .overline { margin-bottom: 8px; }
-.site-shell .portal-compass { padding: 18px 20px; }
-.site-shell .portal-compass > svg { width: 22px; height: 22px; margin-bottom: 8px; }
-.site-shell .portal-compass h2 { margin-bottom: 10px; font-size: 22px; }
-.site-shell .portal-compass p { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
-.site-shell .portal-source-line { margin-top: 24px; padding-block: 12px; }
+@media (max-width: 520px) {
+  .site-shell .portal-home-hero h1 { font-size: 2.25rem; }
+}
 
 /* Pie marino de dos líneas lógicas: identidad/origen y créditos. */
 .site-shell .site-footer {
@@ -212,9 +187,6 @@
 @media (max-width: 800px) {
   .site-shell .header-inner { min-height: var(--chrome-height); }
   .site-shell .home-hero { padding-block: 28px 24px; }
-  .site-shell .portal-hero { padding-top: 28px; }
-  .site-shell .portal-hero-grid { gap: 24px; }
-  .site-shell .portal-compass { max-width: none; }
   .site-shell .footer-mainline { align-items: flex-start; justify-content: space-between; gap: 16px; }
   .site-shell .footer-links { flex-wrap: wrap; gap: 0 16px; }
   .site-shell .footer-license { align-items: flex-start; flex-direction: column; gap: 6px; }
@@ -226,23 +198,50 @@
   .site-shell .brand strong { max-width: 210px; font-size: 1rem; }
   .site-shell .brand small { font-size: var(--brand-subtitle-size); }
   .site-shell .brand-mark { width: 34px; height: 34px; }
-  .site-shell .home-hero .page-heading h1,
-  .site-shell .portal-hero-copy h1 { font-size: 2.25rem; }
-  .site-shell .portal-hero-copy > p { font-size: 16px; }
+  .site-shell .home-hero .page-heading h1 { font-size: 2.25rem; }
   .site-shell .footer-mainline { flex-direction: column; gap: 2px; }
   .site-shell .footer-links { margin-left: 0; }
 }
 
 @media print {
   .site-shell .local-texture { display: none; }
-  .site-shell .portal-hero,
   .site-shell .home-hero,
-  .site-shell .explorer-cta,
-  .site-shell .portal-compass { background: white; color: black; }
-  .site-shell .portal-hero-copy > p,
+  .site-shell .explorer-cta { background: white; color: black; }
   .site-shell .home-hero .page-lead,
-  .site-shell .portal-compass p,
-  .site-shell .portal-source-line p,
   .site-shell .hero-proof,
   .site-shell .explorer-cta p { color: black; }
 }
+
+/* Armonización de cabeceras de módulo: un mismo color, tamaño de letra, posición de título y estilo de adicionales. */
+.site-shell .home-hero,
+.site-shell .normativa-hero,
+.site-shell .ip3-home-hero { padding-block: 44px 40px; }
+.site-shell .home-hero .page-heading h1,
+.site-shell .normativa-hero h1,
+.site-shell .ip3-home-hero h1 { max-width: 20ch; font-size: clamp(2.2rem, 3.6vw, 3.05rem); line-height: 1.12; }
+.site-shell .normativa-hero aside,
+.site-shell .ip3-hero-proof { border: 1px solid var(--hero-border); border-top: 4px solid var(--trace-border); background: var(--hero-surface); }
+.site-shell .normativa-hero aside > strong,
+.site-shell .normativa-hero aside p { color: var(--on-dark-secondary); }
+.site-shell .normativa-hero aside > span,
+.site-shell .normativa-hero aside a,
+.site-shell .ip3-hero-proof strong { color: var(--on-dark); }
+.site-shell .ip3-hero-proof > svg { color: var(--hero-accent); }
+.site-shell .ip3-hero-proof p { color: var(--on-dark-secondary); }
+.site-shell .ip3-hero-proof span { border-top-color: var(--hero-border); color: var(--on-dark-secondary); }
+@media (max-width: 800px) {
+  .site-shell .home-hero,
+  .site-shell .normativa-hero,
+  .site-shell .ip3-home-hero { padding-block: 32px 28px; }
+}
+@media (max-width: 520px) {
+  .site-shell .home-hero .page-heading h1,
+  .site-shell .normativa-hero h1,
+  .site-shell .ip3-home-hero h1 { font-size: 2.1rem; }
+}
+
+/* Créditos y contacto en el pie. */
+.site-shell .footer-license { flex-wrap: wrap; row-gap: 6px; }
+.site-shell .footer-license .footer-author { flex: 1 1 46ch; max-width: 78ch; }
+.site-shell .footer-license .footer-feedback { flex-shrink: 0; }
+.site-shell .footer-license .footer-feedback a { display: inline-flex; align-items: center; gap: 5px; }

@@ -1,69 +1,67 @@
-.portal-hero { padding-block: 64px 0; background: var(--p-ink); color: var(--p-paper); }
-.portal-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr); align-items: center; gap: 64px; }
-.portal-hero-copy h1 { max-width: 14ch; margin-bottom: 24px; }
-.portal-hero-copy > p { max-width: 62ch; margin-bottom: 30px; color: oklch(0.89 0.015 180); font-size: 19px; line-height: 1.65; }
-.portal-hero .overline { color: oklch(0.79 0.08 180); }
-.portal-hero .button.primary { background: var(--p-paper); color: var(--p-ink); }
-.portal-hero .button.secondary { background: transparent; border-color: oklch(0.65 0.03 190); color: var(--p-paper); }
-.portal-compass { padding: 28px; border: 1px solid oklch(0.56 0.035 190); border-radius: var(--radius); background: oklch(0.34 0.045 210); }
-.portal-compass > svg { margin-bottom: 18px; color: oklch(0.82 0.08 180); }
-.portal-compass h2 { margin-bottom: 18px; font-size: 26px; }
-.portal-compass p { margin-bottom: 14px; color: oklch(0.92 0.012 180); font-size: 16px; }
-.portal-compass p:last-child { margin-bottom: 0; }
-.portal-compass strong { color: var(--p-paper); }
-.portal-source-line { display: flex; align-items: center; gap: 12px; margin-top: 48px; padding-block: 18px; border-top: 1px solid oklch(0.45 0.03 200); }
-.portal-source-line p { margin: 0; color: oklch(0.89 0.015 180); font-size: 14px; }
-.portal-source-line strong { color: var(--p-paper); }
-.portal-module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.portal-module { min-width: 0; display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-.portal-module.available { grid-column: 1 / -1; border-color: oklch(0.66 0.07 180); background: oklch(0.96 0.025 180); }
-.portal-module.next { border-color: oklch(0.65 0.07 75); }
-.module-heading { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
-.module-heading > svg { margin-top: 3px; color: var(--accent-dark); }
-.module-heading h3 { margin: 5px 0 0; font-family: var(--font-display); font-size: 24px; }
-.module-status { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); background: var(--surface-muted); font-size: 12px; font-weight: 700; letter-spacing: 0.035em; text-transform: uppercase; }
-.available .module-status { border-color: oklch(0.72 0.07 165); background: oklch(0.90 0.055 165); color: var(--text); }
-.next .module-status { border-color: oklch(0.78 0.08 75); background: var(--warning-bg); color: var(--text); }
-.module-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.module-facts h4, .module-placeholder-facts h4 { margin: 0 0 6px; color: var(--text); font-size: 12px; letter-spacing: 0.055em; text-transform: uppercase; }
-.module-facts p, .module-placeholder-facts p { margin: 0; color: var(--text-secondary); font-size: 16px; line-height: 1.6; }
-.module-entry { align-self: flex-start; margin-top: 24px; }
-.module-placeholder-facts { display: grid; gap: 20px; }
-.module-placeholder-facts section { padding-top: 14px; border-top: 1px solid var(--border); }
+/* Portada general — tarjeta de color con siluetas tenues del mar de Coronel. */
+.portal-home-hero { padding-block: 40px 36px; }
+.portal-home-card { position: relative; overflow: hidden; padding: 52px 48px 46px; border-radius: 12px; background: var(--hero-bg); color: var(--on-dark); }
+.site-shell .portal-home-card > .local-texture { position: absolute; inset: 0; color: var(--on-dark); opacity: 0.17; pointer-events: none; }
+.portal-home-card > .local-texture svg { display: block; width: 100%; height: 100%; }
+.portal-home-card-content { position: relative; z-index: 1; max-width: 62ch; }
+.portal-home-card .overline { margin-bottom: 12px; color: var(--hero-accent); }
+.portal-home-card h1 { max-width: none; margin-bottom: 18px; color: var(--on-dark); font-size: clamp(2.6rem, 5vw, 4.1rem); }
+.portal-home-welcome { max-width: 60ch; margin-bottom: 10px; color: var(--on-dark); font-size: 20px; font-weight: 600; line-height: 1.55; }
+.portal-home-intro { max-width: 60ch; margin-bottom: 26px; color: var(--on-dark-secondary); font-size: 17px; line-height: 1.65; }
+.portal-external-actions .button.small.secondary { border-color: var(--hero-border); background: transparent; color: var(--on-dark); }
+.portal-external-actions .button.small.secondary:hover { background: color-mix(in oklab, var(--on-dark) 12%, transparent); }
+.portal-source-note { display: flex; align-items: center; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 13px; }
+.portal-source-note p { margin: 0; }
+.portal-source-note strong { color: var(--text); }
+.portal-source-note svg { color: var(--accent-dark); }
+
+/* Tarjetas selectoras de módulos: dos filas, color diferenciador por módulo. */
+.portal-module-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.portal-module { --card-accent: var(--accent-dark); position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px 20px; border: 1px solid color-mix(in oklab, var(--card-accent) 32%, white); border-top: 6px solid var(--card-accent); border-radius: var(--radius); background: var(--surface); transition: border-color 160ms ease-out, transform 160ms ease-out, box-shadow 160ms ease-out; }
+.portal-module:hover { border-color: var(--card-accent); transform: translateY(-2px); box-shadow: 0 10px 24px oklch(0.29 0.045 214 / 0.09); }
+.portal-module-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.portal-module-icon { box-sizing: content-box; width: 21px; height: 21px; padding: 8px; border-radius: 8px; background: var(--card-accent); color: white; }
+.portal-module h3 { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.25; }
+.portal-module-summary { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+.portal-module-meta { margin: 0; padding-top: 10px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 12px; line-height: 1.45; }
+.module-status { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-muted); color: var(--text-secondary); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.portal-module.available .module-status { border-color: color-mix(in oklab, var(--card-accent) 45%, white); background: color-mix(in oklab, var(--card-accent) 14%, var(--surface)); color: var(--text); }
+.module-entry { margin-top: auto; color: var(--card-accent); }
+
+/* Tonos diferenciadores de los módulos. */
+.portal-module.tone-panel { --card-accent: oklch(0.52 0.18 190); }
+.portal-module.tone-method { --card-accent: oklch(0.52 0.18 305); }
+.portal-module.tone-budget { --card-accent: oklch(0.45 0.16 220); }
+.portal-module.tone-transfer { --card-accent: oklch(0.50 0.15 150); }
+.portal-module.tone-tramites { --card-accent: oklch(0.55 0.15 75); }
+.portal-module.tone-community { --card-accent: oklch(0.50 0.16 35); }
+.portal-module.tone-authority { --card-accent: oklch(0.45 0.14 265); }
+.portal-module.tone-electoral { --card-accent: oklch(0.50 0.17 350); }
+
 .portal-principle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .portal-principle-grid article { padding-top: 18px; border-top: 2px solid var(--p-ink); }
 .portal-principle-grid svg { color: var(--accent-dark); }
 .portal-principle-grid h3 { margin: 12px 0 10px; font-family: var(--font-display); font-size: 21px; }
 .portal-principle-grid p { margin: 0; color: var(--text-secondary); font-size: 16px; }
-.portal-method-link { margin-top: 28px; }
-.footer-license { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid oklch(0.45 0.03 200); }
-.footer-license p { margin: 0; font-size: 13px; }
-.footer-license a { display: inline; margin: 0; color: oklch(0.85 0.06 180); text-decoration: underline; text-underline-offset: 2px; }
-@media (max-width: 1000px) {
-  .brand strong { font-size: 16px; }
-  .portal-hero-grid { gap: 32px; }
-  .module-facts { grid-template-columns: 1fr; gap: 18px; }
+@media (max-width: 1100px) {
+  .portal-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
-  .portal-hero { padding-top: 44px; }
-  .portal-hero-grid, .portal-module-grid, .portal-principle-grid { grid-template-columns: 1fr; }
-  .portal-module.available { grid-column: auto; }
-  .portal-compass { max-width: 620px; }
-  .portal-source-line { align-items: flex-start; margin-top: 36px; }
-  .footer-license { grid-template-columns: 1fr; gap: 8px; }
+  .portal-home-hero { padding-block: 28px 24px; }
+  .portal-home-card { padding: 36px 26px 30px; border-radius: 10px; }
+  .portal-home-welcome { font-size: 18px; }
+  .portal-home-intro { font-size: 16px; }
+  .portal-principle-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-  .brand { min-width: 0; gap: 9px; }
-  .brand strong { max-width: 210px; font-size: 14px; line-height: 1.15; }
-  .portal-hero-copy h1 { font-size: 2.55rem; }
-  .portal-hero-copy > p { font-size: 17px; }
-  .portal-compass, .portal-module { padding: 20px; }
-  .module-heading h3 { font-size: 21px; }
-}
-@media print {
-  .portal-hero { background: white; color: black; }
-  .portal-hero-copy > p, .portal-source-line p, .portal-compass p { color: black; }
-  .portal-compass { background: white; }
+  .portal-home-hero h1 { font-size: 2.4rem; }
+  .portal-home-card { padding: 26px 18px 22px; }
+  .portal-module-grid { gap: 10px; }
+  .portal-module { gap: 9px; padding: 16px 14px 14px; border-top-width: 5px; }
+  .portal-module h3 { font-size: 16.5px; }
+  .portal-module-summary { font-size: 12.5px; }
+  .portal-module-meta { font-size: 11px; }
+  .module-status { font-size: 10px; padding-inline: 7px; }
 }
 
 /* Página pública de actualizaciones. */

@@ -1,105 +1,130 @@
-import { ArrowLeftRight, ArrowRight, BookOpenCheck, ClipboardList, Compass, Database, ExternalLink, FileSearch, Network, UsersRound, WalletCards } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, BookOpenCheck, ClipboardList, Database, ExternalLink, FileSearch, Landmark, Network, UsersRound, Vote, WalletCards } from 'lucide-react'
 import { Link } from 'react-router'
+import CoronelTexture from '../components/CoronelTexture'
 
-const modules = [
+interface PortalModule {
+  title: string
+  status: 'Disponible' | 'En desarrollo'
+  tone: string
+  icon: typeof UsersRound
+  to?: string
+  summary: string
+  meta: string
+}
+
+const modules: PortalModule[] = [
+  {
+    title: 'Personal y Remuneraciones',
+    status: 'Disponible',
+    tone: 'tone-panel',
+    icon: UsersRound,
+    to: '/personal',
+    summary: 'Dotación, remuneraciones y horas extra mes a mes, con búsqueda de personas y fichas con trayectoria individual.',
+    meta: 'Período 2023—2025 · 22.940 registros · CSV MU068 con SHA-256',
+  },
   {
     title: 'Normativa y Estructura Organizacional',
-    status: 'Siguiente · en desarrollo',
+    status: 'Disponible',
+    tone: 'tone-method',
     icon: BookOpenCheck,
-    questions: '¿Qué normas y actos regulan las potestades municipales? ¿Cómo se organizan las unidades y qué funciones se les atribuyen?',
-    source: 'Actos y documentos oficiales, marco normativo, organigrama y documentos de funciones publicados por el municipio.',
-    missing: 'Especificación del módulo, saneamiento y vinculación de las fuentes locales, y revisión de los manuales de funciones identificados en TP-19.',
-    next: true,
+    to: '/normativa',
+    summary: 'Documentos, disposiciones, unidades y funciones verificadas, navegables por versión documental con respaldo por página.',
+    meta: 'Versiones 2014 / 2018 / 2025 · Relaciones trazadas a su fuente',
   },
   {
     title: 'Información Presupuestaria',
-    status: 'En desarrollo',
+    status: 'Disponible',
+    tone: 'tone-budget',
     icon: WalletCards,
-    questions: '¿Cómo evolucionan los ingresos y los gastos? ¿Qué programas, subtítulos y partidas componen cada variación?',
-    source: 'Estados Presupuestarios (ESP) y Balances de Ejecución Presupuestaria (BEP) publicados por el municipio.',
-    missing: 'Ficha de especificación e integración visual del canónico presupuestario, manteniendo visibles las diferencias y los documentos en cuarentena cuando corresponda.',
+    to: '/informacion-presupuestaria',
+    summary: 'Gastos e ingresos con su métrica, período y documento oficial de respaldo; distribución anual y variación mensual.',
+    meta: 'Período 2023—2025 · 141 documentos verificados',
   },
   {
     title: 'Transferencias de fondos',
     status: 'En desarrollo',
+    tone: 'tone-transfer',
     icon: ArrowLeftRight,
-    questions: '¿Qué fondos transfiere el municipio, a qué destinatarios y mediante qué instrumentos? ¿Qué antecedentes de rendición se publican?',
-    source: 'Convenios, actos y registros de transferencias publicados en el portal municipal MU068.',
-    missing: 'Inventario de fuentes, ficha de especificación, saneamiento documental y reglas de trazabilidad para convenios y rendiciones.',
+    summary: '¿Qué fondos transfiere el municipio, a qué destinatarios y mediante qué instrumentos? Rendiciones incluidas.',
+    meta: 'Fuente prevista: convenios y actos publicados en MU068',
   },
   {
     title: 'Trámites ante el organismo',
     status: 'En desarrollo',
+    tone: 'tone-tramites',
     icon: ClipboardList,
-    questions: '¿Qué trámites pueden realizarse ante el municipio y qué requisitos, plazos y canales se declaran para cada uno?',
-    source: 'Nómina de trámites y documentos publicados por la Municipalidad de Coronel.',
-    missing: 'Inventario y verificación de vigencia y enlaces, además de la ficha de especificación y las reglas para declarar información ausente.',
+    summary: 'Trámites, requisitos, plazos y canales declarados por el municipio, con vigencia y enlaces verificados.',
+    meta: 'Fuente prevista: nómina de trámites municipal',
   },
   {
-    title: 'Juntas de Vecinos · Ley 21.146',
+    title: 'Juntas de Vecinos y Organizaciones Comunitarias · Ley 21.146',
     status: 'En desarrollo',
+    tone: 'tone-community',
     icon: Network,
-    questions: '¿Qué información municipal se publica sobre las juntas de vecinos y su relación con el organismo?',
-    source: 'Registros y documentos municipales asociados a juntas de vecinos, en el marco de la Ley 21.146.',
-    missing: 'Delimitación del alcance, inventario de fuentes, revisión de privacidad y ficha de especificación antes de construir visualizaciones.',
+    summary: 'Información municipal sobre juntas de vecinos y organizaciones comunitarias y su relación con el organismo.',
+    meta: 'Fuente prevista: registros municipales · Ley 21.146',
+  },
+  {
+    title: 'Autoridades e Historia de la Comuna',
+    status: 'En desarrollo',
+    tone: 'tone-authority',
+    icon: Landmark,
+    summary: 'Autoridades municipales del período y línea de tiempo de la historia de la comuna de Coronel.',
+    meta: 'Fuente prevista: actas, resoluciones y archivo histórico',
+  },
+  {
+    title: 'Resultados Electorales Históricos',
+    status: 'En desarrollo',
+    tone: 'tone-electoral',
+    icon: Vote,
+    summary: 'Resultados de elecciones municipales y otras votaciones celebradas en la comuna, en series históricas comparables.',
+    meta: 'Fuente prevista: resultados oficiales SERVEL',
   },
 ]
 
 export default function PortalHome() {
   return <>
-    <section className="portal-hero">
-      <div className="container portal-hero-grid">
-        <div className="portal-hero-copy">
-          <span className="overline">Municipalidad de Coronel · información pública verificable</span>
-          <h1>Portal de Transparencia Trazable</h1>
-          <p>Información municipal estructurada para consultar, comparar y comprobar. La fuente de origen y las decisiones de transformación permanecen visibles.</p>
-          <div className="hero-actions">
-            <Link className="button primary" to="/personal">Explorar Personal y Remuneraciones <ArrowRight size={17} /></Link>
-            <a className="button secondary" href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU068" target="_blank" rel="noreferrer">Abrir fuente MU068 <ExternalLink size={16} /></a>
+    <section className="portal-home-hero">
+      <div className="container">
+        <div className="portal-home-card">
+          <CoronelTexture variant="mar" />
+          <div className="portal-home-card-content">
+            <span className="overline">Municipalidad de Coronel · información pública verificable</span>
+            <h1>Portal de Transparencia Trazable</h1>
+            <p className="portal-home-welcome">Bienvenido y bienvenida. Este portal organiza la información que la Municipalidad de Coronel publica en cumplimiento de la Ley 20.285, para que pueda consultarla, compararla y comprobarla con facilidad.</p>
+            <p className="portal-home-intro">Cada módulo estructura datos de transparencia activa del portal municipal (MU068) declarando su fuente, su cobertura y sus ausencias. Toda cifra es perseguible hasta su documento, archivo y huella digital de origen; todo lo que aún no puede mostrarse se declara como tal.</p>
+            <div className="hero-actions portal-external-actions">
+              <a className="button small secondary" href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU068" target="_blank" rel="noreferrer">Portal municipal MU068 <ExternalLink size={14} /></a>
+              <a className="button small secondary" href="https://www.bcn.cl/leychile/navegar?idNorma=276363" target="_blank" rel="noreferrer">Ley 20.285 en LeyChile <ExternalLink size={14} /></a>
+              <Link className="button small secondary" to="/actualizaciones">Actualizaciones del portal</Link>
+            </div>
           </div>
         </div>
-        <aside className="portal-compass" aria-labelledby="brujula-portal">
-          <Compass size={28} aria-hidden="true" />
-          <h2 id="brujula-portal">La brújula del portal</h2>
-          <p><strong>Toda cifra, perseguible hasta su fuente.</strong> Archivo, fila y huella digital para reconstruir su procedencia.</p>
-          <p><strong>Toda ausencia, declarada.</strong> Lo que no está publicado o no puede calcularse no se reemplaza por un cero silencioso.</p>
-        </aside>
-      </div>
-      <div className="container portal-source-line">
-        <Database size={18} aria-hidden="true" />
-        <p><strong>Fuente:</strong> datos de transparencia activa del portal municipal (MU068), Ley 20.285 e IGTA.</p>
+        <div className="portal-source-note">
+          <Database size={16} aria-hidden="true" />
+          <p><strong>Fuente:</strong> datos de transparencia activa del portal municipal (MU068), Ley 20.285 e IGTA.</p>
+        </div>
       </div>
     </section>
 
     <section className="container page-section" aria-labelledby="modulos-portal">
       <div className="section-heading">
-        <div><h2 id="modulos-portal">Módulos y preguntas de fiscalización</h2><p>Cada módulo declara su disponibilidad, las preguntas que busca responder, la fuente prevista y el trabajo que aún falta.</p></div>
+        <div><h2 id="modulos-portal">Módulos del portal</h2><p>Tres módulos disponibles y una hoja de ruta declarada: cada tarjeta indica su estado, lo que permite responder hoy y la fuente que lo respaldará.</p></div>
       </div>
       <div className="portal-module-grid">
-        <article className="portal-module available">
-          <div className="module-heading">
-            <UsersRound size={25} aria-hidden="true" />
-            <div><span className="module-status">Disponible</span><h3>Personal y Remuneraciones</h3></div>
-          </div>
-          <div className="module-facts">
-            <div><h4>Preguntas que responde</h4><p>¿Cómo evolucionan la dotación y las remuneraciones? ¿Qué registros, categorías y estamentos componen cada cifra?</p></div>
-            <div><h4>Fuente utilizada</h4><p>CSV mensuales de Personal y Remuneraciones publicados en MU068, con trazabilidad por archivo, fila y SHA-256.</p></div>
-            <div><h4>Cobertura declarada</h4><p>Período 2023—2025. Las ausencias, las versiones alternas y los límites de cada visualización se presentan dentro del módulo.</p></div>
-          </div>
-          <Link className="text-link module-entry" to="/personal">Entrar al módulo <ArrowRight size={16} /></Link>
-        </article>
-
-        {modules.map(({ title, status, icon: Icon, questions, source, missing, next }) => <article className={`portal-module${next ? ' next' : ''}`} key={title}>
-          <div className="module-heading">
-            <Icon size={24} aria-hidden="true" />
-            <div><span className="module-status">{status}</span><h3>{title}</h3></div>
-          </div>
-          <div className="module-placeholder-facts">
-            <section><h4>Preguntas que responderá</h4><p>{questions}</p></section>
-            <section><h4>Fuente prevista</h4><p>{source}</p></section>
-            <section><h4>Qué falta</h4><p>{missing}</p></section>
-          </div>
-        </article>)}
+        {modules.map(({ title, status, tone, icon: Icon, to, summary, meta }) => {
+          const available = status === 'Disponible'
+          return <article className={`portal-module ${tone}${available ? ' available' : ''}`} key={title}>
+            <div className="portal-module-head">
+              <Icon className="portal-module-icon" size={21} aria-hidden="true" />
+              <span className="module-status">{status}</span>
+            </div>
+            <h3>{title}</h3>
+            <p className="portal-module-summary">{summary}</p>
+            <p className="portal-module-meta">{meta}</p>
+            {to && <Link className="text-link module-entry" to={to}>Entrar al módulo <ArrowRight size={15} /></Link>}
+          </article>
+        })}
       </div>
     </section>
 
@@ -108,9 +133,8 @@ export default function PortalHome() {
       <div className="portal-principle-grid">
         <article><FileSearch size={22} aria-hidden="true" /><h3>La fuente sigue abierta</h3><p>El portal municipal es el origen de los datos. Esta plataforma los estructura y enlaza para facilitar su revisión, sin sustituir los documentos oficiales.</p></article>
         <article><Database size={22} aria-hidden="true" /><h3>Los datos se pueden reutilizar</h3><p>Los módulos disponibles ofrecen datos estructurados y exportaciones con sus columnas de trazabilidad. La metodología documenta las transformaciones.</p></article>
-        <article><Compass size={22} aria-hidden="true" /><h3>Los límites son parte del resultado</h3><p>Una ausencia, una discrepancia o una comparación no calculable se muestran como tales. Ningún módulo futuro se presenta como si ya estuviera disponible.</p></article>
+        <article><ArrowRight size={22} aria-hidden="true" /><h3>Los límites son parte del resultado</h3><p>Una ausencia, una discrepancia o una comparación no calculable se muestran como tales. Ningún módulo futuro se presenta como si ya estuviera disponible.</p></article>
       </div>
-      <div className="portal-method-link"><Link className="button secondary" to="/metodologia">Revisar metodología y fuentes de Personal <ArrowRight size={16} /></Link></div>
     </section>
   </>
 }

@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { BarChart3, BookOpen, ExternalLink, Home, Menu, Search, UsersRound, X } from 'lucide-react'
+import { BarChart3, BookOpen, BookOpenCheck, ExternalLink, Home, Menu, Search, UsersRound, WalletCards, X } from 'lucide-react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router'
 import CoronelTexture from './CoronelTexture'
 import escudoCoronel from '../assets/escudo-coronel-marca.png'
+import { isNormativaSectionActive, normativaNavigation } from '../normativa/navigation'
+import { budgetNavigation, isBudgetPath } from '../presupuesto/navigation'
 
 const personalNav = [
   { to: '/personal', label: 'Inicio', icon: Home, tone: 'tone-home' },
@@ -11,27 +13,49 @@ const personalNav = [
   { to: '/estamento/Planta', label: 'Vistas estamentales', icon: UsersRound, tone: 'tone-estamental' },
   { to: '/metodologia', label: 'Metodología y fuentes', icon: BookOpen, tone: 'tone-method' },
 ]
+const generalNav = [
+  { to: '/personal', label: 'Personal y Remuneraciones', icon: UsersRound, tone: 'tone-panel' },
+  { to: '/normativa', label: 'Normativa y Estructura', icon: BookOpenCheck, tone: 'tone-method' },
+  { to: '/informacion-presupuestaria', label: 'Información Presupuestaria', icon: WalletCards, tone: 'tone-budget' },
+]
 const personalPrefixes = ['/personal', '/panel', '/explorador', '/estamento/', '/ficha/', '/metodologia']
 
 export default function Layout() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const isPersonal = personalPrefixes.some(prefix => location.pathname.startsWith(prefix))
-  const nav = isPersonal ? personalNav : [{ to: '/personal', label: 'Personal y Remuneraciones', icon: UsersRound, tone: 'tone-panel' }]
+  const isNormativa = location.pathname.startsWith('/normativa')
+  const isBudget = isBudgetPath(location.pathname)
+  const nav = isPersonal ? personalNav : isNormativa ? normativaNavigation : isBudget ? budgetNavigation : generalNav
+  const gridNav = isNormativa || isBudget
+  const navAria = isPersonal ? 'Navegación del módulo Personal y Remuneraciones' : isNormativa ? 'Navegación principal de Normativa y Estructura Organizacional' : isBudget ? 'Navegación principal de Información Presupuestaria' : 'Navegación principal'
 
   return <div className="site-shell">
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <div className="institution-bar"><div className="container institution-inner"><span>Municipalidad de Coronel</span><span>Fuente: transparencia activa · MU068 · Ley 20.285 e IGTA</span></div></div>
     <header className="main-header">
       <CoronelTexture variant="mar" />
-      <div className="container header-inner">
+      <div className={`container header-inner${gridNav ? ' normativa-header-inner' : ''}`}>
         <Link to="/" className="brand" aria-label="Portal de Transparencia Trazable, portada" onClick={() => setOpen(false)}>
           <span className="brand-mark"><img src={escudoCoronel} alt="" width={22} height={30} decoding="async" /></span>
           <span><strong>Portal de Transparencia Trazable</strong><small>Municipalidad de Coronel</small></span>
         </Link>
         <button className="menu-button" aria-label={open ? 'Cerrar navegación' : 'Abrir navegación'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-        <nav className={open ? 'main-nav open' : 'main-nav'} aria-label={isPersonal ? 'Navegación del módulo Personal y Remuneraciones' : 'Navegación principal'}>
-          {nav.map(({ to, label, icon: Icon, tone }) => <NavLink key={to} to={to} onClick={() => setOpen(false)} className={({ isActive }) => `nav-link ${tone}${isActive ? ' active' : ''}`}><Icon size={16} />{label}</NavLink>)}
+        <nav className={`${open ? 'main-nav open' : 'main-nav'}${gridNav ? ' normativa-top-nav' : ''}${isBudget ? ' budget-top-nav' : ''}`} aria-label={navAria}>
+          {nav.map(item => {
+            const { to, label, icon: Icon } = item
+            const tone = 'tone' in item ? item.tone : ''
+            if (isNormativa) {
+              const normItem = item as (typeof normativaNavigation)[number]
+              const active = isNormativaSectionActive(normItem.id, location.pathname, location.search)
+              return <Link key={normItem.id} to={to} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className={`nav-link norm-nav-link ${tone}${active ? ' active' : ''}`}><Icon size={16} aria-hidden="true" />{label}</Link>
+            }
+            if (isBudget) {
+              const budgetItem = item as (typeof budgetNavigation)[number]
+              return <NavLink key={budgetItem.to} to={budgetItem.to} end={budgetItem.end} onClick={() => setOpen(false)} className={({ isActive }) => `nav-link ip-nav-link ${budgetItem.tone}${isActive ? ' active' : ''}`}><Icon size={16} aria-hidden="true" />{label}</NavLink>
+            }
+            return <NavLink key={to} to={to} onClick={() => setOpen(false)} className={({ isActive }) => `nav-link ${tone}${isActive ? ' active' : ''}`}><Icon size={16} aria-hidden="true" />{label}</NavLink>
+          })}
         </nav>
       </div>
     </header>
@@ -44,11 +68,13 @@ export default function Layout() {
         <nav className="footer-links" aria-label="Origen y método">
           <a href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU068" target="_blank" rel="noreferrer">Portal municipal MU068 <ExternalLink size={13} aria-hidden="true" /></a>
           <Link to="/actualizaciones">Actualizaciones</Link>
-          <Link to="/metodologia">Metodología y ausencias de Personal</Link>
+          <Link to={isNormativa ? '/normativa/metodologia' : isBudget ? '/informacion-presupuestaria/documentos' : '/metodologia'}>{isNormativa ? 'Metodología y vacíos de Normativa' : isBudget ? 'Documentos, datos y cobertura presupuestaria' : 'Metodología y ausencias de Personal'}</Link>
         </nav>
       </div>
       <div className="container footer-license">
         <p>Código: <a href="https://opensource.org/license/mit" target="_blank" rel="noreferrer">MIT</a> · Datos agregados y artefactos derivados: <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noreferrer">CC-BY 4.0</a> · Atribución: Portal de Transparencia Trazable — Municipalidad de Coronel.</p>
+        <p className="footer-author">Bernardo Alfredo Silva Quezada — Estudiante de pregrado, Departamento de Administración Pública y Ciencia Política, Facultad de Ciencias Jurídicas y Sociales, Universidad de Concepción (Chile).</p>
+        <p className="footer-feedback"><a href="https://forms.gle/DX51tAEs1SyJ6Ty18" target="_blank" rel="noreferrer">Formulario de comentarios y consultas <ExternalLink size={12} aria-hidden="true" /></a></p>
         {isPersonal && <p className="glossary-global-note"><span aria-hidden="true">¡</span> El símbolo ¡ abre una tarjeta con la definición del término y su fuente normativa.</p>}
       </div>
     </footer>
